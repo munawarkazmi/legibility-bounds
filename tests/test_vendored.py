@@ -92,7 +92,10 @@ def test_legibility_does_not_depend_on_how_fast_the_robot_moves():
     slow = vendored.metrics.evaluate(scenario, observer, path, speed=1.0)
     fast = vendored.metrics.evaluate(scenario, observer, path, speed=3.7)
 
-    assert slow.legibility == fast.legibility
+    # T cancels exactly on paper. In floating point the weighted sum is only that
+    # exact where sum() compensates for rounding, which Python does from 3.12 on;
+    # before that the two differ by about one part in 1e15.
+    assert slow.legibility == pytest.approx(fast.legibility, rel=1e-12, abs=0)
     assert slow.duration != fast.duration
 
 
