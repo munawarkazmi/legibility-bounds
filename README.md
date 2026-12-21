@@ -1,5 +1,9 @@
 # legibility-bounds
 
+<a href="https://munawarkazmi.com/projects/legibility-bounds.html#try"><img src="https://raw.githubusercontent.com/munawarkazmi/munawarkazmi/main/assets/link-play.svg" height="42" alt="Play the live demo"></a>
+<a href="https://munawarkazmi.com/projects/legibility-bounds.html#watch"><img src="https://raw.githubusercontent.com/munawarkazmi/munawarkazmi/main/assets/link-film.svg" height="42" alt="Watch the film"></a>
+<a href="https://munawarkazmi.com/projects/legibility-bounds-guide.html"><img src="https://raw.githubusercontent.com/munawarkazmi/munawarkazmi/main/assets/link-guide.svg" height="42" alt="Read the plain-language guide"></a>
+
 **Certified two-sided bounds on how legible a robot trajectory can be, under a
 budget on how much path it may spend.**
 
