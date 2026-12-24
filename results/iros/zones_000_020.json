@@ -1,0 +1,2637 @@
+{
+ "geometry_commit": "a376ab28ce6cccc7a5af75fe64c06e60dd197db6",
+ "observer": "geodesic_beta1",
+ "grid": 0.025,
+ "rows": [
+  {
+   "scenario": "zone_000",
+   "ceiling": 1.1,
+   "free_achieved": 0.660554563637764,
+   "free_bound": 0.6898051422802168,
+   "safe_achieved": 0.6599772096928952,
+   "safe_bound": 0.6894564908661562,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.029827932587321637,
+   "violation": false,
+   "seed": 0
+  },
+  {
+   "scenario": "zone_000",
+   "ceiling": 1.25,
+   "free_achieved": 0.6977080731522801,
+   "free_bound": 0.7192287769311656,
+   "safe_achieved": 0.695821702334127,
+   "safe_bound": 0.7191354380704384,
+   "free_planned_enters_zone": true,
+   "price_at_least": null,
+   "price_at_most": 0.023407074597038613,
+   "violation": false,
+   "seed": 0
+  },
+  {
+   "scenario": "zone_000",
+   "ceiling": 1.5,
+   "free_achieved": 0.7317860203865929,
+   "free_bound": 0.744303216756674,
+   "safe_achieved": 0.7317860203865929,
+   "safe_bound": 0.744294050440696,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.012517196370081085,
+   "violation": false,
+   "seed": 0
+  },
+  {
+   "scenario": "zone_001",
+   "ceiling": 1.1,
+   "free_achieved": 0.7184229478792432,
+   "free_bound": 0.7509405231508599,
+   "safe_achieved": 0.6555565855116471,
+   "safe_bound": 0.7121936263325097,
+   "free_planned_enters_zone": true,
+   "price_at_least": 0.006229321546733502,
+   "price_at_most": 0.09538393763921282,
+   "violation": false,
+   "seed": 1
+  },
+  {
+   "scenario": "zone_001",
+   "ceiling": 1.25,
+   "free_achieved": 0.7591620981600267,
+   "free_bound": 0.777814294986057,
+   "safe_achieved": 0.7588742615466791,
+   "safe_bound": 0.7767818782258075,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.01894003343937789,
+   "violation": false,
+   "seed": 1
+  },
+  {
+   "scenario": "zone_001",
+   "ceiling": 1.5,
+   "free_achieved": 0.790443655416344,
+   "free_bound": 0.8029760731393389,
+   "safe_achieved": 0.790443655416344,
+   "safe_bound": 0.8024336816159751,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.01253241772299496,
+   "violation": false,
+   "seed": 1
+  },
+  {
+   "scenario": "zone_002",
+   "ceiling": 1.1,
+   "free_achieved": 0.6172208143516114,
+   "free_bound": 0.6452662106099312,
+   "safe_achieved": 0.6159284013524741,
+   "safe_bound": 0.6378485729582859,
+   "free_planned_enters_zone": true,
+   "price_at_least": null,
+   "price_at_most": 0.029337809257457104,
+   "violation": false,
+   "seed": 2
+  },
+  {
+   "scenario": "zone_002",
+   "ceiling": 1.25,
+   "free_achieved": 0.6504293969765973,
+   "free_bound": 0.6718494745927677,
+   "safe_achieved": 0.6504293969765973,
+   "safe_bound": 0.6718081999981331,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.021420077616170374,
+   "violation": false,
+   "seed": 2
+  },
+  {
+   "scenario": "zone_002",
+   "ceiling": 1.5,
+   "free_achieved": 0.6790002197984982,
+   "free_bound": 0.6930459450348548,
+   "safe_achieved": 0.6790002197984982,
+   "safe_bound": 0.6930379777964086,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.01404572523635661,
+   "violation": false,
+   "seed": 2
+  },
+  {
+   "scenario": "zone_003",
+   "ceiling": 1.1,
+   "free_achieved": 0.7138170584929071,
+   "free_bound": 0.7445229034797294,
+   "safe_achieved": 0.7100674752185351,
+   "safe_bound": 0.7362031927882217,
+   "free_planned_enters_zone": true,
+   "price_at_least": null,
+   "price_at_most": 0.0344554282611943,
+   "violation": false,
+   "seed": 3
+  },
+  {
+   "scenario": "zone_003",
+   "ceiling": 1.25,
+   "free_achieved": 0.7559995413459939,
+   "free_bound": 0.7748187305373432,
+   "safe_achieved": 0.7559995413459939,
+   "safe_bound": 0.774746809524753,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.018819189191349284,
+   "violation": false,
+   "seed": 3
+  },
+  {
+   "scenario": "zone_003",
+   "ceiling": 1.5,
+   "free_achieved": 0.7866365277626124,
+   "free_bound": 0.8025854911791157,
+   "safe_achieved": 0.7866365277626124,
+   "safe_bound": 0.8025023893486622,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.015948963416503315,
+   "violation": false,
+   "seed": 3
+  },
+  {
+   "scenario": "zone_004",
+   "ceiling": 1.1,
+   "free_achieved": 0.607386973635379,
+   "free_bound": 0.6396166702849249,
+   "safe_achieved": 0.5956140853910832,
+   "safe_bound": 0.632853989119143,
+   "free_planned_enters_zone": true,
+   "price_at_least": null,
+   "price_at_most": 0.04400258489384168,
+   "violation": false,
+   "seed": 4
+  },
+  {
+   "scenario": "zone_004",
+   "ceiling": 1.25,
+   "free_achieved": 0.6499480388923113,
+   "free_bound": 0.678175353754563,
+   "safe_achieved": 0.6499480388923113,
+   "safe_bound": 0.6778816877463593,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.028227314862251607,
+   "violation": false,
+   "seed": 4
+  },
+  {
+   "scenario": "zone_004",
+   "ceiling": 1.5,
+   "free_achieved": 0.6926968867993061,
+   "free_bound": 0.7130686085391871,
+   "safe_achieved": 0.6926968867993061,
+   "safe_bound": 0.7129710924356217,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.020371721739881,
+   "violation": false,
+   "seed": 4
+  },
+  {
+   "scenario": "zone_005",
+   "ceiling": 1.1,
+   "free_achieved": 0.7107864497911074,
+   "free_bound": 0.7387341811054757,
+   "safe_achieved": 0.7107864497911074,
+   "safe_bound": 0.7387341811054757,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.02794773131436834,
+   "violation": false,
+   "seed": 5
+  },
+  {
+   "scenario": "zone_005",
+   "ceiling": 1.25,
+   "free_achieved": 0.7508512061409861,
+   "free_bound": 0.7685024427082651,
+   "safe_achieved": 0.7508512061409861,
+   "safe_bound": 0.7685024427082651,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.01765123656727896,
+   "violation": false,
+   "seed": 5
+  },
+  {
+   "scenario": "zone_005",
+   "ceiling": 1.5,
+   "free_achieved": 0.7819895855087658,
+   "free_bound": 0.7928187144302083,
+   "safe_achieved": 0.7819895855087658,
+   "safe_bound": 0.7928187144302083,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.010829128921442499,
+   "violation": false,
+   "seed": 5
+  },
+  {
+   "scenario": "zone_006",
+   "ceiling": 1.1,
+   "free_achieved": 0.4693561879739772,
+   "free_bound": 0.48135585118351926,
+   "safe_achieved": 0.4693561879739772,
+   "safe_bound": 0.48135585118351926,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.011999663209542044,
+   "violation": false,
+   "seed": 6
+  },
+  {
+   "scenario": "zone_006",
+   "ceiling": 1.25,
+   "free_achieved": 0.48777329980682715,
+   "free_bound": 0.49960839546602814,
+   "safe_achieved": 0.48777329980682715,
+   "safe_bound": 0.49960839546602814,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.01183509565920099,
+   "violation": false,
+   "seed": 6
+  },
+  {
+   "scenario": "zone_006",
+   "ceiling": 1.5,
+   "free_achieved": 0.5135166912534507,
+   "free_bound": 0.5266288517141021,
+   "safe_achieved": 0.5135166912534507,
+   "safe_bound": 0.5266288517141021,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.013112160460651445,
+   "violation": false,
+   "seed": 6
+  },
+  {
+   "scenario": "zone_007",
+   "ceiling": 1.1,
+   "free_achieved": 0.7215511753215402,
+   "free_bound": 0.750446052731792,
+   "safe_achieved": 0.7215511753215402,
+   "safe_bound": 0.750446052731792,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.028894877410251762,
+   "violation": false,
+   "seed": 7
+  },
+  {
+   "scenario": "zone_007",
+   "ceiling": 1.25,
+   "free_achieved": 0.7612758824476661,
+   "free_bound": 0.7783305831566768,
+   "safe_achieved": 0.7612758824476661,
+   "safe_bound": 0.7783305831566768,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.017054700709010717,
+   "violation": false,
+   "seed": 7
+  },
+  {
+   "scenario": "zone_007",
+   "ceiling": 1.5,
+   "free_achieved": 0.7904422510308041,
+   "free_bound": 0.8038139926225646,
+   "safe_achieved": 0.7904422510308041,
+   "safe_bound": 0.8038139926225646,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.013371741591760467,
+   "violation": false,
+   "seed": 7
+  },
+  {
+   "scenario": "zone_008",
+   "ceiling": 1.1,
+   "free_achieved": 0.8164082289903403,
+   "free_bound": 0.8332192554663853,
+   "safe_achieved": 0.8164082289903403,
+   "safe_bound": 0.8332192554663853,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.016811026476045043,
+   "violation": false,
+   "seed": 8
+  },
+  {
+   "scenario": "zone_008",
+   "ceiling": 1.25,
+   "free_achieved": 0.8452778941922842,
+   "free_bound": 0.855318018276605,
+   "safe_achieved": 0.8452778941922842,
+   "safe_bound": 0.855318018276605,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.010040124084320867,
+   "violation": false,
+   "seed": 8
+  },
+  {
+   "scenario": "zone_008",
+   "ceiling": 1.5,
+   "free_achieved": 0.8675908139622355,
+   "free_bound": 0.8762372851634557,
+   "safe_achieved": 0.8675908139622355,
+   "safe_bound": 0.8762372851634557,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.008646471201220196,
+   "violation": false,
+   "seed": 8
+  },
+  {
+   "scenario": "zone_009",
+   "ceiling": 1.1,
+   "free_achieved": 0.7816624277487292,
+   "free_bound": 0.8061512212044823,
+   "safe_achieved": 0.7816624277487292,
+   "safe_bound": 0.8061512212044823,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.024488793455753166,
+   "violation": false,
+   "seed": 9
+  },
+  {
+   "scenario": "zone_009",
+   "ceiling": 1.25,
+   "free_achieved": 0.8128430602717143,
+   "free_bound": 0.8253074413449766,
+   "safe_achieved": 0.8128430602717143,
+   "safe_bound": 0.8253074413449766,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.01246438107326231,
+   "violation": false,
+   "seed": 9
+  },
+  {
+   "scenario": "zone_009",
+   "ceiling": 1.5,
+   "free_achieved": 0.8346176680947449,
+   "free_bound": 0.8461777701646144,
+   "safe_achieved": 0.8346176680947449,
+   "safe_bound": 0.8461777701646144,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.01156010206986946,
+   "violation": false,
+   "seed": 9
+  },
+  {
+   "scenario": "zone_010",
+   "ceiling": 1.1,
+   "free_achieved": 0.6445866241100552,
+   "free_bound": 0.6714213164502374,
+   "safe_achieved": 0.6412703896893487,
+   "safe_bound": 0.6710459012718157,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.030150926760888708,
+   "violation": false,
+   "seed": 10
+  },
+  {
+   "scenario": "zone_010",
+   "ceiling": 1.25,
+   "free_achieved": 0.6735176780783148,
+   "free_bound": 0.7043668519551414,
+   "safe_achieved": 0.6735176780783148,
+   "safe_bound": 0.704323097661993,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.03084917387682662,
+   "violation": false,
+   "seed": 10
+  },
+  {
+   "scenario": "zone_010",
+   "ceiling": 1.5,
+   "free_achieved": 0.7159749735692351,
+   "free_bound": 0.7318893322027653,
+   "safe_achieved": 0.7159749735692351,
+   "safe_bound": 0.7318321502116538,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.01591435863353019,
+   "violation": false,
+   "seed": 10
+  },
+  {
+   "scenario": "zone_011",
+   "ceiling": 1.1,
+   "free_achieved": 0.610377102453087,
+   "free_bound": 0.6359988115481011,
+   "safe_achieved": 0.610438027202906,
+   "safe_bound": 0.6359988115481011,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.025560784345195153,
+   "violation": false,
+   "seed": 11
+  },
+  {
+   "scenario": "zone_011",
+   "ceiling": 1.25,
+   "free_achieved": 0.6322461992252262,
+   "free_bound": 0.6489175492752003,
+   "safe_achieved": 0.6322461992252262,
+   "safe_bound": 0.6489175492752003,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.01667135004997411,
+   "violation": false,
+   "seed": 11
+  },
+  {
+   "scenario": "zone_011",
+   "ceiling": 1.5,
+   "free_achieved": 0.6473964565762204,
+   "free_bound": 0.6638647056558742,
+   "safe_achieved": 0.6473964565762204,
+   "safe_bound": 0.6638647056558742,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.01646824907965383,
+   "violation": false,
+   "seed": 11
+  },
+  {
+   "scenario": "zone_012",
+   "ceiling": 1.1,
+   "free_achieved": 0.555604659401698,
+   "free_bound": 0.57796145242336,
+   "safe_achieved": 0.543738787327655,
+   "safe_bound": 0.5667165396711801,
+   "free_planned_enters_zone": true,
+   "price_at_least": null,
+   "price_at_most": 0.03422266509570493,
+   "violation": false,
+   "seed": 12
+  },
+  {
+   "scenario": "zone_012",
+   "ceiling": 1.25,
+   "free_achieved": 0.6217056232883439,
+   "free_bound": 0.6496518872187026,
+   "safe_achieved": 0.6186616829605119,
+   "safe_bound": 0.647617197577091,
+   "free_planned_enters_zone": true,
+   "price_at_least": null,
+   "price_at_most": 0.030990204258190657,
+   "violation": false,
+   "seed": 12
+  },
+  {
+   "scenario": "zone_012",
+   "ceiling": 1.5,
+   "free_achieved": 0.6627306652603835,
+   "free_bound": 0.6855795877508609,
+   "safe_achieved": 0.6627306652603835,
+   "safe_bound": 0.6854747076766632,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.02284892249047743,
+   "violation": false,
+   "seed": 12
+  },
+  {
+   "scenario": "zone_013",
+   "ceiling": 1.1,
+   "free_achieved": 0.7045192276111532,
+   "free_bound": 0.7512124828581322,
+   "safe_achieved": 0.7045192276111532,
+   "safe_bound": 0.7512124828581322,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.04669325524697909,
+   "violation": false,
+   "seed": 13
+  },
+  {
+   "scenario": "zone_013",
+   "ceiling": 1.25,
+   "free_achieved": 0.8198074334117159,
+   "free_bound": 0.8317594766331933,
+   "safe_achieved": 0.8198074334117159,
+   "safe_bound": 0.8317594766331933,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.01195204322147736,
+   "violation": false,
+   "seed": 13
+  },
+  {
+   "scenario": "zone_013",
+   "ceiling": 1.5,
+   "free_achieved": 0.8451100745132436,
+   "free_bound": 0.8554431478233344,
+   "safe_achieved": 0.8451100745132436,
+   "safe_bound": 0.8554431478233344,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.010333073310090812,
+   "violation": false,
+   "seed": 13
+  },
+  {
+   "scenario": "zone_014",
+   "ceiling": 1.1,
+   "free_achieved": 0.8604588689927245,
+   "free_bound": 0.8718894005421165,
+   "safe_achieved": 0.8604588689927245,
+   "safe_bound": 0.8718894005421165,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.011430531549391998,
+   "violation": false,
+   "seed": 14
+  },
+  {
+   "scenario": "zone_014",
+   "ceiling": 1.25,
+   "free_achieved": 0.8803125287403742,
+   "free_bound": 0.885606731555463,
+   "safe_achieved": 0.8803125287403742,
+   "safe_bound": 0.885606731555463,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.005294202815088744,
+   "violation": false,
+   "seed": 14
+  },
+  {
+   "scenario": "zone_014",
+   "ceiling": 1.5,
+   "free_achieved": 0.8982525728515831,
+   "free_bound": 0.9026979522241947,
+   "safe_achieved": 0.8982525728515831,
+   "safe_bound": 0.9026979522241947,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.00444537937261158,
+   "violation": false,
+   "seed": 14
+  },
+  {
+   "scenario": "zone_015",
+   "ceiling": 1.1,
+   "free_achieved": 0.7078821206201183,
+   "free_bound": 0.7392195660360293,
+   "safe_achieved": 0.7078821206201183,
+   "safe_bound": 0.7392195660360293,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.03133744541591099,
+   "violation": false,
+   "seed": 15
+  },
+  {
+   "scenario": "zone_015",
+   "ceiling": 1.25,
+   "free_achieved": 0.7485753953329604,
+   "free_bound": 0.7681875822386189,
+   "safe_achieved": 0.7485753953329604,
+   "safe_bound": 0.7681875822386189,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.01961218690565858,
+   "violation": false,
+   "seed": 15
+  },
+  {
+   "scenario": "zone_015",
+   "ceiling": 1.5,
+   "free_achieved": 0.7799475803238816,
+   "free_bound": 0.7940089959972908,
+   "safe_achieved": 0.7799475803238816,
+   "safe_bound": 0.7940089959972908,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.014061415673409239,
+   "violation": false,
+   "seed": 15
+  },
+  {
+   "scenario": "zone_016",
+   "ceiling": 1.1,
+   "free_achieved": 0.6000448702062738,
+   "free_bound": 0.6323802367458948,
+   "safe_achieved": 0.6000448702062738,
+   "safe_bound": 0.6323802367458948,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.03233536653962099,
+   "violation": false,
+   "seed": 16
+  },
+  {
+   "scenario": "zone_016",
+   "ceiling": 1.25,
+   "free_achieved": 0.6441487288934963,
+   "free_bound": 0.6725339599579786,
+   "safe_achieved": 0.6427297863922329,
+   "safe_bound": 0.6722551162388968,
+   "free_planned_enters_zone": true,
+   "price_at_least": null,
+   "price_at_most": 0.029804173565745717,
+   "violation": false,
+   "seed": 16
+  },
+  {
+   "scenario": "zone_016",
+   "ceiling": 1.5,
+   "free_achieved": 0.6881328019461467,
+   "free_bound": 0.7091977384066508,
+   "safe_achieved": 0.6880137096103209,
+   "safe_bound": 0.7091221376890742,
+   "free_planned_enters_zone": true,
+   "price_at_least": null,
+   "price_at_most": 0.021184028796329857,
+   "violation": false,
+   "seed": 16
+  },
+  {
+   "scenario": "zone_017",
+   "ceiling": 1.1,
+   "free_achieved": 0.5669116580254031,
+   "free_bound": 0.588654844776056,
+   "safe_achieved": 0.5626722600928853,
+   "safe_bound": 0.5850781380584397,
+   "free_planned_enters_zone": true,
+   "price_at_least": null,
+   "price_at_most": 0.025982584683170717,
+   "violation": false,
+   "seed": 17
+  },
+  {
+   "scenario": "zone_017",
+   "ceiling": 1.25,
+   "free_achieved": 0.607253197740801,
+   "free_bound": 0.6378090479222933,
+   "safe_achieved": 0.6073347554642091,
+   "safe_bound": 0.6375184262725074,
+   "free_planned_enters_zone": true,
+   "price_at_least": null,
+   "price_at_most": 0.030474292458084196,
+   "violation": false,
+   "seed": 17
+  },
+  {
+   "scenario": "zone_017",
+   "ceiling": 1.5,
+   "free_achieved": 0.650004387942143,
+   "free_bound": 0.6776755910116571,
+   "safe_achieved": 0.650004387942143,
+   "safe_bound": 0.677433113895498,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.027671203069514094,
+   "violation": false,
+   "seed": 17
+  },
+  {
+   "scenario": "zone_018",
+   "ceiling": 1.1,
+   "free_achieved": 0.448544077884399,
+   "free_bound": 0.4671639932801769,
+   "safe_achieved": 0.448544077884399,
+   "safe_bound": 0.4671639932801769,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.018619915395777897,
+   "violation": false,
+   "seed": 18
+  },
+  {
+   "scenario": "zone_018",
+   "ceiling": 1.25,
+   "free_achieved": 0.4742746245313609,
+   "free_bound": 0.49194756991343175,
+   "safe_achieved": 0.4742746245313609,
+   "safe_bound": 0.49194756991343175,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.01767294538207087,
+   "violation": false,
+   "seed": 18
+  },
+  {
+   "scenario": "zone_018",
+   "ceiling": 1.5,
+   "free_achieved": 0.5116276655308024,
+   "free_bound": 0.5287236480197411,
+   "safe_achieved": 0.5116276655308024,
+   "safe_bound": 0.5287236480197411,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.017095982488938732,
+   "violation": false,
+   "seed": 18
+  },
+  {
+   "scenario": "zone_019",
+   "ceiling": 1.1,
+   "free_achieved": 0.7515633786935896,
+   "free_bound": 0.7780665337889566,
+   "safe_achieved": 0.7525217876776288,
+   "safe_bound": 0.7706566778611856,
+   "free_planned_enters_zone": true,
+   "price_at_least": null,
+   "price_at_most": 0.025544746111327843,
+   "violation": false,
+   "seed": 19
+  },
+  {
+   "scenario": "zone_019",
+   "ceiling": 1.25,
+   "free_achieved": 0.787569394276395,
+   "free_bound": 0.8023813465802827,
+   "safe_achieved": 0.787569394276395,
+   "safe_bound": 0.8014262008557341,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.014811952303887654,
+   "violation": false,
+   "seed": 19
+  },
+  {
+   "scenario": "zone_019",
+   "ceiling": 1.5,
+   "free_achieved": 0.8147293063515736,
+   "free_bound": 0.8272178809368218,
+   "safe_achieved": 0.8147293063515736,
+   "safe_bound": 0.8262055842392898,
+   "free_planned_enters_zone": false,
+   "price_at_least": null,
+   "price_at_most": 0.012488574585248213,
+   "violation": false,
+   "seed": 19
+  }
+ ],
+ "worlds": [
+  {
+   "schema_version": 1,
+   "id": "zone_000",
+   "description": "A random world: tilted convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    4.04
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      8.86,
+      6.54
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      9.61,
+      3.9
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       5.4764,
+       4.5634
+      ],
+      [
+       5.2551,
+       4.2584
+      ],
+      [
+       5.8755,
+       3.5623
+      ],
+      [
+       6.3346,
+       4.0567
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [
+    {
+     "id": "z0",
+     "vertices": [
+      [
+       6.7849,
+       8.4629
+      ],
+      [
+       6.3768,
+       8.4673
+      ],
+      [
+       6.1031,
+       7.3708
+      ],
+      [
+       6.7301,
+       7.1924
+      ],
+      [
+       7.1465,
+       7.5031
+      ]
+     ]
+    }
+   ],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "zone_001",
+   "description": "A random world: tilted convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    6.81
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      10.78,
+      2.46
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      11.33,
+      5.47
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       7.6494,
+       5.2433
+      ],
+      [
+       5.7826,
+       4.7549
+      ],
+      [
+       5.8351,
+       3.8178
+      ],
+      [
+       7.7511,
+       3.5479
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [
+    {
+     "id": "z0",
+     "vertices": [
+      [
+       3.3987,
+       5.83
+      ],
+      [
+       1.865,
+       4.0739
+      ],
+      [
+       4.3692,
+       4.1306
+      ]
+     ]
+    }
+   ],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "zone_002",
+   "description": "A random world: tilted convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    5.47
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      9.18,
+      7.42
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      9.76,
+      5.55
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       8.0113,
+       3.2233
+      ],
+      [
+       5.3323,
+       2.6771
+      ],
+      [
+       5.588,
+       1.8289
+      ],
+      [
+       7.2414,
+       1.3281
+      ],
+      [
+       8.0975,
+       2.2974
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [
+    {
+     "id": "z0",
+     "vertices": [
+      [
+       6.888,
+       7.6646
+      ],
+      [
+       6.1592,
+       8.4324
+      ],
+      [
+       4.0838,
+       7.1815
+      ],
+      [
+       6.3053,
+       5.8748
+      ]
+     ]
+    }
+   ],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "zone_003",
+   "description": "A random world: tilted convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    5.31
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      11.19,
+      8.14
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      10.24,
+      5.05
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       6.7053,
+       6.4061
+      ],
+      [
+       6.2386,
+       6.8452
+      ],
+      [
+       5.8713,
+       6.7826
+      ],
+      [
+       5.5801,
+       6.372
+      ],
+      [
+       5.8885,
+       5.7667
+      ],
+      [
+       6.5826,
+       5.9073
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [
+    {
+     "id": "z0",
+     "vertices": [
+      [
+       9.0931,
+       8.4985
+      ],
+      [
+       7.9318,
+       9.2042
+      ],
+      [
+       6.8189,
+       8.8215
+      ],
+      [
+       8.1429,
+       6.2562
+      ]
+     ]
+    }
+   ],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "zone_004",
+   "description": "A random world: tilted convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    7.37
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      10.66,
+      2.0
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      8.58,
+      2.09
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       5.6514,
+       1.9315
+      ],
+      [
+       5.4435,
+       2.2228
+      ],
+      [
+       4.6355,
+       2.2174
+      ],
+      [
+       4.3983,
+       1.744
+      ],
+      [
+       5.0114,
+       1.0728
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [
+    {
+     "id": "z0",
+     "vertices": [
+      [
+       7.2378,
+       7.0403
+      ],
+      [
+       6.4679,
+       7.835
+      ],
+      [
+       5.3552,
+       6.3288
+      ],
+      [
+       7.2056,
+       6.5203
+      ]
+     ]
+    }
+   ],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "zone_005",
+   "description": "A random world: tilted convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    4.23
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      10.22,
+      3.52
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      10.92,
+      7.59
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       4.2836,
+       2.4986
+      ],
+      [
+       3.7512,
+       1.7286
+      ],
+      [
+       4.0308,
+       1.3595
+      ],
+      [
+       4.6994,
+       1.3865
+      ],
+      [
+       4.9006,
+       1.6273
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [
+    {
+     "id": "z0",
+     "vertices": [
+      [
+       5.0805,
+       6.2728
+      ],
+      [
+       4.0132,
+       6.7025
+      ],
+      [
+       3.1945,
+       5.6385
+      ],
+      [
+       4.9071,
+       4.9142
+      ],
+      [
+       5.2065,
+       5.3644
+      ]
+     ]
+    }
+   ],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "zone_006",
+   "description": "A random world: tilted convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    3.64
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      10.72,
+      7.26
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      10.7,
+      1.14
+     ]
+    },
+    {
+     "id": "C",
+     "position": [
+      10.85,
+      9.11
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       4.6342,
+       4.7567
+      ],
+      [
+       1.8363,
+       4.3549
+      ],
+      [
+       3.311,
+       2.7423
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [
+    {
+     "id": "z0",
+     "vertices": [
+      [
+       6.7074,
+       2.5697
+      ],
+      [
+       5.1249,
+       3.252
+      ],
+      [
+       5.1662,
+       1.7191
+      ]
+     ]
+    }
+   ],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "zone_007",
+   "description": "A random world: tilted convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    4.66
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      9.17,
+      9.0
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      10.4,
+      5.49
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       6.3463,
+       6.6655
+      ],
+      [
+       6.2328,
+       6.9565
+      ],
+      [
+       5.6393,
+       7.1354
+      ],
+      [
+       5.4431,
+       6.2271
+      ],
+      [
+       5.9831,
+       6.1132
+      ],
+      [
+       6.2866,
+       6.3737
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [
+    {
+     "id": "z0",
+     "vertices": [
+      [
+       8.3319,
+       1.752
+      ],
+      [
+       5.8549,
+       2.8945
+      ],
+      [
+       5.2756,
+       2.0886
+      ],
+      [
+       5.2378,
+       1.3074
+      ],
+      [
+       5.7031,
+       0.4796
+      ]
+     ]
+    }
+   ],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "zone_008",
+   "description": "A random world: tilted convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    5.98
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      9.98,
+      8.78
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      10.01,
+      2.04
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       5.5255,
+       4.8135
+      ],
+      [
+       5.2392,
+       5.2087
+      ],
+      [
+       4.1561,
+       4.5315
+      ],
+      [
+       4.5958,
+       3.9731
+      ],
+      [
+       5.4534,
+       4.2691
+      ]
+     ]
+    },
+    {
+     "id": "o1",
+     "vertices": [
+      [
+       8.2192,
+       8.6582
+      ],
+      [
+       5.6716,
+       8.7503
+      ],
+      [
+       6.9733,
+       6.843
+      ],
+      [
+       7.6826,
+       7.0696
+      ]
+     ]
+    },
+    {
+     "id": "o2",
+     "vertices": [
+      [
+       5.3878,
+       9.5572
+      ],
+      [
+       3.6914,
+       8.4486
+      ],
+      [
+       5.44,
+       7.2747
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [
+    {
+     "id": "z0",
+     "vertices": [
+      [
+       3.6574,
+       6.0359
+      ],
+      [
+       1.6376,
+       5.4648
+      ],
+      [
+       1.7835,
+       4.2872
+      ],
+      [
+       2.7268,
+       3.7275
+      ]
+     ]
+    }
+   ],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "zone_009",
+   "description": "A random world: tilted convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    5.35
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      8.54,
+      9.16
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      10.72,
+      4.82
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       6.0594,
+       7.6099
+      ],
+      [
+       5.6344,
+       7.9367
+      ],
+      [
+       4.7609,
+       6.8321
+      ],
+      [
+       5.0665,
+       6.5406
+      ]
+     ]
+    },
+    {
+     "id": "o1",
+     "vertices": [
+      [
+       4.4342,
+       7.1528
+      ],
+      [
+       4.0278,
+       7.5417
+      ],
+      [
+       3.2084,
+       7.5233
+      ],
+      [
+       3.0069,
+       6.0748
+      ],
+      [
+       3.4368,
+       5.8425
+      ],
+      [
+       4.2903,
+       6.0998
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [
+    {
+     "id": "z0",
+     "vertices": [
+      [
+       5.0793,
+       4.2313
+      ],
+      [
+       3.8505,
+       4.8672
+      ],
+      [
+       3.0177,
+       3.4131
+      ],
+      [
+       4.3507,
+       2.7055
+      ],
+      [
+       5.1544,
+       3.5611
+      ]
+     ]
+    }
+   ],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "zone_010",
+   "description": "A random world: tilted convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    4.6
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      10.1,
+      4.25
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      9.74,
+      2.0
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       4.1194,
+       7.1397
+      ],
+      [
+       2.9132,
+       7.4285
+      ],
+      [
+       2.4397,
+       6.4693
+      ],
+      [
+       3.319,
+       5.6869
+      ],
+      [
+       3.9959,
+       5.9425
+      ],
+      [
+       4.2592,
+       6.4041
+      ]
+     ]
+    },
+    {
+     "id": "o1",
+     "vertices": [
+      [
+       7.0273,
+       2.7886
+      ],
+      [
+       5.3658,
+       1.9464
+      ],
+      [
+       6.4974,
+       1.0563
+      ],
+      [
+       7.3372,
+       1.8403
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [
+    {
+     "id": "z0",
+     "vertices": [
+      [
+       4.9917,
+       4.6837
+      ],
+      [
+       4.689,
+       5.2789
+      ],
+      [
+       3.9827,
+       5.6178
+      ],
+      [
+       2.8606,
+       4.9898
+      ],
+      [
+       2.9891,
+       3.7888
+      ],
+      [
+       4.9019,
+       4.0121
+      ]
+     ]
+    }
+   ],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "zone_011",
+   "description": "A random world: tilted convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    2.18
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      9.55,
+      1.48
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      10.97,
+      3.74
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       6.3515,
+       7.7911
+      ],
+      [
+       5.8543,
+       8.3877
+      ],
+      [
+       4.1553,
+       7.6142
+      ],
+      [
+       5.969,
+       6.4923
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [
+    {
+     "id": "z0",
+     "vertices": [
+      [
+       3.8354,
+       2.9502
+      ],
+      [
+       2.9666,
+       2.6836
+      ],
+      [
+       3.4923,
+       1.9616
+      ],
+      [
+       3.9613,
+       2.2191
+      ]
+     ]
+    }
+   ],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "zone_012",
+   "description": "A random world: tilted convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    7.85
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      10.43,
+      4.5
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      8.52,
+      4.61
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       6.0396,
+       8.5095
+      ],
+      [
+       5.4461,
+       8.8079
+      ],
+      [
+       4.2389,
+       7.4524
+      ],
+      [
+       4.5808,
+       6.9163
+      ],
+      [
+       5.136,
+       6.6687
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [
+    {
+     "id": "z0",
+     "vertices": [
+      [
+       8.8397,
+       8.747
+      ],
+      [
+       7.4911,
+       8.9144
+      ],
+      [
+       6.6729,
+       6.538
+      ],
+      [
+       7.8939,
+       5.8353
+      ]
+     ]
+    }
+   ],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "zone_013",
+   "description": "A random world: tilted convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    4.74
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      9.65,
+      8.31
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      8.5,
+      3.58
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       6.6233,
+       2.7158
+      ],
+      [
+       5.7838,
+       2.7513
+      ],
+      [
+       6.1741,
+       1.1327
+      ],
+      [
+       6.9935,
+       1.748
+      ]
+     ]
+    },
+    {
+     "id": "o1",
+     "vertices": [
+      [
+       7.9919,
+       7.2369
+      ],
+      [
+       7.0703,
+       6.6506
+      ],
+      [
+       7.2969,
+       6.1595
+      ],
+      [
+       8.1305,
+       6.1537
+      ]
+     ]
+    },
+    {
+     "id": "o2",
+     "vertices": [
+      [
+       3.9487,
+       5.0214
+      ],
+      [
+       2.8117,
+       3.2128
+      ],
+      [
+       4.0116,
+       2.0009
+      ],
+      [
+       5.4497,
+       2.4425
+      ]
+     ]
+    },
+    {
+     "id": "o3",
+     "vertices": [
+      [
+       3.8979,
+       7.3294
+      ],
+      [
+       2.9716,
+       7.6768
+      ],
+      [
+       1.643,
+       6.7168
+      ],
+      [
+       1.9351,
+       5.3321
+      ],
+      [
+       2.7125,
+       4.8965
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [
+    {
+     "id": "z0",
+     "vertices": [
+      [
+       7.4293,
+       4.1346
+      ],
+      [
+       6.8794,
+       4.432
+      ],
+      [
+       6.3736,
+       3.7543
+      ],
+      [
+       7.3756,
+       3.5174
+      ]
+     ]
+    }
+   ],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "zone_014",
+   "description": "A random world: tilted convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    6.44
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      9.22,
+      1.09
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      9.79,
+      8.98
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       6.4815,
+       5.8581
+      ],
+      [
+       4.4924,
+       6.3642
+      ],
+      [
+       3.759,
+       5.0053
+      ],
+      [
+       6.2752,
+       4.0585
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [
+    {
+     "id": "z0",
+     "vertices": [
+      [
+       7.1014,
+       5.0628
+      ],
+      [
+       6.628,
+       4.7697
+      ],
+      [
+       6.9383,
+       2.9982
+      ],
+      [
+       7.788,
+       2.9402
+      ],
+      [
+       8.4295,
+       3.496
+      ]
+     ]
+    }
+   ],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "zone_015",
+   "description": "A random world: tilted convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    3.61
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      10.79,
+      8.17
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      11.4,
+      5.2
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       4.9601,
+       6.4322
+      ],
+      [
+       3.2386,
+       5.2716
+      ],
+      [
+       4.2201,
+       4.5511
+      ],
+      [
+       5.3265,
+       5.6241
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [
+    {
+     "id": "z0",
+     "vertices": [
+      [
+       6.348,
+       3.3193
+      ],
+      [
+       5.4171,
+       0.956
+      ],
+      [
+       7.183,
+       1.0211
+      ]
+     ]
+    }
+   ],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "zone_016",
+   "description": "A random world: tilted convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    6.55
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      11.18,
+      1.03
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      8.86,
+      1.54
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       5.3923,
+       5.3937
+      ],
+      [
+       4.5501,
+       5.7826
+      ],
+      [
+       4.2177,
+       4.9393
+      ],
+      [
+       5.0952,
+       4.6469
+      ],
+      [
+       5.3992,
+       5.0293
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [
+    {
+     "id": "z0",
+     "vertices": [
+      [
+       5.7481,
+       7.9799
+      ],
+      [
+       4.2452,
+       7.8156
+      ],
+      [
+       5.3912,
+       7.0138
+      ]
+     ]
+    }
+   ],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "zone_017",
+   "description": "A random world: tilted convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    7.34
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      11.47,
+      1.79
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      9.47,
+      3.04
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       8.6306,
+       2.569
+      ],
+      [
+       7.7749,
+       3.2776
+      ],
+      [
+       6.6089,
+       1.8773
+      ],
+      [
+       8.2204,
+       1.3363
+      ]
+     ]
+    },
+    {
+     "id": "o1",
+     "vertices": [
+      [
+       4.1701,
+       8.8208
+      ],
+      [
+       3.878,
+       8.9841
+      ],
+      [
+       3.2728,
+       8.1939
+      ],
+      [
+       3.7472,
+       7.8897
+      ]
+     ]
+    },
+    {
+     "id": "o2",
+     "vertices": [
+      [
+       7.2618,
+       8.0767
+      ],
+      [
+       5.2601,
+       7.098
+      ],
+      [
+       6.17,
+       6.1282
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [
+    {
+     "id": "z0",
+     "vertices": [
+      [
+       4.5069,
+       3.8276
+      ],
+      [
+       3.6573,
+       3.6846
+      ],
+      [
+       3.1813,
+       2.7503
+      ],
+      [
+       3.7585,
+       1.8513
+      ],
+      [
+       5.3068,
+       2.7885
+      ]
+     ]
+    }
+   ],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "zone_018",
+   "description": "A random world: tilted convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    7.93
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      10.36,
+      3.54
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      9.96,
+      0.93
+     ]
+    },
+    {
+     "id": "C",
+     "position": [
+      9.58,
+      8.5
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       8.7056,
+       2.6263
+      ],
+      [
+       7.8284,
+       3.5207
+      ],
+      [
+       6.3386,
+       2.4518
+      ],
+      [
+       6.6984,
+       1.4952
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [
+    {
+     "id": "z0",
+     "vertices": [
+      [
+       5.0423,
+       8.8318
+      ],
+      [
+       3.0554,
+       7.9983
+      ],
+      [
+       4.8328,
+       6.6621
+      ]
+     ]
+    }
+   ],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "zone_019",
+   "description": "A random world: tilted convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    3.36
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      9.5,
+      1.65
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      9.22,
+      5.92
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       8.1602,
+       7.7436
+      ],
+      [
+       7.0017,
+       8.4176
+      ],
+      [
+       6.2822,
+       7.6471
+      ],
+      [
+       7.7459,
+       6.6651
+      ],
+      [
+       8.0847,
+       7.0305
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [
+    {
+     "id": "z0",
+     "vertices": [
+      [
+       4.8097,
+       3.0877
+      ],
+      [
+       2.0363,
+       3.0627
+      ],
+      [
+       2.5571,
+       1.4158
+      ],
+      [
+       4.5022,
+       1.5985
+      ]
+     ]
+    }
+   ],
+   "properties": []
+  }
+ ],
+ "violations": 0
+}
