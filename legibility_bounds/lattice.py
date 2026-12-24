@@ -37,7 +37,7 @@ by a benchmark whose walls all lie along lattice lines.
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import numpy as np
 
@@ -149,7 +149,7 @@ def _crossings_with_circle(px, py, radius, a, b, tolerance):
 # Cell kinds, in the order they are preferred. Each is a different reason a
 # cell's free part can be bounded from one representative point, and the
 # argument for each is short enough to state where it is used.
-CLEAR, EDGE, STAR, UNCERTIFIED, DEAD = 0, 1, 2, 3, 4
+CLEAR, EDGE, STAR, UNCERTIFIED, DEAD, PIECES = 0, 1, 2, 3, 4, 5
 
 # How far a representative that sits on an obstacle edge is moved off it. The
 # foot of a perpendicular is computed in floating point and may land a rounding
@@ -216,10 +216,24 @@ class CellCover:
                  star shaped about v, so v is the representative and the detour
                  is the furthest corner of the cell from v. This covers a cell
                  holding a corner, and a cell a sharp corner passes through.
-    uncertified  none of the above. The cell is kept, with a detour of
-                 infinity, which downstream means a belief of one and a
-                 reachability test on Euclidean distance alone.
-    dead         the disc lies wholly inside one polygon, so there is no free
+    pieces       anything else that can be settled: a cell at a reflex corner
+                 of a non-convex obstacle given as convex polygons that
+                 overlap, a cell in a narrow passage between two obstacles, a
+                 cell holding a corner of one polygon beside another. The
+                 cell's square is cut along the edge lines of the polygons
+                 that meet it into convex pieces of free space. Each piece is
+                 bounded from its own centroid, which sees all of it, and the
+                 cell takes the worst of its pieces. They are listed in
+                 `pieces`, and the cell's own detour is zero because the
+                 lattice stores the combined result.
+    uncertified  what is left: a cell met by two polygons that touch without
+                 overlapping. Obstacles are open, so the line they share is
+                 free and has no width, and no point with room around it
+                 represents it. The cell is kept, with a detour of infinity,
+                 which downstream means a belief of one and a reachability
+                 test on Euclidean distance alone.
+    dead         the disc lies wholly inside one polygon, or the polygons that
+                 meet the cell leave none of it free, so there is no free
                  point to bound.
 
     An earlier version dropped every cell whose lattice point was inside an
@@ -236,6 +250,158 @@ class CellCover:
     star_vertex: np.ndarray
     vertices: tuple
     centre_free: np.ndarray
+    pieces: dict = field(default_factory=dict)
+
+
+def _clip(points, a, b, keep_left: bool):
+    """The part of a convex polygon on one closed side of the line from a to b."""
+    ax, ay, bx, by = a[0], a[1], b[0], b[1]
+    sign = 1.0 if keep_left else -1.0
+    out = []
+    count = len(points)
+    for i in range(count):
+        p, q = points[i], points[(i + 1) % count]
+        sp = sign * ((bx - ax) * (p[1] - ay) - (by - ay) * (p[0] - ax))
+        sq = sign * ((bx - ax) * (q[1] - ay) - (by - ay) * (q[0] - ax))
+        if sp >= 0.0:
+            out.append(p)
+        if (sp > 0.0 and sq < 0.0) or (sp < 0.0 and sq > 0.0):
+            t = sp / (sp - sq)
+            out.append((p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])))
+    return out
+
+
+def _area(points) -> float:
+    total = 0.0
+    for i in range(len(points)):
+        (x0, y0), (x1, y1) = points[i], points[(i + 1) % len(points)]
+        total += x0 * y1 - x1 * y0
+    return total / 2.0
+
+
+# A piece thinner than this about its own centroid is not trusted to contain
+# that centroid once rounding is allowed for, and its cell stays uncertified.
+PIECE_MARGIN = 1e-11
+
+
+def free_pieces(square, polygons):
+    """Cut what is free of a convex region into convex pieces.
+
+    Taking a convex polygon K out of a convex region leaves, for each edge of
+    K in turn, the part of what remains that is on the outer side of that
+    edge. Each such part is convex, they cover everything outside K, and what
+    is left at the end is inside K. Doing that for every polygon in turn
+    leaves convex pieces whose union is the region less all the polygons.
+
+    Returns one `(x, y, reach)` per piece: its centroid and the distance
+    within which every point of the piece lies from it. A piece is convex and
+    free, so the straight segment from its centroid to any of its points is
+    free, and `reach` bounds a geodesic distance and not only a Euclidean
+    one. Returns None when some piece is too thin to be trusted, and an empty
+    list when nothing of the region is free.
+    """
+    pieces = [list(square)]
+    for polygon in polygons:
+        edges = [
+            ((float(a[0]), float(a[1])), (float(b[0]), float(b[1])))
+            for a, b in polygon.edges()
+        ]
+        kept = []
+        for piece in pieces:
+            rest = piece
+            for a, b in edges:
+                outer = _clip(rest, a, b, keep_left=False)
+                if len(outer) >= 3 and _area(outer) > 0.0:
+                    kept.append(outer)
+                rest = _clip(rest, a, b, keep_left=True)
+                if len(rest) < 3:
+                    break
+        pieces = kept
+    out = []
+    for piece in pieces:
+        area = _area(piece)
+        cx = cy = 0.0
+        for i in range(len(piece)):
+            (x0, y0), (x1, y1) = piece[i], piece[(i + 1) % len(piece)]
+            weight = x0 * y1 - x1 * y0
+            cx += (x0 + x1) * weight
+            cy += (y0 + y1) * weight
+        cx, cy = cx / (6.0 * area), cy / (6.0 * area)
+        margin = math.inf
+        for i in range(len(piece)):
+            (x0, y0), (x1, y1) = piece[i], piece[(i + 1) % len(piece)]
+            length = math.hypot(x1 - x0, y1 - y0)
+            if length == 0.0:
+                continue
+            margin = min(margin, ((x1 - x0) * (cy - y0) - (y1 - y0) * (cx - x0)) / length)
+        if not margin >= PIECE_MARGIN:
+            return None
+        reach = max(math.hypot(x - cx, y - cy) for x, y in piece) + 1e-9
+        out.append((cx, cy, reach))
+    return out
+
+
+def _reaches(polygon, x: float, y: float, reach: float) -> bool:
+    """Whether a convex polygon comes within `reach` of a point."""
+    inside = True
+    nearest = math.inf
+    for a, b in polygon.edges():
+        ex, ey = float(b[0]) - float(a[0]), float(b[1]) - float(a[1])
+        if ex * (y - float(a[1])) - ey * (x - float(a[0])) < 0.0:
+            inside = False
+        t = ((x - float(a[0])) * ex + (y - float(a[1])) * ey) / (ex * ex + ey * ey)
+        t = min(1.0, max(0.0, t))
+        nearest = min(
+            nearest, math.hypot(x - (float(a[0]) + t * ex), y - (float(a[1]) + t * ey))
+        )
+    return inside or nearest <= reach
+
+
+def touching_pairs(polygons, within: float = 1e-7):
+    """Pairs of polygons that touch without overlapping.
+
+    Two convex polygons overlap when a corner of one is strictly inside the
+    other or two of their edges cross. A pair that does neither and still
+    comes within `within` of one another shares a boundary and nothing else,
+    which leaves a free passage of no width between them.
+    """
+    from legible_motion_bench.geometry import segment_segment_distance
+
+    def strictly_inside(point, polygon):
+        return all(
+            (float(b[0]) - float(a[0])) * (point[1] - float(a[1]))
+            - (float(b[1]) - float(a[1])) * (point[0] - float(a[0])) > 1e-12
+            for a, b in polygon.edges()
+        )
+
+    def cross(a, b, c, d):
+        def turn(p, q, r):
+            return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+        return (
+            turn(a, b, c) * turn(a, b, d) < 0.0 and turn(c, d, a) * turn(c, d, b) < 0.0
+        )
+
+    out = set()
+    for i, first in enumerate(polygons):
+        for j in range(i + 1, len(polygons)):
+            second = polygons[j]
+            overlap = (
+                any(strictly_inside(v, second) for v in first.vertices)
+                or any(strictly_inside(v, first) for v in second.vertices)
+                or any(
+                    cross(a, b, c, d)
+                    for a, b in first.edges() for c, d in second.edges()
+                )
+            )
+            if overlap:
+                continue
+            gap = min(
+                segment_segment_distance(a, b, c, d)
+                for a, b in first.edges() for c, d in second.edges()
+            )
+            if gap <= within:
+                out.add((i, j))
+    return out
 
 
 def classify_cells(px, py, polygons, grid: float) -> CellCover:
@@ -343,6 +509,37 @@ def classify_cells(px, py, polygons, grid: float) -> CellCover:
     moved = (kind == EDGE) & edge_inside
     rep_x = np.where(moved, foot_x, rep_x)
     rep_y = np.where(moved, foot_y, rep_y)
+
+    # Whatever none of the three arguments settles is cut into convex pieces.
+    # There are few such cells, so each is done on its own in plain arithmetic.
+    pieces = {}
+    left_over = np.argwhere(kind == UNCERTIFIED)
+    if len(left_over):
+        touching = touching_pairs(polygons)
+        reach = radius * (1.0 + 2e-6) + 1e-9
+        # A little more than the cell, so that a sliver of free space lying
+        # along the cell's own boundary is cut wide enough to be seen.
+        half = grid / 2.0 * (1.0 + 1e-6) + 1e-9
+        for row, col in left_over:
+            x, y = float(px[row, col]), float(py[row, col])
+            near = [i for i, polygon in enumerate(polygons) if _reaches(polygon, x, y, reach)]
+            if any((i, j) in touching for i in near for j in near):
+                continue
+            square = [
+                (x - half, y - half), (x + half, y - half),
+                (x + half, y + half), (x - half, y + half),
+            ]
+            found = free_pieces(square, [polygons[i] for i in near])
+            if found is None:
+                continue
+            if not found:
+                kind[row, col] = DEAD
+                continue
+            pieces[(int(row), int(col))] = found
+            kind[row, col] = PIECES
+            detour[row, col] = 0.0
+            rep_x[row, col], rep_y[row, col] = found[0][0], found[0][1]
+
     for index, (v, _reach) in enumerate(vertices):
         here = (kind == STAR) & (star_vertex == index)
         rep_x = np.where(here, v[0], rep_x)
@@ -350,7 +547,7 @@ def classify_cells(px, py, polygons, grid: float) -> CellCover:
     star_vertex = np.where(kind == STAR, star_vertex, -1)
     return CellCover(
         kind, detour, rep_x, rep_y, star_vertex,
-        tuple(v for v, _reach in vertices), centre_free,
+        tuple(v for v, _reach in vertices), centre_free, pieces,
     )
 
 
@@ -530,6 +727,39 @@ def _costs_at_representatives(cover, polygons, index, targets, wanted, progress)
     return costs
 
 
+def _piece_costs(cover, polygons, index, wanted):
+    """Exact cost-to-go from every piece's centroid, for the cells cut in pieces.
+
+    These are few and sit against obstacle boundaries, so each distance is
+    asked of the vendored index, which decides every grazing case exactly. A
+    cell with a centroid that turns out not to be free, which rounding could
+    in principle produce, is handed back to the fallback.
+    """
+    from legible_motion_bench.costs import UnreachableGoal
+
+    out = {}
+    for cell, found in list(cover.pieces.items()):
+        rows = []
+        for x, y, reach in found:
+            if any(polygon.contains_interior((x, y)) for polygon in polygons):
+                rows = None
+                break
+            costs = {}
+            for target in wanted:
+                try:
+                    costs[target] = index.cost_to((x, y), target)
+                except UnreachableGoal:
+                    costs[target] = math.inf
+            rows.append((reach, costs))
+        if rows is None:
+            cover.kind[cell] = UNCERTIFIED
+            cover.detour[cell] = np.inf
+            del cover.pieces[cell]
+            continue
+        out[cell] = rows
+    return out
+
+
 def build(
     scenario: Scenario,
     observer: Observer,
@@ -579,10 +809,18 @@ def build(
     # representative; see CellCover for what that buys and why it is needed.
     motion_cover = classify_cells(mesh_x, mesh_y, blockers, grid)
     motion_index = CostToGoIndex(blockers, targets) if blockers else None
+    motion_pieces = (
+        _piece_costs(motion_cover, blockers, motion_index, wanted) if blockers else {}
+    )
     motion = _costs_at_representatives(
         motion_cover, blockers, motion_index, targets, wanted, progress
     )
-    to_start, to_goal = motion[start], motion[goal]
+    to_start, to_goal = motion[start].copy(), motion[goal].copy()
+    # A cell cut in pieces has spent at least what its nearest piece has, and
+    # each piece at least its centroid's distance less its own reach.
+    for cell, rows in motion_pieces.items():
+        to_start[cell] = min(costs[start] - reach for reach, costs in rows)
+        to_goal[cell] = min(costs[goal] - reach for reach, costs in rows)
     certified_motion = np.isfinite(motion_cover.detour)
     usable = (motion_cover.kind != DEAD) & (
         ~certified_motion | (np.isfinite(to_start) & np.isfinite(to_goal))
@@ -605,12 +843,18 @@ def build(
         near = np.zeros(mesh_x.shape, dtype=bool)
         detour = np.full(mesh_x.shape, radius)
         seen = {p: np.hypot(mesh_x - p[0], mesh_y - p[1]) for p in goal_positions}
+        belief_pieces = {}
     elif blockers == obstacles:
         near = motion_cover.kind != CLEAR
         detour = motion_detour
         seen = motion
+        belief_pieces = motion_pieces
     else:
         belief_cover = classify_cells(mesh_x, mesh_y, obstacles, grid)
+        belief_pieces = (
+            _piece_costs(belief_cover, obstacles, index, goal_positions)
+            if obstacles else {}
+        )
         near = belief_cover.kind != CLEAR
         detour = np.where(
             (belief_cover.kind == UNCERTIFIED) | (belief_cover.kind == DEAD),
@@ -648,6 +892,26 @@ def build(
         known &= False
 
     detour = np.where(known | (not terms), detour, np.inf)
+    # A cell cut in pieces is bounded piece by piece and takes the largest
+    # bound among them. Stored as log odds with no detour left to apply, which
+    # is the same number `belief_bound` would otherwise compute.
+    if terms:
+        for cell, rows in belief_pieces.items():
+            worst = math.inf
+            for reach, costs in rows:
+                if not all(math.isfinite(costs[g.position]) for g in scenario.goals):
+                    continue
+                own_here = baseline[true_goal] - costs[true_position]
+                parts = [
+                    math.log(prior[g.id] / prior[true_goal])
+                    + observer.beta * ((baseline[g.id] - costs[g.position]) - own_here)
+                    for g in scenario.goals if g.id != true_goal
+                ]
+                top = max(parts)
+                here = top + math.log(sum(math.exp(v - top) for v in parts))
+                worst = min(worst, here - 2.0 * observer.beta * reach)
+            log_odds[cell] = worst
+            detour[cell] = 0.0 if math.isfinite(worst) else np.inf
     belief = np.where(usable & np.isfinite(detour), _sigmoid(-log_odds), 0.0)
     if not terms:
         belief = np.where(usable, 1.0, 0.0)
@@ -694,9 +958,15 @@ def _geodesic_costs(mesh_x, mesh_y, obstacles, index, nodes_from, wanted, progre
     nodes, seen = [], set()
     for obstacle in obstacles:
         for vertex in obstacle.vertices:
-            if vertex not in seen:
-                seen.add(vertex)
-                nodes.append(vertex)
+            if vertex in seen:
+                continue
+            seen.add(vertex)
+            # A corner of one convex piece that lies inside another is not in
+            # free space. No shortest path turns at it and nothing sees it, so
+            # it is not a node.
+            if any(other.contains_interior(vertex) for other in obstacles):
+                continue
+            nodes.append(vertex)
     for target in nodes_from:
         if target not in seen:
             seen.add(target)

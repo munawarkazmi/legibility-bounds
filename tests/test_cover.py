@@ -154,10 +154,39 @@ def test_a_sharp_corner_passing_through_a_cell_is_still_bounded():
     assert np.isfinite(built.belief_bound()[near]).all()
 
 
-def test_a_cell_two_obstacles_share_is_kept_and_claims_nothing():
+def test_a_passage_between_two_walls_is_bounded_from_a_point_inside_it():
+    """Two walls with a narrow passage between them, narrower than a cell.
+
+    What is free in such a cell is the strip between the two walls, which is
+    convex, so it is cut out as one piece and bounded from its own centroid.
+    It used to fall to the fallback.
+    """
     scenario = _world([
         [[4.0, 2.0], [5.0, 2.0], [5.0, 6.0], [4.0, 6.0]],
         [[5.04, 2.0], [6.0, 2.0], [6.0, 6.0], [5.04, 6.0]],
+    ])
+    built = lattice_module.build(scenario, vendored.Observer(), GRID)
+    between = (np.abs(built.x - 5.0) < 0.01) & (built.y > 3.0) & (built.y < 5.0)
+    assert between.any()
+    assert (built.kind[between] == lattice_module.PIECES).all()
+    assert built.usable[between].all()
+    assert (built.belief_bound()[between] < 1.0).all()
+    assert np.isfinite(built.motion_detour[between]).all()
+    # Nothing in the passage is nearer the start than the passage itself.
+    spent, _left = built.arc_bounds()
+    assert (spent[between] > 3.0).all()
+
+
+def test_two_walls_that_touch_leave_a_cell_that_claims_nothing():
+    """A passage of no width is not something to certify either way.
+
+    Obstacles are open, so the line two walls share is free and a path may run
+    along it. The cell is kept, so the bound allows for that, and it is given
+    a belief of one, because no point with room around it represents it.
+    """
+    scenario = _world([
+        [[4.0, 2.0], [5.0, 2.0], [5.0, 6.0], [4.0, 6.0]],
+        [[5.0, 2.0], [6.0, 2.0], [6.0, 6.0], [5.0, 6.0]],
     ])
     built = lattice_module.build(scenario, vendored.Observer(), GRID)
     between = (np.abs(built.x - 5.0) < 0.01) & (built.y > 3.0) & (built.y < 5.0)
@@ -166,6 +195,131 @@ def test_a_cell_two_obstacles_share_is_kept_and_claims_nothing():
     assert built.usable[between].all()
     assert (built.belief_bound()[between] == 1.0).all()
     assert not np.isfinite(built.motion_detour[between]).any()
+
+
+def test_the_pieces_of_a_cell_cover_what_is_free_and_nothing_else():
+    """The cut into convex pieces on its own, against a cloud of points.
+
+    A square and two or three random convex polygons laid over it. Every free
+    point of the cloud has to lie within some piece's reach of its centroid,
+    every centroid has to be free, and when no piece is returned there must
+    be no free point.
+    """
+    from legible_motion_bench.geometry import ConvexPolygon
+
+    rng = random.Random(11)
+    half = 0.05
+    square = [(-half, -half), (half, -half), (half, half), (-half, half)]
+    cloud = [(rng.uniform(-half, half), rng.uniform(-half, half)) for _ in range(900)]
+    settled = empty = 0
+    for trial in range(250):
+        polygons = []
+        for k in range(rng.choice([2, 2, 3])):
+            cx, cy = rng.uniform(-0.12, 0.12), rng.uniform(-0.12, 0.12)
+            turns = sorted(rng.uniform(0.0, 2.0 * math.pi) for _ in range(rng.choice([3, 4, 5])))
+            size = rng.uniform(0.05, 0.3)
+            vertices = tuple(
+                (cx + size * math.cos(t), cy + size * math.sin(t)) for t in turns
+            )
+            try:
+                polygons.append(ConvexPolygon(f"p{k}", vertices))
+            except Exception:
+                continue
+        if len(polygons) < 2:
+            continue
+        found = lattice_module.free_pieces(square, polygons)
+        if found is None:
+            continue
+        free = [p for p in cloud if not any(q.contains_interior(p) for q in polygons)]
+        if not found:
+            empty += 1
+            assert not free
+            continue
+        settled += 1
+        for x, y, reach in found:
+            assert not any(q.contains_interior((x, y)) for q in polygons)
+            assert reach <= 2.0 * half * math.sqrt(2) + 1e-6
+        for px, py in free:
+            # Within reach of a centroid it can see: the segment between them
+            # must not pass through any polygon.
+            assert any(
+                math.hypot(px - x, py - y) <= reach
+                and not any(q.segment_enters_interior((x, y), (px, py)) for q in polygons)
+                for x, y, reach in found
+            ), f"trial {trial}: a free point at {(px, py)} is in no piece"
+    assert settled > 120 and empty > 5
+
+
+def test_polygons_that_touch_are_told_from_polygons_that_overlap():
+    from legible_motion_bench.geometry import ConvexPolygon
+
+    left = ConvexPolygon("left", ((4.0, 2.0), (5.0, 2.0), (5.0, 6.0), (4.0, 6.0)))
+    flush = ConvexPolygon("flush", ((5.0, 2.0), (6.0, 2.0), (6.0, 6.0), (5.0, 6.0)))
+    lapping = ConvexPolygon("lapping", ((4.6, 3.0), (6.0, 3.0), (6.0, 5.0), (4.6, 5.0)))
+    apart = ConvexPolygon("apart", ((5.2, 2.0), (6.0, 2.0), (6.0, 6.0), (5.2, 6.0)))
+    assert lattice_module.touching_pairs([left, flush]) == {(0, 1)}
+    assert lattice_module.touching_pairs([left, lapping]) == set()
+    assert lattice_module.touching_pairs([left, apart]) == set()
+
+
+def _crossings(scenario):
+    """Where edges of different obstacles cross: the reflex corners."""
+    out = []
+    polygons = list(scenario.obstacles)
+    for i, first in enumerate(polygons):
+        for second in polygons[i + 1:]:
+            for a, b in first.edges():
+                for c, d in second.edges():
+                    rx, ry = b[0] - a[0], b[1] - a[1]
+                    sx, sy = d[0] - c[0], d[1] - c[1]
+                    den = rx * sy - ry * sx
+                    if abs(den) < 1e-12:
+                        continue
+                    t = ((c[0] - a[0]) * sy - (c[1] - a[1]) * sx) / den
+                    u = ((c[0] - a[0]) * ry - (c[1] - a[1]) * rx) / den
+                    if 0.0 <= t <= 1.0 and 0.0 <= u <= 1.0:
+                        out.append((a[0] + t * rx, a[1] + t * ry))
+    return out
+
+
+@pytest.mark.parametrize("which", ["cup", 0, 2, 3])
+def test_every_free_point_beside_a_non_convex_obstacle_is_covered_and_bounded(which):
+    """Obstacles that are unions of overlapping convex pieces.
+
+    Probes are crowded round the reflex corners, where two pieces cross and
+    the cell is cut into convex pieces, and held to the vendored observer and the
+    vendored geodesic, which share nothing with the lattice.
+    """
+    scenario = worlds.cup_world()[0] if which == "cup" else worlds.overlapping_world(which)[0]
+    observer = vendored.Observer()
+    grid = 0.05
+    built = lattice_module.build(scenario, observer, grid)
+    rng = random.Random(3)
+    corners = _crossings(scenario)
+    assert corners
+    points = []
+    for cx, cy in corners:
+        for _ in range(25):
+            away = rng.choice([rng.uniform(0.0, 1.5 * grid), rng.uniform(0.0, 1e-3), 1e-6])
+            turn = rng.uniform(0.0, 2.0 * math.pi)
+            points.append((cx + away * math.cos(turn), cy + away * math.sin(turn)))
+    points += _probes(scenario, rng, grid, per_edge=6)
+    points = [
+        p for p in points
+        if not any(o.contains_closed(p) for o in scenario.obstacles)
+    ]
+    assert len(points) > 40
+    ceiling_field = built.belief_bound()
+    spent, left = built.arc_bounds()
+    for x, y in points:
+        r, c = int(round(y / grid)), int(round(x / grid))
+        assert built.usable[r, c], f"a free point at {(x, y)} is in no cell"
+        assert _vendored_belief(scenario, observer, (x, y)) <= ceiling_field[r, c] + 1e-9
+        from_start = vendored.geodesic_cost(scenario.start, (x, y), scenario.obstacles)
+        to_goal = vendored.geodesic_cost((x, y), scenario.true_goal_position, scenario.obstacles)
+        assert from_start >= spent[r, c] - 1e-9
+        assert to_goal >= left[r, c] - 1e-9
+    assert (built.kind == lattice_module.PIECES).any()
 
 
 def test_moving_a_wall_off_the_lattice_lines_cannot_lower_the_bound_much():
