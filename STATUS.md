@@ -284,6 +284,100 @@ record supplies, and `tests/test_worlds.py` fingerprints the seeded worlds so
 that a change to a generator cannot leave the records describing worlds that
 no longer exist.
 
+## Stronger searches, doubling back and busier worlds, 24 December 2026
+
+Three objections were left standing after the readings above, and none of
+them was about the bound. The search it was compared with was a compass search
+over three waypoints, which proves little by losing. The trajectory at the
+lower end doubles back. And every world was small. This is what was done
+about each, and what it showed.
+
+**Two searches a reader would call fair.** `legibility_bounds/baselines.py`
+holds the gradient method of Dragan and Srinivasa (RSS 2013), written for a
+budget on path length and for obstacles, and CMA-ES over eight waypoints,
+started from the shortest path and from the shortest routes through obstacle
+corners. Both search on a table of the observer's belief, because the exact
+scorer takes 5 to 30 ms for one trajectory in a simple world and seconds in a
+busy one. Nothing is reported from the table. Whatever a search returns is
+checked with exact predicates and measured by the vendored metric, like every
+other lower end, and the table agrees with the exact scorer to about five
+millionths on the test polylines.
+
+The first CMA-ES made no progress at tight corners. In `wall_choice` it
+returned the shortest path at three budgets, because almost every joint move
+of the waypoints was inadmissible and an inadmissible candidate was pulled
+back whole. It now puts back only the waypoints whose own move is
+inadmissible, and charges a candidate for how far it had to be pulled. The
+records were all made after that.
+
+**What the comparison shows.** On the 360 convex random cases the gradient
+method is certified within 0.03 of the optimum in 61% and falls at least 0.05
+short of a trajectory that exists in 21%, by up to 0.1838. CMA-ES is within
+0.03 in 98% and is never 0.05 short. In the cup and in `wall_choice` at 1.50
+the gradient method stays on the shortest path's side of the obstacle and
+CMA-ES goes round the other, which was checked by winding number and not
+read off the scores. So the bound does what it was built for: it separates a
+search that is stuck from a world that is hard, for a method people use.
+
+**The witness is no longer the best lower end, and the paper says so.** The
+lower end of an interval is now the best trajectory any run found. CMA-ES
+supplies it in 325 of the 360 convex cases, the witness in 27 and the
+gradient method in 8; in the designed worlds the split is 23, 8 and 1. CMA-ES
+beats the witness by small amounts, so the intervals narrow a little: the
+median gap on the convex worlds goes from 0.0162 to 0.0143 and the widest from
+0.0402 to 0.0324. The witness is still what shows the bound is nearly tight
+without a search, and at 1.05 in the convex designed worlds it and CMA-ES end
+within 0.008 of one another, which is the best evidence so far that what is
+left of the gap is in the bound. But the paper's contribution reads as the
+certificate now, and the construction as one of two ways to a lower end.
+
+**A rule for doubling back.** A trajectory doubles back if two of its points
+that see each other are joined by a stretch of it more than root two times as
+long as the straight line between them. A right-angle turn in the open is the
+limit, a loop or a return counts, and no part of a shortest path does. The
+first rule tried was that two samples three steps apart along the trajectory
+lie within one step of each other in plain sight. It refused only turns
+sharper than about 141 degrees, and a plain zigzag in random world 73 passed
+it, which a picture showed and the numbers had not. A figure of 89% reported
+from that rule was withdrawn.
+
+Under the rule that replaced it, what CMA-ES returns doubles back in 12%, 22%
+and 98% of the convex cases at budgets of 1.10, 1.25 and 1.50. With half the
+path to spare, the best use of it is to wait where the belief is high. The
+best trajectory found that never doubles back gives up nothing at the median
+at the two tighter budgets and 0.0081 at 1.50, at most 0.0798, and is within
+0.03 of the bound in 97%, 92% and 73% of cases. Two cautions. That trajectory
+is the best a search found under the rule, so the true cost of the rule can
+only be smaller. And the rule still allows a zigzag of right angles, which is
+how the constrained search spends spare budget; root two is a line drawn at
+a natural place, not the only place.
+
+**Busier worlds.** `worlds.cluttered_world` draws worlds with ten to sixteen
+small polygons and five to eight goals, and `worlds.floor_plan` is a corridor
+with rooms on both sides, fourteen walls and six goals. Over the 30 cluttered
+cases the median gap is 0.0130 and the widest 0.0426; in the floor plan the
+gap is between 0.0087 and 0.0126. No cell of either falls to the fallback.
+The geometry takes a median of 33 s for a cluttered world against one second
+for the others, and a bound after that a quarter of a second. The witness is
+not run in these worlds, because its route search uses the exact scorer, so
+their lower ends are the optimisers' alone.
+
+**What was not done.** The optimisers were not run under the other observers,
+so the table of observers keeps the witness alone as its lower end in every
+row, the default observer's included, and says so. The comparison without
+doubling back was not made in the busier worlds. And the observer model is
+still not checked against people.
+
+**Records.** `strong_*` for the two searches in the random and designed
+worlds, `cluttered_*` and `floor` for the busier ones. The convex random
+worlds are in three records, 0 to 59, 60 to 104 and 105 to 119, because a run
+was interrupted and the rest was run separately. The seeds CMA-ES is given
+depend on a world's place in its run, so those three ranges are the ones to
+run to reproduce them. CMA-ES needs the `cma` package, named as the optional
+dependency `experiments`; the tests that use it are skipped without it.
+
+The paper is eight pages, which is all it may be.
+
 ## Current status
 
 - [x] The geometry is vendored rather than copied. `legible-motion-bench` is
@@ -311,6 +405,12 @@ no longer exist.
   0.1485.
 - [x] A bound for the safety-constrained problem, and with it a certified
   lower bound on what safety costs. `tools/safety_price.py`, six tests.
+- [x] Two searches to set the bound against, the gradient method and CMA-ES,
+  and a rule for when a trajectory doubles back.
+  `legibility_bounds/baselines.py`, twelve tests, two of which need the `cma`
+  package and are skipped without it.
+- [x] Worlds with many obstacles and goals, and one floor of a building, in
+  `legibility_bounds/worlds.py`, fingerprinted with the other seeded worlds.
 
 ## The kill criterion, run 6 August 2026
 
