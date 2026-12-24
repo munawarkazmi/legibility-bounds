@@ -1,0 +1,3937 @@
+{
+ "geometry_commit": "a376ab28ce6cccc7a5af75fe64c06e60dd197db6",
+ "observer": "geodesic_beta1",
+ "grid": 0.025,
+ "search_budget": 300,
+ "random_routes_per_case": 10,
+ "rows": [
+  {
+   "seed": 0,
+   "scenario": "nonc_000",
+   "ceiling": 1.1,
+   "goals": 2,
+   "obstacles": 2,
+   "shortest": 0.5373251870897189,
+   "search": 0.6180022961009509,
+   "search_evaluations": 300,
+   "planned": 0.6179369902740829,
+   "retraced": 0.0025212057617211778,
+   "achieved": 0.6180022961009509,
+   "bound": 0.6460443767231369,
+   "gap": 0.02804208062218594,
+   "random_routes": 10,
+   "random_best": 0.5945860244854357,
+   "worst_margin": 0.02804208062218594,
+   "weight_from_band": 0.0,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    186599,
+    403,
+    13,
+    0,
+    5860,
+    6
+   ],
+   "build_seconds": 1.1215088550000019,
+   "bound_seconds": 0.050380167999946934,
+   "witness_seconds": 2.3847132239998245
+  },
+  {
+   "seed": 0,
+   "scenario": "nonc_000",
+   "ceiling": 1.25,
+   "goals": 2,
+   "obstacles": 2,
+   "shortest": 0.5373251870897189,
+   "search": 0.6485311626437349,
+   "search_evaluations": 300,
+   "planned": 0.650742751790794,
+   "retraced": 0.02191044078706945,
+   "achieved": 0.650742751790794,
+   "bound": 0.6713794604024977,
+   "gap": 0.020636708611703747,
+   "random_routes": 10,
+   "random_best": 0.6103272795504797,
+   "worst_margin": 0.020636708611703747,
+   "weight_from_band": 0.0,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    186599,
+    403,
+    13,
+    0,
+    5860,
+    6
+   ],
+   "build_seconds": 1.1215088550000019,
+   "bound_seconds": 0.10251244400001269,
+   "witness_seconds": 4.400900250999939
+  },
+  {
+   "seed": 0,
+   "scenario": "nonc_000",
+   "ceiling": 1.5,
+   "goals": 2,
+   "obstacles": 2,
+   "shortest": 0.5373251870897189,
+   "search": 0.6750378727688021,
+   "search_evaluations": 300,
+   "planned": 0.6766597473435836,
+   "retraced": 0.025247892580716302,
+   "achieved": 0.6766597473435836,
+   "bound": 0.6911280581728285,
+   "gap": 0.014468310829244935,
+   "random_routes": 10,
+   "random_best": 0.6337227400616061,
+   "worst_margin": 0.014468310829244935,
+   "weight_from_band": 0.0,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    186599,
+    403,
+    13,
+    0,
+    5860,
+    6
+   ],
+   "build_seconds": 1.1215088550000019,
+   "bound_seconds": 0.13144421400011197,
+   "witness_seconds": 6.137413170999935
+  },
+  {
+   "seed": 1,
+   "scenario": "nonc_001",
+   "ceiling": 1.1,
+   "goals": 3,
+   "obstacles": 3,
+   "shortest": 0.41519062711629073,
+   "search": 0.469467414542566,
+   "search_evaluations": 193,
+   "planned": 0.5145562226824346,
+   "retraced": 0.00021791033916041926,
+   "achieved": 0.5145562226824346,
+   "bound": 0.5460357398939266,
+   "gap": 0.031479517211492,
+   "random_routes": 8,
+   "random_best": 0.46582016786784525,
+   "worst_margin": 0.031479517211492,
+   "weight_from_band": 0.030833333333333334,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    182205,
+    853,
+    17,
+    0,
+    9802,
+    4
+   ],
+   "build_seconds": 2.882230052000068,
+   "bound_seconds": 0.09417329300003985,
+   "witness_seconds": 5.633366933999923
+  },
+  {
+   "seed": 1,
+   "scenario": "nonc_001",
+   "ceiling": 1.25,
+   "goals": 3,
+   "obstacles": 3,
+   "shortest": 0.41519062711629073,
+   "search": 0.5661354202187595,
+   "search_evaluations": 300,
+   "planned": 0.5657368314254361,
+   "retraced": 0.017561802257200113,
+   "achieved": 0.5661354202187595,
+   "bound": 0.5967204983914145,
+   "gap": 0.03058507817265499,
+   "random_routes": 10,
+   "random_best": 0.5551816814161197,
+   "worst_margin": 0.03058507817265499,
+   "weight_from_band": 0.019730392156862748,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    182205,
+    853,
+    17,
+    0,
+    9802,
+    4
+   ],
+   "build_seconds": 2.882230052000068,
+   "bound_seconds": 0.15365290300019296,
+   "witness_seconds": 7.8531266850000065
+  },
+  {
+   "seed": 1,
+   "scenario": "nonc_001",
+   "ceiling": 1.5,
+   "goals": 3,
+   "obstacles": 3,
+   "shortest": 0.41519062711629073,
+   "search": 0.6070929946297718,
+   "search_evaluations": 300,
+   "planned": 0.6173788787812824,
+   "retraced": 0.024072771029316303,
+   "achieved": 0.6173788787812824,
+   "bound": 0.6410612316535014,
+   "gap": 0.02368235287221898,
+   "random_routes": 10,
+   "random_best": 0.6002961406334615,
+   "worst_margin": 0.02368235287221898,
+   "weight_from_band": 0.018053692704008854,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    182205,
+    853,
+    17,
+    0,
+    9802,
+    4
+   ],
+   "build_seconds": 2.882230052000068,
+   "bound_seconds": 0.07336470700010977,
+   "witness_seconds": 13.085952531999965
+  },
+  {
+   "seed": 2,
+   "scenario": "nonc_002",
+   "ceiling": 1.1,
+   "goals": 3,
+   "obstacles": 3,
+   "shortest": 0.458619347700432,
+   "search": 0.5451309398181259,
+   "search_evaluations": 205,
+   "planned": 0.54814050458604,
+   "retraced": 0.002248318553069775,
+   "achieved": 0.54814050458604,
+   "bound": 0.5800989285728982,
+   "gap": 0.03195842398685822,
+   "random_routes": 8,
+   "random_best": 0.5284440029253993,
+   "worst_margin": 0.03195842398685822,
+   "weight_from_band": 0.0,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    182845,
+    590,
+    10,
+    0,
+    9422,
+    14
+   ],
+   "build_seconds": 1.7216221040000619,
+   "bound_seconds": 0.07218968200004383,
+   "witness_seconds": 4.071211971999901
+  },
+  {
+   "seed": 2,
+   "scenario": "nonc_002",
+   "ceiling": 1.25,
+   "goals": 3,
+   "obstacles": 3,
+   "shortest": 0.458619347700432,
+   "search": 0.5791484655369908,
+   "search_evaluations": 300,
+   "planned": 0.5813112794852736,
+   "retraced": 0.11070609712622502,
+   "achieved": 0.5813112794852736,
+   "bound": 0.611201740403708,
+   "gap": 0.02989046091843439,
+   "random_routes": 10,
+   "random_best": 0.5565585348907568,
+   "worst_margin": 0.02989046091843439,
+   "weight_from_band": 0.0,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    182845,
+    590,
+    10,
+    0,
+    9422,
+    14
+   ],
+   "build_seconds": 1.7216221040000619,
+   "bound_seconds": 0.1302519509999911,
+   "witness_seconds": 6.036020566999923
+  },
+  {
+   "seed": 2,
+   "scenario": "nonc_002",
+   "ceiling": 1.5,
+   "goals": 3,
+   "obstacles": 3,
+   "shortest": 0.458619347700432,
+   "search": 0.6081867497311559,
+   "search_evaluations": 300,
+   "planned": 0.6243428938221849,
+   "retraced": 0.1847371371784238,
+   "achieved": 0.6243428938221849,
+   "bound": 0.6525405576875628,
+   "gap": 0.02819766386537792,
+   "random_routes": 10,
+   "random_best": 0.5784059561897079,
+   "worst_margin": 0.02819766386537792,
+   "weight_from_band": 0.0,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    182845,
+    590,
+    10,
+    0,
+    9422,
+    14
+   ],
+   "build_seconds": 1.7216221040000619,
+   "bound_seconds": 0.1274956800000382,
+   "witness_seconds": 9.779529135000075
+  },
+  {
+   "seed": 3,
+   "scenario": "nonc_003",
+   "ceiling": 1.1,
+   "goals": 2,
+   "obstacles": 4,
+   "shortest": 0.6640794459695191,
+   "search": 0.7761554545571808,
+   "search_evaluations": 300,
+   "planned": 0.773966741971246,
+   "retraced": 0.0030102867053559473,
+   "achieved": 0.7761554545571808,
+   "bound": 0.7991289164183195,
+   "gap": 0.02297346186113869,
+   "random_routes": 10,
+   "random_best": 0.7608471111516979,
+   "worst_margin": 0.02297346186113869,
+   "weight_from_band": 0.0,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    178217,
+    761,
+    19,
+    0,
+    13868,
+    16
+   ],
+   "build_seconds": 3.3091674560000683,
+   "bound_seconds": 0.13602706300002865,
+   "witness_seconds": 4.83574259299985
+  },
+  {
+   "seed": 3,
+   "scenario": "nonc_003",
+   "ceiling": 1.25,
+   "goals": 2,
+   "obstacles": 4,
+   "shortest": 0.6640794459695191,
+   "search": 0.8105715754581695,
+   "search_evaluations": 300,
+   "planned": 0.8108853054062862,
+   "retraced": 0.02129512930587155,
+   "achieved": 0.8108853054062862,
+   "bound": 0.8223353947722747,
+   "gap": 0.011450089365988458,
+   "random_routes": 10,
+   "random_best": 0.7931788913572604,
+   "worst_margin": 0.011450089365988458,
+   "weight_from_band": 0.0,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    178217,
+    761,
+    19,
+    0,
+    13868,
+    16
+   ],
+   "build_seconds": 3.3091674560000683,
+   "bound_seconds": 0.147979684999882,
+   "witness_seconds": 7.9619318869999915
+  },
+  {
+   "seed": 3,
+   "scenario": "nonc_003",
+   "ceiling": 1.5,
+   "goals": 2,
+   "obstacles": 4,
+   "shortest": 0.6640794459695191,
+   "search": 0.8337295808873839,
+   "search_evaluations": 300,
+   "planned": 0.8385084896246877,
+   "retraced": 0.029451272747766634,
+   "achieved": 0.8385084896246877,
+   "bound": 0.8461603697986646,
+   "gap": 0.007651880173976888,
+   "random_routes": 10,
+   "random_best": 0.8198115599485587,
+   "worst_margin": 0.007651880173976888,
+   "weight_from_band": 0.0,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    178217,
+    761,
+    19,
+    0,
+    13868,
+    16
+   ],
+   "build_seconds": 3.3091674560000683,
+   "bound_seconds": 0.14181812599986188,
+   "witness_seconds": 12.315168176000043
+  },
+  {
+   "seed": 4,
+   "scenario": "nonc_004",
+   "ceiling": 1.1,
+   "goals": 2,
+   "obstacles": 3,
+   "shortest": 0.7089597072176553,
+   "search": 0.781247547434462,
+   "search_evaluations": 161,
+   "planned": 0.7803531659070987,
+   "retraced": 0.00047216583588615487,
+   "achieved": 0.781247547434462,
+   "bound": 0.8023169375542113,
+   "gap": 0.021069390119749287,
+   "random_routes": 8,
+   "random_best": 0.7715982543495943,
+   "worst_margin": 0.021069390119749287,
+   "weight_from_band": 0.0,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    183905,
+    779,
+    18,
+    0,
+    8175,
+    4
+   ],
+   "build_seconds": 2.194849422000061,
+   "bound_seconds": 0.09268545000008999,
+   "witness_seconds": 3.2467697899999166
+  },
+  {
+   "seed": 4,
+   "scenario": "nonc_004",
+   "ceiling": 1.25,
+   "goals": 2,
+   "obstacles": 3,
+   "shortest": 0.7089597072176553,
+   "search": 0.7990924843092292,
+   "search_evaluations": 149,
+   "planned": 0.8065569964041704,
+   "retraced": 0.028539578996574142,
+   "achieved": 0.8065569964041704,
+   "bound": 0.8203334934664048,
+   "gap": 0.013776497062234383,
+   "random_routes": 9,
+   "random_best": 0.790475568644029,
+   "worst_margin": 0.013776497062234383,
+   "weight_from_band": 0.0,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    183905,
+    779,
+    18,
+    0,
+    8175,
+    4
+   ],
+   "build_seconds": 2.194849422000061,
+   "bound_seconds": 0.0711280949999491,
+   "witness_seconds": 4.303316124000048
+  },
+  {
+   "seed": 4,
+   "scenario": "nonc_004",
+   "ceiling": 1.5,
+   "goals": 2,
+   "obstacles": 3,
+   "shortest": 0.7089597072176553,
+   "search": 0.8273490052832314,
+   "search_evaluations": 184,
+   "planned": 0.8299847471575332,
+   "retraced": 0.13201092335075137,
+   "achieved": 0.8299847471575332,
+   "bound": 0.8428322751252465,
+   "gap": 0.012847527967713268,
+   "random_routes": 10,
+   "random_best": 0.7960789938302417,
+   "worst_margin": 0.012847527967713268,
+   "weight_from_band": 0.0,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    183905,
+    779,
+    18,
+    0,
+    8175,
+    4
+   ],
+   "build_seconds": 2.194849422000061,
+   "bound_seconds": 0.10394103399994492,
+   "witness_seconds": 7.997222880999971
+  },
+  {
+   "seed": 5,
+   "scenario": "nonc_005",
+   "ceiling": 1.1,
+   "goals": 2,
+   "obstacles": 3,
+   "shortest": 0.6045342317257518,
+   "search": 0.7016755438761775,
+   "search_evaluations": 300,
+   "planned": 0.709837283030538,
+   "retraced": 0.006819680216695664,
+   "achieved": 0.709837283030538,
+   "bound": 0.7392995570582754,
+   "gap": 0.02946227402773749,
+   "random_routes": 10,
+   "random_best": 0.7005107753993224,
+   "worst_margin": 0.02946227402773749,
+   "weight_from_band": 0.15412186379928314,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    187443,
+    508,
+    10,
+    0,
+    4890,
+    30
+   ],
+   "build_seconds": 1.6713263419999294,
+   "bound_seconds": 0.08677759500005777,
+   "witness_seconds": 2.9465712700000495
+  },
+  {
+   "seed": 5,
+   "scenario": "nonc_005",
+   "ceiling": 1.25,
+   "goals": 2,
+   "obstacles": 3,
+   "shortest": 0.6045342317257518,
+   "search": 0.7283004504812717,
+   "search_evaluations": 300,
+   "planned": 0.7357996418292612,
+   "retraced": 0.019478022452333998,
+   "achieved": 0.7357996418292612,
+   "bound": 0.7621607192329077,
+   "gap": 0.02636107740364657,
+   "random_routes": 10,
+   "random_best": 0.7083873625351749,
+   "worst_margin": 0.02636107740364657,
+   "weight_from_band": 0.12261489961838394,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    187443,
+    508,
+    10,
+    0,
+    4890,
+    30
+   ],
+   "build_seconds": 1.6713263419999294,
+   "bound_seconds": 0.10656208199998218,
+   "witness_seconds": 5.8695420520000425
+  },
+  {
+   "seed": 5,
+   "scenario": "nonc_005",
+   "ceiling": 1.5,
+   "goals": 2,
+   "obstacles": 3,
+   "shortest": 0.6045342317257518,
+   "search": 0.7522031666103369,
+   "search_evaluations": 300,
+   "planned": 0.7947438379877707,
+   "retraced": 0.030686968066325693,
+   "achieved": 0.7947438379877707,
+   "bound": 0.8074497274758959,
+   "gap": 0.012705889488125233,
+   "random_routes": 10,
+   "random_best": 0.7886488302181329,
+   "worst_margin": 0.012705889488125233,
+   "weight_from_band": 0.15466389945808834,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    187443,
+    508,
+    10,
+    0,
+    4890,
+    30
+   ],
+   "build_seconds": 1.6713263419999294,
+   "bound_seconds": 0.16568394299997635,
+   "witness_seconds": 10.042401787000017
+  },
+  {
+   "seed": 6,
+   "scenario": "nonc_006",
+   "ceiling": 1.1,
+   "goals": 2,
+   "obstacles": 3,
+   "shortest": 0.6452034203369197,
+   "search": 0.756684087098615,
+   "search_evaluations": 300,
+   "planned": 0.7616521708491046,
+   "retraced": 0.004022801417126488,
+   "achieved": 0.7616521708491046,
+   "bound": 0.7899740648233253,
+   "gap": 0.02832189397422069,
+   "random_routes": 10,
+   "random_best": 0.7168024268984432,
+   "worst_margin": 0.02832189397422069,
+   "weight_from_band": 0.0,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    180091,
+    650,
+    14,
+    0,
+    12117,
+    9
+   ],
+   "build_seconds": 2.7390692159999617,
+   "bound_seconds": 0.0815639810000448,
+   "witness_seconds": 4.681537506000041
+  },
+  {
+   "seed": 6,
+   "scenario": "nonc_006",
+   "ceiling": 1.25,
+   "goals": 2,
+   "obstacles": 3,
+   "shortest": 0.6452034203369197,
+   "search": 0.7922464972221844,
+   "search_evaluations": 300,
+   "planned": 0.8004290201568315,
+   "retraced": 0.02044267753608946,
+   "achieved": 0.8004290201568315,
+   "bound": 0.8135010842209407,
+   "gap": 0.013072064064109212,
+   "random_routes": 10,
+   "random_best": 0.7843439888721835,
+   "worst_margin": 0.013072064064109212,
+   "weight_from_band": 0.0,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    180091,
+    650,
+    14,
+    0,
+    12117,
+    9
+   ],
+   "build_seconds": 2.7390692159999617,
+   "bound_seconds": 0.1759284800000387,
+   "witness_seconds": 7.753969432999838
+  },
+  {
+   "seed": 6,
+   "scenario": "nonc_006",
+   "ceiling": 1.5,
+   "goals": 2,
+   "obstacles": 3,
+   "shortest": 0.6452034203369197,
+   "search": 0.8242928636458263,
+   "search_evaluations": 300,
+   "planned": 0.8260410855627265,
+   "retraced": 0.0499781753211715,
+   "achieved": 0.8260410855627265,
+   "bound": 0.8371559638553573,
+   "gap": 0.011114878292630803,
+   "random_routes": 10,
+   "random_best": 0.7900951591094405,
+   "worst_margin": 0.011114878292630803,
+   "weight_from_band": 0.0,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    180091,
+    650,
+    14,
+    0,
+    12117,
+    9
+   ],
+   "build_seconds": 2.7390692159999617,
+   "bound_seconds": 0.15947174999996605,
+   "witness_seconds": 9.891373976000068
+  },
+  {
+   "seed": 7,
+   "scenario": "nonc_007",
+   "ceiling": 1.1,
+   "goals": 2,
+   "obstacles": 3,
+   "shortest": 0.6248793027024117,
+   "search": 0.6538421199073676,
+   "search_evaluations": 300,
+   "planned": 0.6809300263049913,
+   "retraced": 0.011776328099702487,
+   "achieved": 0.6809300263049913,
+   "bound": 0.7069574497065455,
+   "gap": 0.026027423401554173,
+   "random_routes": 10,
+   "random_best": 0.6756622381578355,
+   "worst_margin": 0.026027423401554173,
+   "weight_from_band": 0.26302977613562273,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    181237,
+    782,
+    23,
+    0,
+    10835,
+    4
+   ],
+   "build_seconds": 3.889983546999929,
+   "bound_seconds": 0.08148987000004126,
+   "witness_seconds": 5.563299681999979
+  },
+  {
+   "seed": 7,
+   "scenario": "nonc_007",
+   "ceiling": 1.25,
+   "goals": 2,
+   "obstacles": 3,
+   "shortest": 0.6248793027024117,
+   "search": 0.6808382465118765,
+   "search_evaluations": 300,
+   "planned": 0.7625336490903136,
+   "retraced": 0.004784152664747668,
+   "achieved": 0.7625336490903136,
+   "bound": 0.7770332818767445,
+   "gap": 0.01449963278643085,
+   "random_routes": 10,
+   "random_best": 0.7015564179767011,
+   "worst_margin": 0.01449963278643085,
+   "weight_from_band": 0.022060311677798015,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    181237,
+    782,
+    23,
+    0,
+    10835,
+    4
+   ],
+   "build_seconds": 3.889983546999929,
+   "bound_seconds": 0.11528578899992681,
+   "witness_seconds": 8.63092253800005
+  },
+  {
+   "seed": 7,
+   "scenario": "nonc_007",
+   "ceiling": 1.5,
+   "goals": 2,
+   "obstacles": 3,
+   "shortest": 0.6248793027024117,
+   "search": 0.7002750721513507,
+   "search_evaluations": 300,
+   "planned": 0.7924327431820166,
+   "retraced": 0.1338699014236989,
+   "achieved": 0.7924327431820166,
+   "bound": 0.8049783946094142,
+   "gap": 0.012545651427397608,
+   "random_routes": 10,
+   "random_best": 0.7861312119892552,
+   "worst_margin": 0.012545651427397608,
+   "weight_from_band": 0.014867455233998786,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    181237,
+    782,
+    23,
+    0,
+    10835,
+    4
+   ],
+   "build_seconds": 3.889983546999929,
+   "bound_seconds": 0.15165632100001858,
+   "witness_seconds": 16.991843704999837
+  },
+  {
+   "seed": 8,
+   "scenario": "nonc_008",
+   "ceiling": 1.1,
+   "goals": 3,
+   "obstacles": 3,
+   "shortest": 0.43209728484243143,
+   "search": 0.5444143778442553,
+   "search_evaluations": 300,
+   "planned": 0.5445168870141506,
+   "retraced": 0.002876603333475987,
+   "achieved": 0.5445168870141506,
+   "bound": 0.5782895808751691,
+   "gap": 0.033772693861018555,
+   "random_routes": 8,
+   "random_best": 0.49549651258521,
+   "worst_margin": 0.033772693861018555,
+   "weight_from_band": 0.0,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    184144,
+    590,
+    17,
+    0,
+    8122,
+    8
+   ],
+   "build_seconds": 2.573310671000172,
+   "bound_seconds": 0.0769127920000301,
+   "witness_seconds": 3.7411165269998037
+  },
+  {
+   "seed": 8,
+   "scenario": "nonc_008",
+   "ceiling": 1.25,
+   "goals": 3,
+   "obstacles": 3,
+   "shortest": 0.43209728484243143,
+   "search": 0.5856812508212776,
+   "search_evaluations": 300,
+   "planned": 0.5895301353617819,
+   "retraced": 0.02228777236319473,
+   "achieved": 0.5895301353617819,
+   "bound": 0.6105534423486833,
+   "gap": 0.021023306986901358,
+   "random_routes": 9,
+   "random_best": 0.5309077167062372,
+   "worst_margin": 0.021023306986901358,
+   "weight_from_band": 0.0,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    184144,
+    590,
+    17,
+    0,
+    8122,
+    8
+   ],
+   "build_seconds": 2.573310671000172,
+   "bound_seconds": 0.12214386200002991,
+   "witness_seconds": 5.848031798999955
+  },
+  {
+   "seed": 8,
+   "scenario": "nonc_008",
+   "ceiling": 1.5,
+   "goals": 3,
+   "obstacles": 3,
+   "shortest": 0.43209728484243143,
+   "search": 0.6178686596393245,
+   "search_evaluations": 300,
+   "planned": 0.6215989214167204,
+   "retraced": 0.10517068976868846,
+   "achieved": 0.6215989214167204,
+   "bound": 0.6388051480093964,
+   "gap": 0.01720622659267601,
+   "random_routes": 10,
+   "random_best": 0.5826011100169648,
+   "worst_margin": 0.01720622659267601,
+   "weight_from_band": 0.0,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    184144,
+    590,
+    17,
+    0,
+    8122,
+    8
+   ],
+   "build_seconds": 2.573310671000172,
+   "bound_seconds": 0.1251307910001742,
+   "witness_seconds": 8.062241591999964
+  },
+  {
+   "seed": 9,
+   "scenario": "nonc_009",
+   "ceiling": 1.1,
+   "goals": 2,
+   "obstacles": 2,
+   "shortest": 0.5402345620595175,
+   "search": 0.6003574363598679,
+   "search_evaluations": 300,
+   "planned": 0.6103706966604233,
+   "retraced": 0.004327139989588058,
+   "achieved": 0.6103706966604233,
+   "bound": 0.6409500934823767,
+   "gap": 0.03057939682195343,
+   "random_routes": 9,
+   "random_best": 0.6019524232127884,
+   "worst_margin": 0.03057939682195343,
+   "weight_from_band": 0.1132943143812709,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    186380,
+    432,
+    11,
+    0,
+    6048,
+    10
+   ],
+   "build_seconds": 1.570686331999923,
+   "bound_seconds": 0.07802960200001507,
+   "witness_seconds": 3.1910632280000755
+  },
+  {
+   "seed": 9,
+   "scenario": "nonc_009",
+   "ceiling": 1.25,
+   "goals": 2,
+   "obstacles": 2,
+   "shortest": 0.5402345620595175,
+   "search": 0.6044238686392118,
+   "search_evaluations": 300,
+   "planned": 0.662628130063438,
+   "retraced": 0.014367620337129515,
+   "achieved": 0.662628130063438,
+   "bound": 0.6849869149444261,
+   "gap": 0.02235878488098808,
+   "random_routes": 10,
+   "random_best": 0.6195715877137328,
+   "worst_margin": 0.02235878488098808,
+   "weight_from_band": 0.04460872701045799,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    186380,
+    432,
+    11,
+    0,
+    6048,
+    10
+   ],
+   "build_seconds": 1.570686331999923,
+   "bound_seconds": 0.1394524410000031,
+   "witness_seconds": 5.186458814999924
+  },
+  {
+   "seed": 9,
+   "scenario": "nonc_009",
+   "ceiling": 1.5,
+   "goals": 2,
+   "obstacles": 2,
+   "shortest": 0.5402345620595175,
+   "search": 0.622197836161948,
+   "search_evaluations": 300,
+   "planned": 0.7004931196613099,
+   "retraced": 0.028478563416026934,
+   "achieved": 0.7004931196613099,
+   "bound": 0.7170875635535806,
+   "gap": 0.016594443892270716,
+   "random_routes": 10,
+   "random_best": 0.6957107430721597,
+   "worst_margin": 0.016594443892270716,
+   "weight_from_band": 0.10538054782848406,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    186380,
+    432,
+    11,
+    0,
+    6048,
+    10
+   ],
+   "build_seconds": 1.570686331999923,
+   "bound_seconds": 0.11526684099999329,
+   "witness_seconds": 9.205599205999988
+  },
+  {
+   "seed": 10,
+   "scenario": "nonc_010",
+   "ceiling": 1.1,
+   "goals": 3,
+   "obstacles": 3,
+   "shortest": 0.47850142455971706,
+   "search": 0.6054405896314315,
+   "search_evaluations": 300,
+   "planned": 0.6023638456303003,
+   "retraced": 0.0034604385518486875,
+   "achieved": 0.6054405896314315,
+   "bound": 0.6371394578771067,
+   "gap": 0.03169886824567514,
+   "random_routes": 9,
+   "random_best": 0.5933873840540331,
+   "worst_margin": 0.03169886824567514,
+   "weight_from_band": 0.0,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    183999,
+    569,
+    18,
+    0,
+    8287,
+    8
+   ],
+   "build_seconds": 2.8418135800000073,
+   "bound_seconds": 0.12266191099979551,
+   "witness_seconds": 5.126348080000071
+  },
+  {
+   "seed": 10,
+   "scenario": "nonc_010",
+   "ceiling": 1.25,
+   "goals": 3,
+   "obstacles": 3,
+   "shortest": 0.47850142455971706,
+   "search": 0.6496463403470072,
+   "search_evaluations": 300,
+   "planned": 0.6515757790883111,
+   "retraced": 0.020840042859951974,
+   "achieved": 0.6515757790883111,
+   "bound": 0.6737477769628061,
+   "gap": 0.022171997874494975,
+   "random_routes": 9,
+   "random_best": 0.6188470904454764,
+   "worst_margin": 0.022171997874494975,
+   "weight_from_band": 0.0,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    183999,
+    569,
+    18,
+    0,
+    8287,
+    8
+   ],
+   "build_seconds": 2.8418135800000073,
+   "bound_seconds": 0.10944660699988162,
+   "witness_seconds": 8.105607818999943
+  },
+  {
+   "seed": 10,
+   "scenario": "nonc_010",
+   "ceiling": 1.5,
+   "goals": 3,
+   "obstacles": 3,
+   "shortest": 0.47850142455971706,
+   "search": 0.6765390459016118,
+   "search_evaluations": 300,
+   "planned": 0.690049081312847,
+   "retraced": 0.09510026069967607,
+   "achieved": 0.690049081312847,
+   "bound": 0.7084012186777533,
+   "gap": 0.018352137364906262,
+   "random_routes": 10,
+   "random_best": 0.6562295514215992,
+   "worst_margin": 0.018352137364906262,
+   "weight_from_band": 0.0,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    183999,
+    569,
+    18,
+    0,
+    8287,
+    8
+   ],
+   "build_seconds": 2.8418135800000073,
+   "bound_seconds": 0.07049133500004245,
+   "witness_seconds": 11.65734180100003
+  },
+  {
+   "seed": 11,
+   "scenario": "nonc_011",
+   "ceiling": 1.1,
+   "goals": 2,
+   "obstacles": 3,
+   "shortest": 0.5598918571825193,
+   "search": 0.5598922612984346,
+   "search_evaluations": 135,
+   "planned": 0.7439529978136765,
+   "retraced": 0.008309589312966941,
+   "achieved": 0.7439529978136765,
+   "bound": 0.7667573231715525,
+   "gap": 0.02280432535787602,
+   "random_routes": 10,
+   "random_best": 0.7309867152812229,
+   "worst_margin": 0.02280432535787602,
+   "weight_from_band": 0.09939036381514256,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    182484,
+    924,
+    22,
+    0,
+    9446,
+    5
+   ],
+   "build_seconds": 1.9306530090000251,
+   "bound_seconds": 0.05789808200006519,
+   "witness_seconds": 4.139512522000132
+  },
+  {
+   "seed": 11,
+   "scenario": "nonc_011",
+   "ceiling": 1.25,
+   "goals": 2,
+   "obstacles": 3,
+   "shortest": 0.5598918571825193,
+   "search": 0.5598922612984346,
+   "search_evaluations": 300,
+   "planned": 0.7848673014916936,
+   "retraced": 0.0261554211939925,
+   "achieved": 0.7848673014916936,
+   "bound": 0.7989479649860489,
+   "gap": 0.014080663494355328,
+   "random_routes": 10,
+   "random_best": 0.7557721171234679,
+   "worst_margin": 0.014080663494355328,
+   "weight_from_band": 0.07122446498054474,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    182484,
+    924,
+    22,
+    0,
+    9446,
+    5
+   ],
+   "build_seconds": 1.9306530090000251,
+   "bound_seconds": 0.07430491999980404,
+   "witness_seconds": 7.220564663000005
+  },
+  {
+   "seed": 11,
+   "scenario": "nonc_011",
+   "ceiling": 1.5,
+   "goals": 2,
+   "obstacles": 3,
+   "shortest": 0.5598918571825193,
+   "search": 0.5865242648942519,
+   "search_evaluations": 300,
+   "planned": 0.8129338430485364,
+   "retraced": 0.03614314661132523,
+   "achieved": 0.8129338430485364,
+   "bound": 0.8256176871695436,
+   "gap": 0.012683844121007204,
+   "random_routes": 10,
+   "random_best": 0.7870240824652587,
+   "worst_margin": 0.012683844121007204,
+   "weight_from_band": 0.061423918101442536,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    182484,
+    924,
+    22,
+    0,
+    9446,
+    5
+   ],
+   "build_seconds": 1.9306530090000251,
+   "bound_seconds": 0.13199572099983925,
+   "witness_seconds": 10.504786713999692
+  },
+  {
+   "seed": 12,
+   "scenario": "nonc_012",
+   "ceiling": 1.1,
+   "goals": 4,
+   "obstacles": 3,
+   "shortest": 0.42293936903790214,
+   "search": 0.5730080307842451,
+   "search_evaluations": 300,
+   "planned": 0.5694988504887486,
+   "retraced": 0.0021521303901624257,
+   "achieved": 0.5730080307842451,
+   "bound": 0.6068426152760458,
+   "gap": 0.03383458449180066,
+   "random_routes": 9,
+   "random_best": 0.5353623071999841,
+   "worst_margin": 0.03383458449180066,
+   "weight_from_band": 0.0,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    184171,
+    534,
+    17,
+    0,
+    8152,
+    7
+   ],
+   "build_seconds": 2.7333803449996594,
+   "bound_seconds": 0.14080479699987336,
+   "witness_seconds": 5.991568169999937
+  },
+  {
+   "seed": 12,
+   "scenario": "nonc_012",
+   "ceiling": 1.25,
+   "goals": 4,
+   "obstacles": 3,
+   "shortest": 0.42293936903790214,
+   "search": 0.6171802105938401,
+   "search_evaluations": 300,
+   "planned": 0.6259158358709691,
+   "retraced": 0.023624799179454786,
+   "achieved": 0.6259158358709691,
+   "bound": 0.6477990969153324,
+   "gap": 0.021883261044363334,
+   "random_routes": 10,
+   "random_best": 0.5780982142120163,
+   "worst_margin": 0.021883261044363334,
+   "weight_from_band": 0.0,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    184171,
+    534,
+    17,
+    0,
+    8152,
+    7
+   ],
+   "build_seconds": 2.7333803449996594,
+   "bound_seconds": 0.13838537299989184,
+   "witness_seconds": 8.840683976000037
+  },
+  {
+   "seed": 12,
+   "scenario": "nonc_012",
+   "ceiling": 1.5,
+   "goals": 4,
+   "obstacles": 3,
+   "shortest": 0.42293936903790214,
+   "search": 0.6514501263119707,
+   "search_evaluations": 300,
+   "planned": 0.6680178535726626,
+   "retraced": 0.1042639822289158,
+   "achieved": 0.6680178535726626,
+   "bound": 0.6878721173391014,
+   "gap": 0.01985426376643873,
+   "random_routes": 10,
+   "random_best": 0.615063179623405,
+   "worst_margin": 0.01985426376643873,
+   "weight_from_band": 0.0,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    184171,
+    534,
+    17,
+    0,
+    8152,
+    7
+   ],
+   "build_seconds": 2.7333803449996594,
+   "bound_seconds": 0.1488786369995978,
+   "witness_seconds": 14.056986308999967
+  },
+  {
+   "seed": 13,
+   "scenario": "nonc_013",
+   "ceiling": 1.1,
+   "goals": 2,
+   "obstacles": 2,
+   "shortest": 0.5309035292032942,
+   "search": 0.5989347920461671,
+   "search_evaluations": 207,
+   "planned": 0.6020784326534795,
+   "retraced": 0.0025159210890715014,
+   "achieved": 0.6020784326534795,
+   "bound": 0.627898309240284,
+   "gap": 0.025819876586804513,
+   "random_routes": 6,
+   "random_best": 0.5779342679811819,
+   "worst_margin": 0.025819876586804513,
+   "weight_from_band": 0.04531079293887643,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    189471,
+    384,
+    7,
+    0,
+    3015,
+    4
+   ],
+   "build_seconds": 0.9571806680000918,
+   "bound_seconds": 0.10340903600035745,
+   "witness_seconds": 2.018633918999967
+  },
+  {
+   "seed": 13,
+   "scenario": "nonc_013",
+   "ceiling": 1.25,
+   "goals": 2,
+   "obstacles": 2,
+   "shortest": 0.5309035292032942,
+   "search": 0.6181144339676165,
+   "search_evaluations": 300,
+   "planned": 0.6255778154555779,
+   "retraced": 0.019054792226015308,
+   "achieved": 0.6255778154555779,
+   "bound": 0.6461926879615739,
+   "gap": 0.02061487250599603,
+   "random_routes": 9,
+   "random_best": 0.6121875807252524,
+   "worst_margin": 0.02061487250599603,
+   "weight_from_band": 0.0826254135741751,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    189471,
+    384,
+    7,
+    0,
+    3015,
+    4
+   ],
+   "build_seconds": 0.9571806680000918,
+   "bound_seconds": 0.09854034699992553,
+   "witness_seconds": 3.2781861559997196
+  },
+  {
+   "seed": 13,
+   "scenario": "nonc_013",
+   "ceiling": 1.5,
+   "goals": 2,
+   "obstacles": 2,
+   "shortest": 0.5309035292032942,
+   "search": 0.6264919830750546,
+   "search_evaluations": 300,
+   "planned": 0.652715866938152,
+   "retraced": 0.02738307277922328,
+   "achieved": 0.652715866938152,
+   "bound": 0.6676766320707709,
+   "gap": 0.014960765132618903,
+   "random_routes": 10,
+   "random_best": 0.6315335312145868,
+   "worst_margin": 0.014960765132618903,
+   "weight_from_band": 0.05682985279014036,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    189471,
+    384,
+    7,
+    0,
+    3015,
+    4
+   ],
+   "build_seconds": 0.9571806680000918,
+   "bound_seconds": 0.12207046499997887,
+   "witness_seconds": 5.890738554999643
+  },
+  {
+   "seed": 14,
+   "scenario": "nonc_014",
+   "ceiling": 1.1,
+   "goals": 2,
+   "obstacles": 3,
+   "shortest": 0.5118119163385393,
+   "search": 0.5221965764106751,
+   "search_evaluations": 139,
+   "planned": 0.5321173587174886,
+   "retraced": 0.013092896809146826,
+   "achieved": 0.5321173587174886,
+   "bound": 0.5443757672161861,
+   "gap": 0.012258408498697526,
+   "random_routes": 8,
+   "random_best": 0.5227720752300389,
+   "worst_margin": 0.012258408498697526,
+   "weight_from_band": 0.2723290476732279,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    179889,
+    769,
+    12,
+    0,
+    12194,
+    17
+   ],
+   "build_seconds": 1.6086631289999787,
+   "bound_seconds": 0.07969968899988089,
+   "witness_seconds": 2.327884188000098
+  },
+  {
+   "seed": 14,
+   "scenario": "nonc_014",
+   "ceiling": 1.25,
+   "goals": 2,
+   "obstacles": 3,
+   "shortest": 0.5118119163385393,
+   "search": 0.537234449158857,
+   "search_evaluations": 300,
+   "planned": 0.5383997892406162,
+   "retraced": 0.12046865471457517,
+   "achieved": 0.5383997892406162,
+   "bound": 0.550023819678882,
+   "gap": 0.011624030438265875,
+   "random_routes": 10,
+   "random_best": 0.5314386299275241,
+   "worst_margin": 0.011624030438265875,
+   "weight_from_band": 0.3175376245008995,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    179889,
+    769,
+    12,
+    0,
+    12194,
+    17
+   ],
+   "build_seconds": 1.6086631289999787,
+   "bound_seconds": 0.11376500199958173,
+   "witness_seconds": 3.615221435999956
+  },
+  {
+   "seed": 14,
+   "scenario": "nonc_014",
+   "ceiling": 1.5,
+   "goals": 2,
+   "obstacles": 3,
+   "shortest": 0.5118119163385393,
+   "search": 0.5419260521157276,
+   "search_evaluations": 299,
+   "planned": 0.5534575244308997,
+   "retraced": 0.0072425041417379515,
+   "achieved": 0.5534575244308997,
+   "bound": 0.5642671002894749,
+   "gap": 0.010809575858575227,
+   "random_routes": 10,
+   "random_best": 0.5534608695576125,
+   "worst_margin": 0.010806230731862376,
+   "weight_from_band": 0.1327512254901961,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    179889,
+    769,
+    12,
+    0,
+    12194,
+    17
+   ],
+   "build_seconds": 1.6086631289999787,
+   "bound_seconds": 0.09545218000039313,
+   "witness_seconds": 7.140084273999946
+  },
+  {
+   "seed": 15,
+   "scenario": "nonc_015",
+   "ceiling": 1.1,
+   "goals": 2,
+   "obstacles": 2,
+   "shortest": 0.6178477893732992,
+   "search": 0.7267414649100885,
+   "search_evaluations": 300,
+   "planned": 0.7262623118169984,
+   "retraced": 0.0020573685578966603,
+   "achieved": 0.7267414649100885,
+   "bound": 0.7546555782932873,
+   "gap": 0.027914113383198824,
+   "random_routes": 7,
+   "random_best": 0.6919276305562849,
+   "worst_margin": 0.027914113383198824,
+   "weight_from_band": 0.0,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    191040,
+    305,
+    13,
+    0,
+    1519,
+    4
+   ],
+   "build_seconds": 1.2143019999998614,
+   "bound_seconds": 0.08602182799995717,
+   "witness_seconds": 2.4086582709996947
+  },
+  {
+   "seed": 15,
+   "scenario": "nonc_015",
+   "ceiling": 1.25,
+   "goals": 2,
+   "obstacles": 2,
+   "shortest": 0.6178477893732992,
+   "search": 0.7548204201911076,
+   "search_evaluations": 300,
+   "planned": 0.761427970594455,
+   "retraced": 0.026645039389428193,
+   "achieved": 0.761427970594455,
+   "bound": 0.7778838751789424,
+   "gap": 0.016455904584487424,
+   "random_routes": 8,
+   "random_best": 0.7153270817647993,
+   "worst_margin": 0.016455904584487424,
+   "weight_from_band": 0.0,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    191040,
+    305,
+    13,
+    0,
+    1519,
+    4
+   ],
+   "build_seconds": 1.2143019999998614,
+   "bound_seconds": 0.13116910100006862,
+   "witness_seconds": 3.2926300859999174
+  },
+  {
+   "seed": 15,
+   "scenario": "nonc_015",
+   "ceiling": 1.5,
+   "goals": 2,
+   "obstacles": 2,
+   "shortest": 0.6178477893732992,
+   "search": 0.7838111795472315,
+   "search_evaluations": 300,
+   "planned": 0.7883690330784854,
+   "retraced": 0.08152441563674388,
+   "achieved": 0.7883690330784854,
+   "bound": 0.8037142892137199,
+   "gap": 0.01534525613523452,
+   "random_routes": 10,
+   "random_best": 0.7502473916452286,
+   "worst_margin": 0.01534525613523452,
+   "weight_from_band": 0.0,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    191040,
+    305,
+    13,
+    0,
+    1519,
+    4
+   ],
+   "build_seconds": 1.2143019999998614,
+   "bound_seconds": 0.0827642970002671,
+   "witness_seconds": 5.0195824020001965
+  },
+  {
+   "seed": 16,
+   "scenario": "nonc_016",
+   "ceiling": 1.1,
+   "goals": 2,
+   "obstacles": 3,
+   "shortest": 0.5817228959240592,
+   "search": 0.6556051500247371,
+   "search_evaluations": 290,
+   "planned": 0.6773772942210272,
+   "retraced": 0.0016595411805512494,
+   "achieved": 0.6773772942210272,
+   "bound": 0.7052863805713567,
+   "gap": 0.027909086350329515,
+   "random_routes": 9,
+   "random_best": 0.6563140445379172,
+   "worst_margin": 0.027909086350329515,
+   "weight_from_band": 0.0,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    179638,
+    641,
+    12,
+    0,
+    12572,
+    18
+   ],
+   "build_seconds": 2.0713445850001335,
+   "bound_seconds": 0.09116157700009353,
+   "witness_seconds": 2.7279861669999264
+  },
+  {
+   "seed": 16,
+   "scenario": "nonc_016",
+   "ceiling": 1.25,
+   "goals": 2,
+   "obstacles": 3,
+   "shortest": 0.5817228959240592,
+   "search": 0.7126254794337122,
+   "search_evaluations": 300,
+   "planned": 0.712651114805516,
+   "retraced": 0.025634499987005847,
+   "achieved": 0.712651114805516,
+   "bound": 0.7317152354341073,
+   "gap": 0.019064120628591308,
+   "random_routes": 10,
+   "random_best": 0.6809794234649783,
+   "worst_margin": 0.019064120628591308,
+   "weight_from_band": 0.0,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    179638,
+    641,
+    12,
+    0,
+    12572,
+    18
+   ],
+   "build_seconds": 2.0713445850001335,
+   "bound_seconds": 0.0726094319998083,
+   "witness_seconds": 3.9154575880002085
+  },
+  {
+   "seed": 16,
+   "scenario": "nonc_016",
+   "ceiling": 1.5,
+   "goals": 2,
+   "obstacles": 3,
+   "shortest": 0.5817228959240592,
+   "search": 0.7405821745467207,
+   "search_evaluations": 300,
+   "planned": 0.7434292338042546,
+   "retraced": 0.023444770478982326,
+   "achieved": 0.7434292338042546,
+   "bound": 0.7541077219381214,
+   "gap": 0.010678488133866737,
+   "random_routes": 10,
+   "random_best": 0.7335016552582588,
+   "worst_margin": 0.010678488133866737,
+   "weight_from_band": 0.0,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    179638,
+    641,
+    12,
+    0,
+    12572,
+    18
+   ],
+   "build_seconds": 2.0713445850001335,
+   "bound_seconds": 0.13395481799989284,
+   "witness_seconds": 6.924010468000233
+  },
+  {
+   "seed": 17,
+   "scenario": "nonc_017",
+   "ceiling": 1.1,
+   "goals": 3,
+   "obstacles": 4,
+   "shortest": 0.4171968876883995,
+   "search": null,
+   "search_evaluations": 0,
+   "planned": 0.4385152593701248,
+   "retraced": 0.03498288641762956,
+   "achieved": 0.4385152593701248,
+   "bound": 0.45868013316282563,
+   "gap": 0.02016487379270082,
+   "random_routes": 7,
+   "random_best": 0.4306829427478385,
+   "worst_margin": 0.02016487379270082,
+   "weight_from_band": 0.16440484823370974,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    184091,
+    809,
+    20,
+    0,
+    7951,
+    10
+   ],
+   "build_seconds": 3.12196214900041,
+   "bound_seconds": 0.07807999099986773,
+   "witness_seconds": 5.571078928000134
+  },
+  {
+   "seed": 17,
+   "scenario": "nonc_017",
+   "ceiling": 1.25,
+   "goals": 3,
+   "obstacles": 4,
+   "shortest": 0.4171968876883995,
+   "search": 0.42316943352815484,
+   "search_evaluations": 264,
+   "planned": 0.45855734660418057,
+   "retraced": 0.17124764701684805,
+   "achieved": 0.45855734660418057,
+   "bound": 0.47883004917307137,
+   "gap": 0.0202727025688908,
+   "random_routes": 9,
+   "random_best": 0.443210831572098,
+   "worst_margin": 0.0202727025688908,
+   "weight_from_band": 0.17905188981422165,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    184091,
+    809,
+    20,
+    0,
+    7951,
+    10
+   ],
+   "build_seconds": 3.12196214900041,
+   "bound_seconds": 0.1355500409999877,
+   "witness_seconds": 7.7769625430000815
+  },
+  {
+   "seed": 17,
+   "scenario": "nonc_017",
+   "ceiling": 1.5,
+   "goals": 3,
+   "obstacles": 4,
+   "shortest": 0.4171968876883995,
+   "search": 0.4228879743360952,
+   "search_evaluations": 300,
+   "planned": 0.4895854391198222,
+   "retraced": 0.2773889042078846,
+   "achieved": 0.4895854391198222,
+   "bound": 0.5102328400426838,
+   "gap": 0.020647400922861547,
+   "random_routes": 10,
+   "random_best": 0.47678415131208646,
+   "worst_margin": 0.020647400922861547,
+   "weight_from_band": 0.18082450202519001,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    184091,
+    809,
+    20,
+    0,
+    7951,
+    10
+   ],
+   "build_seconds": 3.12196214900041,
+   "bound_seconds": 0.2007453109999915,
+   "witness_seconds": 18.25359549299992
+  },
+  {
+   "seed": 18,
+   "scenario": "nonc_018",
+   "ceiling": 1.1,
+   "goals": 2,
+   "obstacles": 2,
+   "shortest": 0.5063321840089096,
+   "search": 0.5172303999378066,
+   "search_evaluations": 232,
+   "planned": 0.5223346765612936,
+   "retraced": 0.020978448828804574,
+   "achieved": 0.5223346765612936,
+   "bound": 0.5351371722431643,
+   "gap": 0.01280249568187064,
+   "random_routes": 6,
+   "random_best": 0.5176196558393297,
+   "worst_margin": 0.01280249568187064,
+   "weight_from_band": 0.3282874819007503,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    185774,
+    444,
+    13,
+    0,
+    6645,
+    5
+   ],
+   "build_seconds": 3.2906882130000668,
+   "bound_seconds": 0.1993800889999875,
+   "witness_seconds": 6.099314247000166
+  },
+  {
+   "seed": 18,
+   "scenario": "nonc_018",
+   "ceiling": 1.25,
+   "goals": 2,
+   "obstacles": 2,
+   "shortest": 0.5063321840089096,
+   "search": 0.5203586269540879,
+   "search_evaluations": 300,
+   "planned": 0.539133330033053,
+   "retraced": 0.03150586789325768,
+   "achieved": 0.539133330033053,
+   "bound": 0.5498927615598965,
+   "gap": 0.010759431526843555,
+   "random_routes": 10,
+   "random_best": 0.5377232366707441,
+   "worst_margin": 0.010759431526843555,
+   "weight_from_band": 0.23637735331435827,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    185774,
+    444,
+    13,
+    0,
+    6645,
+    5
+   ],
+   "build_seconds": 3.2906882130000668,
+   "bound_seconds": 0.23958605400002853,
+   "witness_seconds": 10.214992852999785
+  },
+  {
+   "seed": 18,
+   "scenario": "nonc_018",
+   "ceiling": 1.5,
+   "goals": 2,
+   "obstacles": 2,
+   "shortest": 0.5063321840089096,
+   "search": 0.5414719297952422,
+   "search_evaluations": 300,
+   "planned": 0.5428894295489721,
+   "retraced": 0.11843983483331282,
+   "achieved": 0.5428894295489721,
+   "bound": 0.5537755928871608,
+   "gap": 0.010886163338188704,
+   "random_routes": 10,
+   "random_best": 0.5408448362232678,
+   "worst_margin": 0.010886163338188704,
+   "weight_from_band": 0.44673539518900346,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    185774,
+    444,
+    13,
+    0,
+    6645,
+    5
+   ],
+   "build_seconds": 3.2906882130000668,
+   "bound_seconds": 0.1825602369999615,
+   "witness_seconds": 17.543402500999946
+  },
+  {
+   "seed": 19,
+   "scenario": "nonc_019",
+   "ceiling": 1.1,
+   "goals": 2,
+   "obstacles": 2,
+   "shortest": 0.6262306151933903,
+   "search": 0.6731942211754187,
+   "search_evaluations": 300,
+   "planned": 0.7530627677708934,
+   "retraced": 0.0020238303381856395,
+   "achieved": 0.7530627677708934,
+   "bound": 0.7749271928350058,
+   "gap": 0.021864425064112347,
+   "random_routes": 10,
+   "random_best": 0.7321047622127475,
+   "worst_margin": 0.021864425064112347,
+   "weight_from_band": 0.03526150584974115,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    188636,
+    337,
+    9,
+    0,
+    3892,
+    7
+   ],
+   "build_seconds": 2.573225945000104,
+   "bound_seconds": 0.16621190300020316,
+   "witness_seconds": 5.592466072000207
+  },
+  {
+   "seed": 19,
+   "scenario": "nonc_019",
+   "ceiling": 1.25,
+   "goals": 2,
+   "obstacles": 2,
+   "shortest": 0.6262306151933903,
+   "search": 0.6688414752603284,
+   "search_evaluations": 300,
+   "planned": 0.7895847152957467,
+   "retraced": 0.002090063032610974,
+   "achieved": 0.7895847152957467,
+   "bound": 0.8035647200489034,
+   "gap": 0.01398000475315675,
+   "random_routes": 10,
+   "random_best": 0.7686362553330296,
+   "worst_margin": 0.01398000475315675,
+   "weight_from_band": 0.0,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    188636,
+    337,
+    9,
+    0,
+    3892,
+    7
+   ],
+   "build_seconds": 2.573225945000104,
+   "bound_seconds": 0.1541601610001635,
+   "witness_seconds": 9.949991369000145
+  },
+  {
+   "seed": 19,
+   "scenario": "nonc_019",
+   "ceiling": 1.5,
+   "goals": 2,
+   "obstacles": 2,
+   "shortest": 0.6262306151933903,
+   "search": 0.8137089838014325,
+   "search_evaluations": 300,
+   "planned": 0.8202692112726624,
+   "retraced": 0.022555505053672063,
+   "achieved": 0.8202692112726624,
+   "bound": 0.8300385513119644,
+   "gap": 0.009769340039301966,
+   "random_routes": 10,
+   "random_best": 0.8138725702062212,
+   "worst_margin": 0.009769340039301966,
+   "weight_from_band": 0.0,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    188636,
+    337,
+    9,
+    0,
+    3892,
+    7
+   ],
+   "build_seconds": 2.573225945000104,
+   "bound_seconds": 0.1739804269996057,
+   "witness_seconds": 18.20419967199996
+  }
+ ],
+ "worlds": [
+  {
+   "schema_version": 1,
+   "id": "nonc_000",
+   "description": "A random world whose obstacles are unions of overlapping convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    2.51
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      10.01,
+      3.68
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      10.06,
+      5.76
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       8.9874,
+       6.9234
+      ],
+      [
+       8.2932,
+       7.8481
+      ],
+      [
+       7.1045,
+       7.7334
+      ],
+      [
+       6.8194,
+       6.0597
+      ],
+      [
+       8.3363,
+       5.6805
+      ]
+     ]
+    },
+    {
+     "id": "o1",
+     "vertices": [
+      [
+       7.6358,
+       7.6021
+      ],
+      [
+       6.6879,
+       7.4536
+      ],
+      [
+       6.5172,
+       6.286
+      ],
+      [
+       7.5245,
+       5.9002
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "nonc_001",
+   "description": "A random world whose obstacles are unions of overlapping convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    3.07
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      10.38,
+      7.0
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      10.2,
+      1.8
+     ]
+    },
+    {
+     "id": "C",
+     "position": [
+      8.88,
+      5.61
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       5.8829,
+       7.0559
+      ],
+      [
+       4.2523,
+       6.3948
+      ],
+      [
+       4.5551,
+       5.6663
+      ],
+      [
+       6.1729,
+       6.3219
+      ]
+     ]
+    },
+    {
+     "id": "o1",
+     "vertices": [
+      [
+       4.5453,
+       7.0216
+      ],
+      [
+       3.7484,
+       6.5131
+      ],
+      [
+       3.7931,
+       6.1155
+      ],
+      [
+       4.3519,
+       5.7294
+      ],
+      [
+       4.6889,
+       5.7995
+      ],
+      [
+       5.0428,
+       6.3072
+      ]
+     ]
+    },
+    {
+     "id": "o2",
+     "vertices": [
+      [
+       5.2015,
+       3.3392
+      ],
+      [
+       4.8907,
+       4.1164
+      ],
+      [
+       1.9315,
+       3.5816
+      ],
+      [
+       3.9762,
+       1.5102
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "nonc_002",
+   "description": "A random world whose obstacles are unions of overlapping convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    2.83
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      11.11,
+      1.12
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      10.78,
+      6.83
+     ]
+    },
+    {
+     "id": "C",
+     "position": [
+      9.85,
+      3.06
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       4.1372,
+       5.0002
+      ],
+      [
+       3.1406,
+       3.055
+      ],
+      [
+       4.1901,
+       2.257
+      ],
+      [
+       5.6847,
+       3.0736
+      ]
+     ]
+    },
+    {
+     "id": "o1",
+     "vertices": [
+      [
+       4.8156,
+       3.8574
+      ],
+      [
+       3.8401,
+       3.9147
+      ],
+      [
+       3.1414,
+       2.628
+      ],
+      [
+       5.0171,
+       1.9817
+      ]
+     ]
+    },
+    {
+     "id": "o2",
+     "vertices": [
+      [
+       4.097,
+       4.6818
+      ],
+      [
+       1.7117,
+       3.265
+      ],
+      [
+       3.3982,
+       1.9905
+      ],
+      [
+       4.2585,
+       2.4154
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "nonc_003",
+   "description": "A random world whose obstacles are unions of overlapping convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    5.87
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      9.72,
+      2.01
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      10.98,
+      7.72
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       8.1756,
+       8.3346
+      ],
+      [
+       6.446,
+       7.8253
+      ],
+      [
+       6.3649,
+       6.6337
+      ],
+      [
+       8.7297,
+       6.4834
+      ]
+     ]
+    },
+    {
+     "id": "o1",
+     "vertices": [
+      [
+       6.898,
+       7.8414
+      ],
+      [
+       4.6614,
+       8.7118
+      ],
+      [
+       4.1429,
+       8.1525
+      ],
+      [
+       4.3311,
+       6.4776
+      ],
+      [
+       4.9606,
+       6.0475
+      ],
+      [
+       5.9002,
+       6.0285
+      ]
+     ]
+    },
+    {
+     "id": "o2",
+     "vertices": [
+      [
+       6.9401,
+       8.9996
+      ],
+      [
+       5.9462,
+       8.291
+      ],
+      [
+       5.9464,
+       7.2121
+      ],
+      [
+       7.2201,
+       6.5038
+      ],
+      [
+       7.8106,
+       6.7302
+      ],
+      [
+       8.3183,
+       7.5414
+      ]
+     ]
+    },
+    {
+     "id": "o3",
+     "vertices": [
+      [
+       6.5012,
+       7.7771
+      ],
+      [
+       5.7986,
+       7.0434
+      ],
+      [
+       6.9875,
+       6.6318
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "nonc_004",
+   "description": "A random world whose obstacles are unions of overlapping convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    7.42
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      8.75,
+      8.72
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      8.6,
+      4.58
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       6.9073,
+       9.0823
+      ],
+      [
+       5.8137,
+       9.0466
+      ],
+      [
+       5.2722,
+       8.4507
+      ],
+      [
+       6.4521,
+       6.7537
+      ],
+      [
+       7.4529,
+       7.3618
+      ]
+     ]
+    },
+    {
+     "id": "o1",
+     "vertices": [
+      [
+       5.8183,
+       7.48
+      ],
+      [
+       5.786,
+       6.2198
+      ],
+      [
+       7.1181,
+       5.9711
+      ],
+      [
+       7.5833,
+       6.6609
+      ]
+     ]
+    },
+    {
+     "id": "o2",
+     "vertices": [
+      [
+       3.7607,
+       4.7291
+      ],
+      [
+       3.548,
+       3.3913
+      ],
+      [
+       4.805,
+       3.8396
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "nonc_005",
+   "description": "A random world whose obstacles are unions of overlapping convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    4.54
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      10.25,
+      7.74
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      8.91,
+      4.65
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       4.5583,
+       8.5313
+      ],
+      [
+       3.9001,
+       8.7911
+      ],
+      [
+       3.4907,
+       7.0339
+      ],
+      [
+       4.1639,
+       6.9665
+      ],
+      [
+       4.6384,
+       7.2798
+      ]
+     ]
+    },
+    {
+     "id": "o1",
+     "vertices": [
+      [
+       4.0071,
+       8.5656
+      ],
+      [
+       2.6316,
+       8.9041
+      ],
+      [
+       2.8048,
+       6.9677
+      ]
+     ]
+    },
+    {
+     "id": "o2",
+     "vertices": [
+      [
+       4.6239,
+       9.3507
+      ],
+      [
+       2.942,
+       8.3421
+      ],
+      [
+       4.5967,
+       7.1518
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "nonc_006",
+   "description": "A random world whose obstacles are unions of overlapping convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    7.42
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      11.5,
+      6.55
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      10.68,
+      1.49
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       3.7432,
+       5.5477
+      ],
+      [
+       2.8462,
+       5.2824
+      ],
+      [
+       2.125,
+       4.1452
+      ],
+      [
+       2.4077,
+       2.9812
+      ],
+      [
+       5.0906,
+       3.0173
+      ],
+      [
+       5.364,
+       3.9046
+      ]
+     ]
+    },
+    {
+     "id": "o1",
+     "vertices": [
+      [
+       4.3201,
+       5.5903
+      ],
+      [
+       3.4647,
+       4.9349
+      ],
+      [
+       3.5675,
+       4.6021
+      ],
+      [
+       4.3161,
+       4.3225
+      ],
+      [
+       4.6985,
+       4.6231
+      ]
+     ]
+    },
+    {
+     "id": "o2",
+     "vertices": [
+      [
+       4.8896,
+       4.7704
+      ],
+      [
+       1.9469,
+       5.8516
+      ],
+      [
+       1.5767,
+       5.1082
+      ],
+      [
+       1.8721,
+       3.7546
+      ],
+      [
+       3.0426,
+       3.0902
+      ],
+      [
+       4.172,
+       3.382
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "nonc_007",
+   "description": "A random world whose obstacles are unions of overlapping convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    4.41
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      9.53,
+      9.06
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      11.21,
+      5.1
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       3.3831,
+       9.347
+      ],
+      [
+       1.8765,
+       8.1613
+      ],
+      [
+       3.5115,
+       6.1076
+      ],
+      [
+       4.8606,
+       6.9498
+      ]
+     ]
+    },
+    {
+     "id": "o1",
+     "vertices": [
+      [
+       5.0352,
+       8.2128
+      ],
+      [
+       4.6373,
+       8.7047
+      ],
+      [
+       3.1138,
+       8.1233
+      ],
+      [
+       3.1321,
+       7.5262
+      ],
+      [
+       4.0257,
+       6.8446
+      ],
+      [
+       4.7758,
+       7.1114
+      ]
+     ]
+    },
+    {
+     "id": "o2",
+     "vertices": [
+      [
+       6.9517,
+       8.7642
+      ],
+      [
+       6.4751,
+       8.9421
+      ],
+      [
+       5.8641,
+       8.6278
+      ],
+      [
+       5.8513,
+       7.7932
+      ],
+      [
+       6.6094,
+       7.4732
+      ],
+      [
+       7.1513,
+       7.9094
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "nonc_008",
+   "description": "A random world whose obstacles are unions of overlapping convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    6.67
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      10.13,
+      7.52
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      11.25,
+      4.96
+     ]
+    },
+    {
+     "id": "C",
+     "position": [
+      9.27,
+      2.78
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       8.2087,
+       2.9396
+      ],
+      [
+       6.0208,
+       3.3138
+      ],
+      [
+       5.5748,
+       2.309
+      ],
+      [
+       6.421,
+       1.0064
+      ]
+     ]
+    },
+    {
+     "id": "o1",
+     "vertices": [
+      [
+       7.2342,
+       1.575
+      ],
+      [
+       5.4136,
+       2.3741
+      ],
+      [
+       4.9685,
+       1.5912
+      ],
+      [
+       6.1671,
+       0.3285
+      ]
+     ]
+    },
+    {
+     "id": "o2",
+     "vertices": [
+      [
+       7.6825,
+       3.4184
+      ],
+      [
+       7.4074,
+       3.7659
+      ],
+      [
+       7.0669,
+       3.8499
+      ],
+      [
+       6.5886,
+       2.8915
+      ],
+      [
+       6.8191,
+       2.689
+      ],
+      [
+       7.1464,
+       2.625
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "nonc_009",
+   "description": "A random world whose obstacles are unions of overlapping convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    6.06
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      9.46,
+      2.01
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      9.39,
+      3.89
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       5.9103,
+       2.2535
+      ],
+      [
+       5.3186,
+       2.854
+      ],
+      [
+       4.3773,
+       2.7567
+      ],
+      [
+       3.9094,
+       1.9216
+      ],
+      [
+       4.436,
+       0.9906
+      ],
+      [
+       5.6871,
+       1.175
+      ]
+     ]
+    },
+    {
+     "id": "o1",
+     "vertices": [
+      [
+       5.574,
+       3.092
+      ],
+      [
+       4.6867,
+       2.5651
+      ],
+      [
+       4.5197,
+       1.4002
+      ],
+      [
+       5.4438,
+       0.5734
+      ],
+      [
+       6.5135,
+       0.8104
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "nonc_010",
+   "description": "A random world whose obstacles are unions of overlapping convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    4.91
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      9.82,
+      1.39
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      10.14,
+      3.91
+     ]
+    },
+    {
+     "id": "C",
+     "position": [
+      9.72,
+      8.3
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       6.739,
+       9.0174
+      ],
+      [
+       5.8492,
+       9.2616
+      ],
+      [
+       4.8349,
+       8.5428
+      ],
+      [
+       4.8538,
+       7.4192
+      ],
+      [
+       5.3381,
+       6.9069
+      ],
+      [
+       6.991,
+       7.2324
+      ]
+     ]
+    },
+    {
+     "id": "o1",
+     "vertices": [
+      [
+       7.6105,
+       8.8262
+      ],
+      [
+       7.1036,
+       8.9419
+      ],
+      [
+       6.5917,
+       8.639
+      ],
+      [
+       6.6805,
+       7.6505
+      ],
+      [
+       7.4845,
+       7.4985
+      ],
+      [
+       7.9491,
+       8.1231
+      ]
+     ]
+    },
+    {
+     "id": "o2",
+     "vertices": [
+      [
+       8.2737,
+       9.0209
+      ],
+      [
+       7.4294,
+       8.997
+      ],
+      [
+       7.7621,
+       8.1822
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "nonc_011",
+   "description": "A random world whose obstacles are unions of overlapping convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    4.45
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      10.47,
+      2.24
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      8.72,
+      4.91
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       3.3368,
+       5.1495
+      ],
+      [
+       2.1971,
+       2.984
+      ],
+      [
+       3.2953,
+       2.6903
+      ]
+     ]
+    },
+    {
+     "id": "o1",
+     "vertices": [
+      [
+       3.5934,
+       4.6581
+      ],
+      [
+       2.4515,
+       5.1733
+      ],
+      [
+       1.9811,
+       4.511
+      ],
+      [
+       3.4903,
+       3.9722
+      ]
+     ]
+    },
+    {
+     "id": "o2",
+     "vertices": [
+      [
+       8.5283,
+       2.3216
+      ],
+      [
+       8.1772,
+       3.2983
+      ],
+      [
+       6.0082,
+       3.5888
+      ],
+      [
+       6.9452,
+       0.7133
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "nonc_012",
+   "description": "A random world whose obstacles are unions of overlapping convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    4.66
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      10.94,
+      8.77
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      10.52,
+      2.68
+     ]
+    },
+    {
+     "id": "C",
+     "position": [
+      11.35,
+      6.01
+     ]
+    },
+    {
+     "id": "D",
+     "position": [
+      10.37,
+      0.88
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       5.8821,
+       2.5941
+      ],
+      [
+       4.8694,
+       3.6767
+      ],
+      [
+       4.0605,
+       3.6103
+      ],
+      [
+       3.4107,
+       1.7241
+      ],
+      [
+       5.436,
+       1.371
+      ]
+     ]
+    },
+    {
+     "id": "o1",
+     "vertices": [
+      [
+       5.102,
+       1.9196
+      ],
+      [
+       4.1994,
+       2.5908
+      ],
+      [
+       3.878,
+       1.1363
+      ],
+      [
+       4.4227,
+       1.0137
+      ]
+     ]
+    },
+    {
+     "id": "o2",
+     "vertices": [
+      [
+       4.8679,
+       2.3004
+      ],
+      [
+       4.4794,
+       3.0306
+      ],
+      [
+       3.5617,
+       3.2502
+      ],
+      [
+       2.7429,
+       1.9648
+      ],
+      [
+       3.264,
+       1.2603
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "nonc_013",
+   "description": "A random world whose obstacles are unions of overlapping convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    5.95
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      9.21,
+      4.05
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      10.05,
+      5.74
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       3.0467,
+       3.3497
+      ],
+      [
+       3.4697,
+       1.1608
+      ],
+      [
+       4.6727,
+       2.1562
+      ]
+     ]
+    },
+    {
+     "id": "o1",
+     "vertices": [
+      [
+       4.5827,
+       3.2264
+      ],
+      [
+       4.2754,
+       3.425
+      ],
+      [
+       3.5173,
+       2.8543
+      ],
+      [
+       3.7385,
+       2.379
+      ],
+      [
+       4.2184,
+       2.2522
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "nonc_014",
+   "description": "A random world whose obstacles are unions of overlapping convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    4.64
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      9.21,
+      6.77
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      11.02,
+      8.92
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       4.4524,
+       5.1834
+      ],
+      [
+       4.6572,
+       2.0485
+      ],
+      [
+       6.6234,
+       2.8553
+      ]
+     ]
+    },
+    {
+     "id": "o1",
+     "vertices": [
+      [
+       5.7805,
+       2.7114
+      ],
+      [
+       3.7515,
+       3.3557
+      ],
+      [
+       3.0764,
+       2.313
+      ],
+      [
+       5.4473,
+       1.1042
+      ]
+     ]
+    },
+    {
+     "id": "o2",
+     "vertices": [
+      [
+       5.9635,
+       4.5376
+      ],
+      [
+       3.3682,
+       5.3387
+      ],
+      [
+       4.0746,
+       2.6905
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "nonc_015",
+   "description": "A random world whose obstacles are unions of overlapping convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    2.38
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      9.78,
+      1.92
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      9.23,
+      5.64
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       3.5157,
+       8.3479
+      ],
+      [
+       3.1993,
+       8.3142
+      ],
+      [
+       3.2028,
+       7.3638
+      ],
+      [
+       3.8862,
+       7.6335
+      ]
+     ]
+    },
+    {
+     "id": "o1",
+     "vertices": [
+      [
+       4.6036,
+       8.5109
+      ],
+      [
+       3.7579,
+       8.9585
+      ],
+      [
+       3.7827,
+       7.8196
+      ],
+      [
+       4.5753,
+       8.1772
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "nonc_016",
+   "description": "A random world whose obstacles are unions of overlapping convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    5.6
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      8.71,
+      5.33
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      9.55,
+      1.45
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       5.8848,
+       3.5364
+      ],
+      [
+       5.0671,
+       3.285
+      ],
+      [
+       4.7645,
+       1.2917
+      ],
+      [
+       6.0207,
+       0.7606
+      ],
+      [
+       6.6812,
+       1.016
+      ],
+      [
+       7.1296,
+       1.5609
+      ]
+     ]
+    },
+    {
+     "id": "o1",
+     "vertices": [
+      [
+       3.7209,
+       2.8819
+      ],
+      [
+       2.894,
+       1.2565
+      ],
+      [
+       5.703,
+       1.1606
+      ]
+     ]
+    },
+    {
+     "id": "o2",
+     "vertices": [
+      [
+       6.4239,
+       3.3677
+      ],
+      [
+       5.2448,
+       3.9598
+      ],
+      [
+       3.5842,
+       2.7412
+      ],
+      [
+       3.6664,
+       1.6785
+      ],
+      [
+       6.7456,
+       1.9232
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "nonc_017",
+   "description": "A random world whose obstacles are unions of overlapping convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    4.79
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      9.2,
+      4.38
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      11.02,
+      1.99
+     ]
+    },
+    {
+     "id": "C",
+     "position": [
+      9.38,
+      7.2
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       7.1744,
+       4.9789
+      ],
+      [
+       6.3126,
+       5.2318
+      ],
+      [
+       6.428,
+       4.408
+      ]
+     ]
+    },
+    {
+     "id": "o1",
+     "vertices": [
+      [
+       8.0692,
+       5.5674
+      ],
+      [
+       6.7543,
+       4.8212
+      ],
+      [
+       6.7733,
+       4.0538
+      ],
+      [
+       7.3096,
+       3.4588
+      ],
+      [
+       8.7048,
+       3.7529
+      ]
+     ]
+    },
+    {
+     "id": "o2",
+     "vertices": [
+      [
+       8.5133,
+       4.7571
+      ],
+      [
+       6.3328,
+       3.7021
+      ],
+      [
+       7.4897,
+       2.3606
+      ]
+     ]
+    },
+    {
+     "id": "o3",
+     "vertices": [
+      [
+       3.6987,
+       5.9464
+      ],
+      [
+       3.0333,
+       5.4279
+      ],
+      [
+       3.4294,
+       4.3981
+      ],
+      [
+       4.369,
+       4.5401
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "nonc_018",
+   "description": "A random world whose obstacles are unions of overlapping convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    2.1
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      9.96,
+      5.65
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      11.19,
+      7.24
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       6.0421,
+       2.2284
+      ],
+      [
+       5.445,
+       2.934
+      ],
+      [
+       4.202,
+       2.8705
+      ],
+      [
+       3.7374,
+       2.2974
+      ],
+      [
+       4.2453,
+       0.7985
+      ],
+      [
+       5.6603,
+       0.9057
+      ]
+     ]
+    },
+    {
+     "id": "o1",
+     "vertices": [
+      [
+       5.9387,
+       2.8632
+      ],
+      [
+       5.5765,
+       3.3547
+      ],
+      [
+       4.947,
+       3.3921
+      ],
+      [
+       4.5206,
+       2.5096
+      ],
+      [
+       5.4289,
+       2.0131
+      ],
+      [
+       5.8968,
+       2.4313
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [],
+   "properties": []
+  },
+  {
+   "schema_version": 1,
+   "id": "nonc_019",
+   "description": "A random world whose obstacles are unions of overlapping convex polygons, drawn from a seed.",
+   "bounds": {
+    "xmin": 0.0,
+    "ymin": 0.0,
+    "xmax": 12.0,
+    "ymax": 10.0
+   },
+   "start": [
+    1.0,
+    6.97
+   ],
+   "goals": [
+    {
+     "id": "A",
+     "position": [
+      10.46,
+      3.71
+     ]
+    },
+    {
+     "id": "B",
+     "position": [
+      8.87,
+      7.31
+     ]
+    }
+   ],
+   "true_goal": "A",
+   "obstacles": [
+    {
+     "id": "o0",
+     "vertices": [
+      [
+       4.9436,
+       5.1504
+      ],
+      [
+       4.5741,
+       5.8218
+      ],
+      [
+       3.5401,
+       5.8373
+      ],
+      [
+       3.5693,
+       4.3315
+      ],
+      [
+       4.2364,
+       4.2151
+      ],
+      [
+       4.7177,
+       4.496
+      ]
+     ]
+    },
+    {
+     "id": "o1",
+     "vertices": [
+      [
+       5.2232,
+       4.9869
+      ],
+      [
+       4.6145,
+       5.4449
+      ],
+      [
+       3.8085,
+       5.174
+      ],
+      [
+       3.6,
+       4.7489
+      ],
+      [
+       3.7684,
+       4.0636
+      ],
+      [
+       5.0987,
+       4.0202
+      ]
+     ]
+    }
+   ],
+   "keep_out_zones": [],
+   "properties": []
+  }
+ ],
+ "violations": 0
+}

@@ -1,0 +1,85 @@
+{
+ "geometry_commit": "a376ab28ce6cccc7a5af75fe64c06e60dd197db6",
+ "observer": "geodesic_beta1",
+ "grid": 0.0125,
+ "search_budget": 500,
+ "rows": [
+  {
+   "scenario": "cup",
+   "ceiling": 1.05,
+   "shortest": 0.5161868517561783,
+   "search": 0.5161868517561783,
+   "planned": 0.8171235176562561,
+   "achieved": 0.8171235176562561,
+   "bound": 0.8346114414593074,
+   "gap": 0.01748792380305131,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    713224,
+    1700,
+    8,
+    0,
+    54825,
+    4
+   ]
+  },
+  {
+   "scenario": "cup",
+   "ceiling": 1.1,
+   "shortest": 0.5161868517561783,
+   "search": 0.5161868517561783,
+   "planned": 0.8411065900317037,
+   "achieved": 0.8411065900317037,
+   "bound": 0.8473491538107193,
+   "gap": 0.006242563779015553,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    713224,
+    1700,
+    8,
+    0,
+    54825,
+    4
+   ]
+  },
+  {
+   "scenario": "cup",
+   "ceiling": 1.25,
+   "shortest": 0.5161868517561783,
+   "search": 0.5161868517561783,
+   "planned": 0.8542500305045646,
+   "achieved": 0.8542500305045646,
+   "bound": 0.8606626734254958,
+   "gap": 0.006412642920931244,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    713224,
+    1700,
+    8,
+    0,
+    54825,
+    4
+   ]
+  },
+  {
+   "scenario": "cup",
+   "ceiling": 1.5,
+   "shortest": 0.5161868517561783,
+   "search": 0.5161868517561783,
+   "planned": 0.8718056917486017,
+   "achieved": 0.8718056917486017,
+   "bound": 0.8782248399653307,
+   "gap": 0.006419148216729065,
+   "uncertified_cells": 0,
+   "cell_kinds": [
+    713224,
+    1700,
+    8,
+    0,
+    54825,
+    4
+   ]
+  }
+ ],
+ "violations": 0
+}

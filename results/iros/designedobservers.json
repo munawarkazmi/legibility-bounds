@@ -1,10 +1,11 @@
 {
  "geometry_commit": "a376ab28ce6cccc7a5af75fe64c06e60dd197db6",
  "grid": 0.025,
+ "ceiling": 1.25,
  "rows": [
   {
+   "seed": null,
    "scenario": "door_pair",
-   "family": "designed",
    "condition": "geodesic",
    "beta": 0.5,
    "ceiling": 1.25,
@@ -14,8 +15,8 @@
    "gap": 0.02322077056060534
   },
   {
+   "seed": null,
    "scenario": "door_pair",
-   "family": "designed",
    "condition": "geodesic",
    "beta": 1.0,
    "ceiling": 1.25,
@@ -25,8 +26,8 @@
    "gap": 0.022313485859853377
   },
   {
+   "seed": null,
    "scenario": "door_pair",
-   "family": "designed",
    "condition": "geodesic",
    "beta": 2.0,
    "ceiling": 1.25,
@@ -36,8 +37,8 @@
    "gap": 0.010481557886738213
   },
   {
+   "seed": null,
    "scenario": "door_pair",
-   "family": "designed",
    "condition": "geodesic",
    "beta": 4.0,
    "ceiling": 1.25,
@@ -47,8 +48,8 @@
    "gap": 0.004615774526008698
   },
   {
+   "seed": null,
    "scenario": "door_pair",
-   "family": "designed",
    "condition": "straight_line",
    "beta": 0.5,
    "ceiling": 1.25,
@@ -58,8 +59,8 @@
    "gap": 0.0473250151399538
   },
   {
+   "seed": null,
    "scenario": "door_pair",
-   "family": "designed",
    "condition": "straight_line",
    "beta": 1.0,
    "ceiling": 1.25,
@@ -69,8 +70,8 @@
    "gap": 0.03227898669715845
   },
   {
+   "seed": null,
    "scenario": "door_pair",
-   "family": "designed",
    "condition": "straight_line",
    "beta": 2.0,
    "ceiling": 1.25,
@@ -80,8 +81,8 @@
    "gap": 0.010183763365228082
   },
   {
+   "seed": null,
    "scenario": "door_pair",
-   "family": "designed",
    "condition": "straight_line",
    "beta": 4.0,
    "ceiling": 1.25,
@@ -91,8 +92,8 @@
    "gap": 0.004341092106877276
   },
   {
+   "seed": null,
    "scenario": "fan_middle",
-   "family": "designed",
    "condition": "geodesic",
    "beta": 0.5,
    "ceiling": 1.25,
@@ -102,8 +103,8 @@
    "gap": 0.004281403504634462
   },
   {
+   "seed": null,
    "scenario": "fan_middle",
-   "family": "designed",
    "condition": "geodesic",
    "beta": 1.0,
    "ceiling": 1.25,
@@ -113,8 +114,8 @@
    "gap": 0.008023428736048832
   },
   {
+   "seed": null,
    "scenario": "fan_middle",
-   "family": "designed",
    "condition": "geodesic",
    "beta": 2.0,
    "ceiling": 1.25,
@@ -124,8 +125,8 @@
    "gap": 0.013983652477544517
   },
   {
+   "seed": null,
    "scenario": "fan_middle",
-   "family": "designed",
    "condition": "geodesic",
    "beta": 4.0,
    "ceiling": 1.25,
@@ -135,8 +136,8 @@
    "gap": 0.022416215675211015
   },
   {
+   "seed": null,
    "scenario": "fan_outer",
-   "family": "designed",
    "condition": "geodesic",
    "beta": 0.5,
    "ceiling": 1.25,
@@ -146,8 +147,8 @@
    "gap": 0.016643992842765853
   },
   {
+   "seed": null,
    "scenario": "fan_outer",
-   "family": "designed",
    "condition": "geodesic",
    "beta": 1.0,
    "ceiling": 1.25,
@@ -157,8 +158,8 @@
    "gap": 0.019550194040961366
   },
   {
+   "seed": null,
    "scenario": "fan_outer",
-   "family": "designed",
    "condition": "geodesic",
    "beta": 2.0,
    "ceiling": 1.25,
@@ -168,8 +169,8 @@
    "gap": 0.014994837346089418
   },
   {
+   "seed": null,
    "scenario": "fan_outer",
-   "family": "designed",
    "condition": "geodesic",
    "beta": 4.0,
    "ceiling": 1.25,
@@ -179,8 +180,8 @@
    "gap": 0.010452107566282232
   },
   {
+   "seed": null,
    "scenario": "narrow_gap",
-   "family": "designed",
    "condition": "geodesic",
    "beta": 0.5,
    "ceiling": 1.25,
@@ -190,8 +191,8 @@
    "gap": 0.018421695749476386
   },
   {
+   "seed": null,
    "scenario": "narrow_gap",
-   "family": "designed",
    "condition": "geodesic",
    "beta": 1.0,
    "ceiling": 1.25,
@@ -201,8 +202,8 @@
    "gap": 0.026773854918405893
   },
   {
+   "seed": null,
    "scenario": "narrow_gap",
-   "family": "designed",
    "condition": "geodesic",
    "beta": 2.0,
    "ceiling": 1.25,
@@ -212,8 +213,8 @@
    "gap": 0.027919758010202522
   },
   {
+   "seed": null,
    "scenario": "narrow_gap",
-   "family": "designed",
    "condition": "geodesic",
    "beta": 4.0,
    "ceiling": 1.25,
@@ -223,8 +224,8 @@
    "gap": 0.016738237124817257
   },
   {
+   "seed": null,
    "scenario": "narrow_gap",
-   "family": "designed",
    "condition": "straight_line",
    "beta": 0.5,
    "ceiling": 1.25,
@@ -234,8 +235,8 @@
    "gap": 0.03997402350186441
   },
   {
+   "seed": null,
    "scenario": "narrow_gap",
-   "family": "designed",
    "condition": "straight_line",
    "beta": 1.0,
    "ceiling": 1.25,
@@ -245,8 +246,8 @@
    "gap": 0.05994297427134809
   },
   {
+   "seed": null,
    "scenario": "narrow_gap",
-   "family": "designed",
    "condition": "straight_line",
    "beta": 2.0,
    "ceiling": 1.25,
@@ -256,8 +257,8 @@
    "gap": 0.04632551373256888
   },
   {
+   "seed": null,
    "scenario": "narrow_gap",
-   "family": "designed",
    "condition": "straight_line",
    "beta": 4.0,
    "ceiling": 1.25,
@@ -267,8 +268,8 @@
    "gap": 0.017914281885770267
   },
   {
+   "seed": null,
    "scenario": "open_pair",
-   "family": "designed",
    "condition": "geodesic",
    "beta": 0.5,
    "ceiling": 1.25,
@@ -278,8 +279,8 @@
    "gap": 0.012311370875407457
   },
   {
+   "seed": null,
    "scenario": "open_pair",
-   "family": "designed",
    "condition": "geodesic",
    "beta": 1.0,
    "ceiling": 1.25,
@@ -289,8 +290,8 @@
    "gap": 0.009392463333478984
   },
   {
+   "seed": null,
    "scenario": "open_pair",
-   "family": "designed",
    "condition": "geodesic",
    "beta": 2.0,
    "ceiling": 1.25,
@@ -300,8 +301,8 @@
    "gap": 0.00638782817378869
   },
   {
+   "seed": null,
    "scenario": "open_pair",
-   "family": "designed",
    "condition": "geodesic",
    "beta": 4.0,
    "ceiling": 1.25,
@@ -311,8 +312,8 @@
    "gap": 0.0050640018488450345
   },
   {
+   "seed": null,
    "scenario": "pillar_aisle",
-   "family": "designed",
    "condition": "geodesic",
    "beta": 0.5,
    "ceiling": 1.25,
@@ -322,8 +323,8 @@
    "gap": 0.012017746141731678
   },
   {
+   "seed": null,
    "scenario": "pillar_aisle",
-   "family": "designed",
    "condition": "geodesic",
    "beta": 1.0,
    "ceiling": 1.25,
@@ -333,8 +334,8 @@
    "gap": 0.008847347056722632
   },
   {
+   "seed": null,
    "scenario": "pillar_aisle",
-   "family": "designed",
    "condition": "geodesic",
    "beta": 2.0,
    "ceiling": 1.25,
@@ -344,8 +345,8 @@
    "gap": 0.005987833769601103
   },
   {
+   "seed": null,
    "scenario": "pillar_aisle",
-   "family": "designed",
    "condition": "geodesic",
    "beta": 4.0,
    "ceiling": 1.25,
@@ -355,8 +356,8 @@
    "gap": 0.004864631944106246
   },
   {
+   "seed": null,
    "scenario": "pillar_aisle",
-   "family": "designed",
    "condition": "straight_line",
    "beta": 0.5,
    "ceiling": 1.25,
@@ -366,8 +367,8 @@
    "gap": 0.012311370875407457
   },
   {
+   "seed": null,
    "scenario": "pillar_aisle",
-   "family": "designed",
    "condition": "straight_line",
    "beta": 1.0,
    "ceiling": 1.25,
@@ -377,8 +378,8 @@
    "gap": 0.009392463333478984
   },
   {
+   "seed": null,
    "scenario": "pillar_aisle",
-   "family": "designed",
    "condition": "straight_line",
    "beta": 2.0,
    "ceiling": 1.25,
@@ -388,8 +389,8 @@
    "gap": 0.00638782817378869
   },
   {
+   "seed": null,
    "scenario": "pillar_aisle",
-   "family": "designed",
    "condition": "straight_line",
    "beta": 4.0,
    "ceiling": 1.25,
@@ -399,8 +400,8 @@
    "gap": 0.0050640018488450345
   },
   {
+   "seed": null,
    "scenario": "wall_choice",
-   "family": "designed",
    "condition": "geodesic",
    "beta": 0.5,
    "ceiling": 1.25,
@@ -410,8 +411,8 @@
    "gap": 0.008417792637734345
   },
   {
+   "seed": null,
    "scenario": "wall_choice",
-   "family": "designed",
    "condition": "geodesic",
    "beta": 1.0,
    "ceiling": 1.25,
@@ -421,8 +422,8 @@
    "gap": 0.011823480229626315
   },
   {
+   "seed": null,
    "scenario": "wall_choice",
-   "family": "designed",
    "condition": "geodesic",
    "beta": 2.0,
    "ceiling": 1.25,
@@ -432,8 +433,8 @@
    "gap": 0.017242733700218116
   },
   {
+   "seed": null,
    "scenario": "wall_choice",
-   "family": "designed",
    "condition": "geodesic",
    "beta": 4.0,
    "ceiling": 1.25,
@@ -443,8 +444,8 @@
    "gap": 0.02531185862614649
   },
   {
+   "seed": null,
    "scenario": "wall_choice",
-   "family": "designed",
    "condition": "straight_line",
    "beta": 0.5,
    "ceiling": 1.25,
@@ -454,8 +455,8 @@
    "gap": 0.07460902360296873
   },
   {
+   "seed": null,
    "scenario": "wall_choice",
-   "family": "designed",
    "condition": "straight_line",
    "beta": 1.0,
    "ceiling": 1.25,
@@ -465,8 +466,8 @@
    "gap": 0.1267250488041599
   },
   {
+   "seed": null,
    "scenario": "wall_choice",
-   "family": "designed",
    "condition": "straight_line",
    "beta": 2.0,
    "ceiling": 1.25,
@@ -476,8 +477,8 @@
    "gap": 0.18033300790310003
   },
   {
+   "seed": null,
    "scenario": "wall_choice",
-   "family": "designed",
    "condition": "straight_line",
    "beta": 4.0,
    "ceiling": 1.25,
@@ -487,356 +488,92 @@
    "gap": 0.21020444666182125
   },
   {
-   "scenario": "rand_000",
-   "family": "random",
+   "seed": null,
+   "scenario": "cup",
    "condition": "geodesic",
    "beta": 0.5,
    "ceiling": 1.25,
-   "shortest": 0.5744933895786847,
-   "achieved": 0.6758577814267676,
-   "bound": 0.6913050115755885,
-   "gap": 0.01544723014882099
+   "shortest": 0.5094729120223079,
+   "achieved": 0.739974417627958,
+   "bound": 0.7482906016451119,
+   "gap": 0.008316184017153838
   },
   {
-   "scenario": "rand_000",
-   "family": "random",
+   "seed": null,
+   "scenario": "cup",
    "condition": "geodesic",
    "beta": 1.0,
    "ceiling": 1.25,
-   "shortest": 0.6320325832644715,
-   "achieved": 0.7805189698717924,
-   "bound": 0.7954492429821547,
-   "gap": 0.014930273110362324
+   "shortest": 0.5161868517561783,
+   "achieved": 0.8537182893393218,
+   "bound": 0.862731293188498,
+   "gap": 0.009013003849176138
   },
   {
-   "scenario": "rand_000",
-   "family": "random",
+   "seed": null,
+   "scenario": "cup",
    "condition": "geodesic",
    "beta": 2.0,
    "ceiling": 1.25,
-   "shortest": 0.7076998843180798,
-   "achieved": 0.8720432211143203,
-   "bound": 0.8830059560837542,
-   "gap": 0.010962734969433896
+   "shortest": 0.524361273591362,
+   "achieved": 0.9178486837358205,
+   "bound": 0.9240391022624536,
+   "gap": 0.006190418526633046
   },
   {
-   "scenario": "rand_000",
-   "family": "random",
+   "seed": null,
+   "scenario": "cup",
    "condition": "geodesic",
    "beta": 4.0,
    "ceiling": 1.25,
-   "shortest": 0.7889944394451922,
-   "achieved": 0.9312823116960794,
-   "bound": 0.939230171108378,
-   "gap": 0.007947859412298586
+   "shortest": 0.5340091626213005,
+   "achieved": 0.9438689754049245,
+   "bound": 0.9494766100323734,
+   "gap": 0.005607634627448843
   },
   {
-   "scenario": "rand_000",
-   "family": "random",
+   "seed": null,
+   "scenario": "cup",
    "condition": "straight_line",
    "beta": 0.5,
    "ceiling": 1.25,
-   "shortest": 0.5745267244189449,
-   "achieved": 0.6758872984549248,
-   "bound": 0.6913334305081114,
-   "gap": 0.015446132053186568
+   "shortest": 0.40028820969641155,
+   "achieved": 0.5523895522144474,
+   "bound": 0.5656403035251353,
+   "gap": 0.01325075131068787
   },
   {
-   "scenario": "rand_000",
-   "family": "random",
+   "seed": null,
+   "scenario": "cup",
    "condition": "straight_line",
    "beta": 1.0,
    "ceiling": 1.25,
-   "shortest": 0.6320930916709588,
-   "achieved": 0.7805613967097048,
-   "bound": 0.7954889873245106,
-   "gap": 0.014927590614805752
+   "shortest": 0.3272391340718859,
+   "achieved": 0.602489462962471,
+   "bound": 0.628221145990446,
+   "gap": 0.025731683027975016
   },
   {
-   "scenario": "rand_000",
-   "family": "random",
+   "seed": null,
+   "scenario": "cup",
    "condition": "straight_line",
    "beta": 2.0,
    "ceiling": 1.25,
-   "shortest": 0.7078002106326853,
-   "achieved": 0.8720930221660002,
-   "bound": 0.8830520805851079,
-   "gap": 0.010959058419107714
+   "shortest": 0.24383924790954062,
+   "achieved": 0.6902347461030658,
+   "bound": 0.735372200440973,
+   "gap": 0.04513745433790717
   },
   {
-   "scenario": "rand_000",
-   "family": "random",
+   "seed": null,
+   "scenario": "cup",
    "condition": "straight_line",
    "beta": 4.0,
    "ceiling": 1.25,
-   "shortest": 0.7891434388869601,
-   "achieved": 0.9313341465828298,
-   "bound": 0.9392769171578573,
-   "gap": 0.007942770575027569
-  },
-  {
-   "scenario": "rand_001",
-   "family": "random",
-   "condition": "geodesic",
-   "beta": 0.5,
-   "ceiling": 1.25,
-   "shortest": 0.5605063981614423,
-   "achieved": 0.6775619727486084,
-   "bound": 0.6917515886745873,
-   "gap": 0.014189615925978893
-  },
-  {
-   "scenario": "rand_001",
-   "family": "random",
-   "condition": "geodesic",
-   "beta": 1.0,
-   "ceiling": 1.25,
-   "shortest": 0.6095294612581519,
-   "achieved": 0.7948792161821114,
-   "bound": 0.8111661381415152,
-   "gap": 0.016286921959403733
-  },
-  {
-   "scenario": "rand_001",
-   "family": "random",
-   "condition": "geodesic",
-   "beta": 2.0,
-   "ceiling": 1.25,
-   "shortest": 0.6697309323630489,
-   "achieved": 0.8997906626613661,
-   "bound": 0.9102741532615801,
-   "gap": 0.01048349060021403
-  },
-  {
-   "scenario": "rand_001",
-   "family": "random",
-   "condition": "geodesic",
-   "beta": 4.0,
-   "ceiling": 1.25,
-   "shortest": 0.717243530065967,
-   "achieved": 0.9507901624021005,
-   "bound": 0.9565023859142069,
-   "gap": 0.005712223512106429
-  },
-  {
-   "scenario": "rand_001",
-   "family": "random",
-   "condition": "straight_line",
-   "beta": 0.5,
-   "ceiling": 1.25,
-   "shortest": 0.5309600248359482,
-   "achieved": 0.6394724658412559,
-   "bound": 0.6528922358607696,
-   "gap": 0.013419770019513666
-  },
-  {
-   "scenario": "rand_001",
-   "family": "random",
-   "condition": "straight_line",
-   "beta": 1.0,
-   "ceiling": 1.25,
-   "shortest": 0.5568282686752664,
-   "achieved": 0.7393875215701883,
-   "bound": 0.7564616453157407,
-   "gap": 0.017074123745552394
-  },
-  {
-   "scenario": "rand_001",
-   "family": "random",
-   "condition": "straight_line",
-   "beta": 2.0,
-   "ceiling": 1.25,
-   "shortest": 0.5904999907863117,
-   "achieved": 0.8424735076448625,
-   "bound": 0.8573117853870368,
-   "gap": 0.014838277742174277
-  },
-  {
-   "scenario": "rand_001",
-   "family": "random",
-   "condition": "straight_line",
-   "beta": 4.0,
-   "ceiling": 1.25,
-   "shortest": 0.6141289405556787,
-   "achieved": 0.9143042326545828,
-   "bound": 0.9256293478206359,
-   "gap": 0.011325115166053057
-  },
-  {
-   "scenario": "rand_002",
-   "family": "random",
-   "condition": "geodesic",
-   "beta": 0.5,
-   "ceiling": 1.25,
-   "shortest": 0.5056856778148977,
-   "achieved": 0.6183428456215982,
-   "bound": 0.6282540438520482,
-   "gap": 0.009911198230449947
-  },
-  {
-   "scenario": "rand_002",
-   "family": "random",
-   "condition": "geodesic",
-   "beta": 1.0,
-   "ceiling": 1.25,
-   "shortest": 0.5110171397171187,
-   "achieved": 0.7165702576501107,
-   "bound": 0.7319752849176832,
-   "gap": 0.015405027267572424
-  },
-  {
-   "scenario": "rand_002",
-   "family": "random",
-   "condition": "geodesic",
-   "beta": 2.0,
-   "ceiling": 1.25,
-   "shortest": 0.5199729247186886,
-   "achieved": 0.8350235590503579,
-   "bound": 0.8514363873183968,
-   "gap": 0.016412828268038915
-  },
-  {
-   "scenario": "rand_002",
-   "family": "random",
-   "condition": "geodesic",
-   "beta": 4.0,
-   "ceiling": 1.25,
-   "shortest": 0.5319641542237702,
-   "achieved": 0.9145011060101893,
-   "bound": 0.9254191756105329,
-   "gap": 0.010918069600343583
-  },
-  {
-   "scenario": "rand_002",
-   "family": "random",
-   "condition": "straight_line",
-   "beta": 0.5,
-   "ceiling": 1.25,
-   "shortest": 0.4880511577577976,
-   "achieved": 0.5776573972074356,
-   "bound": 0.5873641547880034,
-   "gap": 0.009706757580567826
-  },
-  {
-   "scenario": "rand_002",
-   "family": "random",
-   "condition": "straight_line",
-   "beta": 1.0,
-   "ceiling": 1.25,
-   "shortest": 0.4760991989117771,
-   "achieved": 0.6476542255902829,
-   "bound": 0.6646715142417281,
-   "gap": 0.01701728865144525
-  },
-  {
-   "scenario": "rand_002",
-   "family": "random",
-   "condition": "straight_line",
-   "beta": 2.0,
-   "ceiling": 1.25,
-   "shortest": 0.45230834592932156,
-   "achieved": 0.7520700947791902,
-   "bound": 0.7752163414103106,
-   "gap": 0.023146246631120415
-  },
-  {
-   "scenario": "rand_002",
-   "family": "random",
-   "condition": "straight_line",
-   "beta": 4.0,
-   "ceiling": 1.25,
-   "shortest": 0.4070264947213429,
-   "achieved": 0.8577226119089447,
-   "bound": 0.8778509254873904,
-   "gap": 0.02012831357844569
-  },
-  {
-   "scenario": "rand_003",
-   "family": "random",
-   "condition": "geodesic",
-   "beta": 0.5,
-   "ceiling": 1.25,
-   "shortest": 0.5445055460064966,
-   "achieved": 0.635297900169352,
-   "bound": 0.6495894986396026,
-   "gap": 0.014291598470250633
-  },
-  {
-   "scenario": "rand_003",
-   "family": "random",
-   "condition": "geodesic",
-   "beta": 1.0,
-   "ceiling": 1.25,
-   "shortest": 0.5821355920578711,
-   "achieved": 0.7274990307865254,
-   "bound": 0.7473245790796765,
-   "gap": 0.019825548293151085
-  },
-  {
-   "scenario": "rand_003",
-   "family": "random",
-   "condition": "geodesic",
-   "beta": 2.0,
-   "ceiling": 1.25,
-   "shortest": 0.6374418791563343,
-   "achieved": 0.8278517880807333,
-   "bound": 0.8466152898151713,
-   "gap": 0.01876350173443797
-  },
-  {
-   "scenario": "rand_003",
-   "family": "random",
-   "condition": "geodesic",
-   "beta": 4.0,
-   "ceiling": 1.25,
-   "shortest": 0.7052862664280304,
-   "achieved": 0.9054126032673363,
-   "bound": 0.9184080965130136,
-   "gap": 0.012995493245677281
-  },
-  {
-   "scenario": "rand_003",
-   "family": "random",
-   "condition": "straight_line",
-   "beta": 0.5,
-   "ceiling": 1.25,
-   "shortest": 0.5502157256518748,
-   "achieved": 0.6412369400491005,
-   "bound": 0.6558110685628352,
-   "gap": 0.014574128513734741
-  },
-  {
-   "scenario": "rand_003",
-   "family": "random",
-   "condition": "straight_line",
-   "beta": 1.0,
-   "ceiling": 1.25,
-   "shortest": 0.5928015075571729,
-   "achieved": 0.7374352303721776,
-   "bound": 0.7566787095853195,
-   "gap": 0.019243479213141845
-  },
-  {
-   "scenario": "rand_003",
-   "family": "random",
-   "condition": "straight_line",
-   "beta": 2.0,
-   "ceiling": 1.25,
-   "shortest": 0.6557812280044554,
-   "achieved": 0.8400145318089337,
-   "bound": 0.8575478707139406,
-   "gap": 0.017533338905006857
-  },
-  {
-   "scenario": "rand_003",
-   "family": "random",
-   "condition": "straight_line",
-   "beta": 4.0,
-   "ceiling": 1.25,
-   "shortest": 0.7332273715562272,
-   "achieved": 0.9157563528859158,
-   "bound": 0.9280456250951241,
-   "gap": 0.01228927220920828
+   "shortest": 0.17041967603592562,
+   "achieved": 0.8021452004382541,
+   "bound": 0.8658214124332615,
+   "gap": 0.06367621199500739
   }
  ],
  "violations": 0

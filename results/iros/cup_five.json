@@ -1,0 +1,31 @@
+{
+ "geometry_commit": "a376ab28ce6cccc7a5af75fe64c06e60dd197db6",
+ "observer": "geodesic_beta1",
+ "evaluations": 2000,
+ "rows": [
+  {
+   "scenario": "cup",
+   "ceiling": 1.05,
+   "search_five": 0.5212571451185632,
+   "evaluations": 88
+  },
+  {
+   "scenario": "cup",
+   "ceiling": 1.1,
+   "search_five": 0.5291764393564421,
+   "evaluations": 65
+  },
+  {
+   "scenario": "cup",
+   "ceiling": 1.25,
+   "search_five": 0.540558906114459,
+   "evaluations": 184
+  },
+  {
+   "scenario": "cup",
+   "ceiling": 1.5,
+   "search_five": 0.5759550076219865,
+   "evaluations": 143
+  }
+ ]
+}
