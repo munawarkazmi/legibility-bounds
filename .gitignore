@@ -38,3 +38,14 @@ paper/paper-named.*
 # Raster previews of the figure, rendered to look at it during development.
 # The figure itself is committed; these are not.
 paper/generated/*.png
+
+# The conference paper's build products, on the same terms.
+paper_iros/*.aux
+paper_iros/*.bbl
+paper_iros/*.blg
+paper_iros/*.fdb_latexmk
+paper_iros/*.fls
+paper_iros/*.log
+paper_iros/*.out
+paper_iros/paper-named.*
+!paper_iros/paper-named.pdf

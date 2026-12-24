@@ -1,0 +1,650 @@
+% Every quantity comes from generated/, written by tools/build_iros_tables.py
+% and tools/build_iros_figures.py from the records under results/iros/. No
+% number is typed into this file by hand.
+%
+% The review is double-anonymous, so the default build carries no author.
+%     make named      writes paper-named.pdf for circulation
+\documentclass[letterpaper,10pt,conference]{IEEEtran}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\input{generated/numbers}
+\input{generated/mechanism}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dist}{d}
+\newcommand{\Leg}{\mathrm{Leg}}
+
+\begin{document}
+
+\title{Certified Bounds on Achievable Legibility \\ under a Path Cost Budget}
+
+\providecommand{\isnamed}{0}
+\ifnum\isnamed=1
+  \author{\IEEEauthorblockN{Munawar Kazmi}}
+\else
+  \author{\IEEEauthorblockN{Anonymous Authors}}
+\fi
+
+\maketitle
+
+\begin{abstract}
+A planner that optimises legibility reports the clarity it found. That does not
+say what was achievable, so a low score cannot be told apart from a hard
+environment, and a claim that no trajectory within a budget can be read
+correctly in a given world cannot be made at all. This paper makes such claims
+decidable for a planar problem. Given convex polygonal obstacles, a finite goal
+set, a Boltzmann-rational observer and a ceiling on path cost, it returns a
+trajectory that attains a stated legibility together with a bound that no
+admissible trajectory exceeds. The bound uses exact cost-to-go and a cover of
+the free space in which every cell is bounded from a point that sees all of
+it, so it holds for obstacles at any angle. The trajectory is planned by
+dynamic programming and realised exactly, so its score is a measurement. Over
+\RandWorlds{} random worlds at \RandCeilings{} ceilings, none of
+\RefMeasured{} trajectories measured by a reference implementation of the
+metric exceeds its bound, the median width of the certified interval is \RandGapMedian{}, and
+a conventional local search is shown to fall at least 0.05 short of a
+trajectory that exists in \RandShortBigShare{}\% of cases. The same argument, applied to trajectories
+that must avoid keep-out zones, brackets what a safety constraint costs in
+legibility from both sides.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:introduction}
+
+A robot that moves legibly lets an observer infer where it is going before it
+arrives. In the formulation of Dragan, Lee and Srinivasa
+\cite{dragan2013legibility}, an observer holds a posterior over candidate
+goals, updates it from the motion so far under an assumption of efficiency,
+and legibility is that posterior's mass on the true goal averaged along the
+trajectory with early motion weighted more heavily.
+
+Work since has optimised this objective
+\cite{dragan2013generating,dragan2014integrating,bastarache2023legible,amirian2024legibot}.
+What an optimiser reports is what one search found under one budget, which is
+a different statement from what is achievable. The difference matters whenever
+the interesting claim is negative. A scenario designer who wants to assert
+that a world is hard, that no trajectory within a ten per cent cost budget can
+be read correctly there, cannot get that from a search: a search that failed
+to find one has not shown that none exists. For the same reason a planner's
+score cannot be judged in isolation. A legibility of 0.6 is poor in a world
+where 0.8 is attainable and excellent in one where 0.61 is the ceiling, and
+nothing a planner outputs says which world it is in.
+
+This paper closes that gap for a bounded problem by returning two numbers
+rather than one: a trajectory that attains a stated legibility, and an upper
+bound that no trajectory within the budget can exceed. The contributions are:
+
+\begin{itemize}
+\item an upper bound on legibility over \emph{every} admissible trajectory
+      (Theorem~\ref{thm:bound}), computed from exact cost-to-go, together with
+      a cover of the free space that makes it sound for convex polygons at
+      any angle (Lemma~\ref{lem:cover});
+\item a witness for the lower end, resting on the fact that any chain of
+      sample points is realised exactly by a trajectory
+      (Lemma~\ref{lem:realise}), which turns the lower end into a longest-path
+      problem and exposes a property of budgeted legibility: the best
+      trajectories retrace;
+\item a two-sided certified price for a keep-out constraint;
+\item an evaluation on \SuiteWorlds{} designed and \RandWorlds{} random worlds,
+      two observer models and a range of rationality coefficients, in which
+      no bound is violated and the interval is narrow enough to rank
+      \RandRankable{}\% of pairs of worlds with certainty.
+\end{itemize}
+
+\section{Related Work}
+\label{sec:related}
+
+\emph{Legible motion.} The objective bounded here is that of
+\cite{dragan2013legibility}, unmodified. Two statements there and in its
+companions \cite{dragan2013generating,dragan2014integrating} shape what a
+result about it may say. Legibility cannot be driven to one with more than one
+candidate goal, only raised at ever greater cost, so the optimisation is
+bounded by a trust region on cost, and the model is stated to be trustworthy
+only inside it. The cost ceiling in this paper is that trust region as a hard
+constraint, and every number below is reported at a stated ceiling for that
+reason. Later work plans legibly among moving agents
+\cite{bastarache2023legible}, inside cost-based local planners
+\cite{amirian2024legibot}, by multi-agent reinforcement learning with a
+convergence analysis \cite{liu2024active}, with diffusion models over a range
+of expressiveness \cite{shi2025controlling}, and for several observers with
+limited views \cite{yammanuru2026legible}. All of these produce trajectories.
+None bounds what any trajectory could achieve, and a convergence guarantee is
+a statement about an algorithm, not about an environment. Legibility is also
+not one thing: frameworks differ and are compared empirically
+\cite{wallkotter2022new,chakraborti2019explicability}. What is bounded here
+is one formulation and nothing else.
+
+\emph{Complexity.} Observer-aware planning has been unified as Markov decision
+processes whose reward depends on the observer's belief, and shown
+PSPACE-complete in general and NP-hard even for deterministic environments
+\cite{miura2021unifying}, with partially observable extensions
+\cite{lepers2025observer}. Those results concern discrete sequential models.
+They are the reason to expect no cheap exact answer, and the reason a
+bracket is worth having, but they are not a hardness proof for the planar
+problem treated here, and none is claimed.
+
+\emph{Goal recognition.} The observer is a cost-based goal recogniser in the
+sense of \cite{ramirez2010probabilistic}. That goal probabilities in path
+planning can be obtained from the agent's start and current location alone,
+without the path between them, was shown by Masters and Sardina
+\cite{masters2017cost}, who also study the adversarial mirror of legibility,
+deceptive path planning \cite{masters2017deceptive}. The bound below starts
+from that position-only property. Closest in spirit is goal recognition design
+\cite{keren2014goal,keren2015goal}, which measures a property of an
+\emph{environment}: the longest an agent can act before its goal is revealed,
+for optimal agents and for some suboptimal ones. That is a worst case for
+the observer in a discrete model. The quantity here is the best case for the
+robot in a continuous one, with exact geometry, and certified from both sides.
+
+\section{Problem}
+\label{sec:problem}
+
+A world is a rectangle $W$ containing finitely many disjoint convex polygonal
+obstacles, a start $S$, and a finite goal set $\mathcal{G}$ with a true goal
+$A$. The free space $F$ is $W$ without the obstacle interiors. Obstacles are
+open, so a wall drawn exactly to the edge of $W$ would leave a passage of zero
+width along that edge; such a wall is taken to continue beyond it. Write
+$\dist(x, y)$ for the length of the shortest path in $F$ from $x$ to $y$, and
+$C_G(x) = \dist(x, G)$. It is computed exactly, by search over the visibility
+graph on the obstacle vertices \cite{lozano1979algorithm}, so nothing below
+rests on a discretisation of the geometry.
+
+The observer of \cite{dragan2013legibility} scores each goal by how much the
+motion so far has cost against the best it could have done. After the robot
+has travelled $\ell$ and arrived at $x$, its belief in $G$ is proportional to
+$p_G \exp \beta \big( C_G(S) - \ell - C_G(x) \big)$, with prior $p_G$ and
+rationality coefficient $\beta > 0$. The distance travelled enters every goal
+identically and cancels, so the belief in the true goal is a function of
+position alone, as observed for cost-based goal recognition in
+\cite{masters2017cost}:
+\begin{equation}
+b(x) = \Big( 1 + \sum_{G \neq A} \tfrac{p_G}{p_A}\, e^{\beta \Delta_G(x)} \Big)^{-1},
+\label{eq:belief}
+\end{equation}
+\begin{equation*}
+\Delta_G(x) = \big( C_G(S) - C_G(x) \big) - \big( C_A(S) - C_A(x) \big) .
+\end{equation*}
+
+A trajectory $\xi$ is a path in $F$ from $S$ to $A$ of length $L$. It is
+scored at $N + 1$ samples $x_i$ spaced equally in arc length, where
+$N = \lceil L / \Delta \rceil$ for a fixed sample spacing $\Delta$, under the
+weight $f(t) = T - t$ of \cite{dragan2013legibility}:
+\begin{equation}
+\Leg(\xi) = \frac{\sum_{i=0}^{N} (1 - i/N)\, b(x_i)}{\sum_{i=0}^{N} (1 - i/N)} .
+\label{eq:legibility}
+\end{equation}
+The duration $T$ has cancelled, so the objective sees normalised arc length
+only. A trajectory is \emph{admissible} at ceiling $c \ge 1$ if
+$L \le c\, C_A(S)$. The problem is to bracket
+$\sup \{ \Leg(\xi) : \xi \text{ admissible} \}$.
+
+\section{The Upper Bound}
+\label{sec:bound}
+
+\subsection{Reachability in steps}
+
+A sample cannot be anywhere. For a step $\delta$ and integers $i, j \ge 0$ let
+\begin{equation}
+M_\delta(i, j) = \sup \{\, b(x) : \dist(S, x) \le i \delta,\ \dist(x, A) \le j \delta \,\},
+\label{eq:table}
+\end{equation}
+the largest belief at any point that can be reached with $i$ steps of arc and
+left with $j$, and $-\infty$ if there is none.
+
+\begin{theorem}
+\label{thm:bound}
+Let $\bar N = \lceil c\, C_A(S) / \Delta \rceil$, and set $\delta_N = \Delta$
+for $N < \bar N$ and $\delta_{\bar N} = c\, C_A(S) / \bar N$. Every admissible
+trajectory satisfies
+\begin{equation}
+\Leg(\xi) \le \max_{N \le \bar N}\ \frac{2}{N + 1} \Big( b(S) +
+  \sum_{i=1}^{N-1} \big( 1 - \tfrac{i}{N} \big) M_{\delta_N}(i, N - i) \Big),
+\label{eq:bound}
+\end{equation}
+the maximum being over those $N$ for which every term is finite.
+\end{theorem}
+
+\begin{proof}
+Let $\xi$ be admissible with $N$ samples. Then $N \le \bar N$, and its step
+$L / N$ is at most $\delta_N$: by the definition of $N$ if $N < \bar N$, and by
+the budget if $N = \bar N$. The arc from $S$ to $x_i$ has length $i L / N$ and
+is at least $\dist(S, x_i)$, and likewise from $x_i$ onwards, so
+$b(x_i) \le M_{\delta_N}(i, N - i)$. The first sample is $S$, the last carries
+no weight, and the weights sum to $(N + 1) / 2$.
+\end{proof}
+
+The maximum over $N$ is not a formality. A shorter trajectory is sampled at
+different fractions of its length and under different weights, so the bound
+for the longest admissible length does not cover it, although the reachable
+sets do grow with length. All sample counts are read from one table.
+
+What \eqref{eq:bound} discards is the coupling between samples: each is
+allowed wherever its own entry of \eqref{eq:table} permits. It bounds a
+sequence of points that need not be a trajectory.
+Section~\ref{sec:discussion} returns to what that costs.
+
+\subsection{Bounding a cell from a point that sees it}
+
+Evaluating \eqref{eq:table} needs bounds over regions, not values at points.
+
+\begin{lemma}
+\label{lem:cell}
+Let $q \in F$ and let $Q \subset F$ be such that $\dist(x, q) \le D$ for every
+$x \in Q$. Then for every $x \in Q$,
+\begin{equation}
+b(x) \le \Big( 1 + \tfrac{1 - b(q)}{b(q)}\, e^{-2 \beta D} \Big)^{-1},
+\label{eq:cell}
+\end{equation}
+$\dist(S, x) \ge \dist(S, q) - D$ and $\dist(x, A) \ge \dist(q, A) - D$.
+\end{lemma}
+
+\begin{proof}
+Each $C_G$ is 1-Lipschitz in $\dist$ by the triangle inequality, so
+$\Delta_G(x) \ge \Delta_G(q) - 2D$ for every $G$, and the sum in
+\eqref{eq:belief} at $x$ is at least $e^{-2 \beta D}$ times the sum at $q$.
+\end{proof}
+
+Writing the belief as odds is what makes this usable beside an obstacle.
+Bounding $b$ from above needs a lower bound on a \emph{difference} of
+cost-to-go values, which is available even where neither value can be bounded
+from above. The whole difficulty of obstacles is thereby reduced to one
+question per cell: is there a point $q$ that every free point of the cell can
+reach within a known distance?
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.94\linewidth]{generated/cover}
+\caption{The cover of Lemma~\ref{lem:cover} beside a tilted obstacle, as
+computed. A cell cut by one edge is bounded from its own lattice point, or
+from the foot of the perpendicular on that edge when the lattice point is
+inside the obstacle. A cell at a corner is bounded from the corner. Only a
+cell with no free part is dropped.}
+\label{fig:cover}
+\end{figure}
+
+\begin{lemma}
+\label{lem:cover}
+Let $Q$ be the square cell of side $h$ about a lattice point $p$, let
+$r = h / \sqrt{2}$, and let $B$ be the closed disc of radius $r$ about $p$,
+which contains $Q$. In each case below every point of $Q \cap F$ is joined to
+$q$ by a free segment, of length at most $D$.
+\begin{enumerate}
+\item[(a)] No obstacle meets $B$: $q = p$ and $D = r$.
+\item[(b)] One obstacle $K$ meets $B$, and its boundary inside $B$ lies in a
+      single edge $e$. If $p \notin \operatorname{int} K$ then $q = p$ and
+      $D = r$. Otherwise $q$ is the foot of the perpendicular from $p$ on $e$
+      and $D = (r^2 - |p - q|^2)^{1/2}$.
+\item[(c)] $K$ has a vertex $v$ with $|p - v| + r < \rho(v)$, where $\rho(v)$
+      is the distance from $v$ to the nearest of: another obstacle, or an edge
+      of $K$ that does not end at $v$. Then $q = v$ and $D$ is the distance
+      from $v$ to the furthest corner of $Q$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The segment lies in $B$, which no obstacle meets. (b) Let $H$ be the closed
+half plane bounded by the line of $e$ on the side away from $K$. By convexity
+$K$ lies in the other half plane, and $K \cap B$ is all of $B$ outside $H$, so
+$Q \cap F \subset B \cap H$, which is convex and free. It contains $p$ in the
+first case. In the second $q$ is the midpoint of the chord in which the line
+of $e$ cuts $B$, and no point of a circular segment is further from the
+midpoint of its chord than the chord's ends. (c) Inside the disc of radius
+$\rho(v)$ about $v$ nothing else is present and $K$ coincides with the cone
+$\mathcal{C}$ spanned by its two edges at $v$. If a segment from $v$ to a free
+point $x$ of that disc entered $\operatorname{int} K$, it would enter
+$\operatorname{int} \mathcal{C}$, and since $\mathcal{C}$ is a cone with apex
+$v$, $x$ would lie in $\operatorname{int} \mathcal{C}$ too and would not be
+free. The disc contains $Q$.
+\end{proof}
+
+Case (c) covers a cell that holds a corner and also a cell that a sharp corner
+passes clean through, whose free part is in two pieces that meet only around
+the tip. A cell to which no case applies is kept with the bounds that need no
+argument: a belief of one, and Euclidean distance from $p$ less $r$ for the
+two constraints of \eqref{eq:table}, which is valid since a path that avoids
+obstacles is no shorter than the straight line. The only cells dropped are
+those with $B \subset \operatorname{int} K$, which have no free point.
+Fig.~\ref{fig:cover} shows the cover as computed.
+
+The cover is complete: every point of $F$ lies in a cell that is kept, so by
+Lemma~\ref{lem:cell} the largest cell bound among the cells admitted to an
+entry of \eqref{eq:table} is at least $M_\delta(i, j)$, and
+Theorem~\ref{thm:bound} holds with the table so computed. Completeness is the
+property that is easy to lose. A cover that keeps a cell only when its lattice
+point is free is complete for walls lying along lattice lines and silently
+incomplete for a wall at any other angle, because a trajectory hugging a
+tilted wall passes through cells whose centres are inside it.
+
+\subsection{Computation}
+
+Each kept cell has a smallest $i$ and a smallest $j$ at which it is admitted,
+obtained by rounding its two distance bounds up to whole steps. The table is
+the largest cell bound at each such pair followed by a running maximum along
+both axes, and each sample count reads one anti-diagonal. With $n$ cells the
+cost beyond the geometry is $O(n \log n + \bar N^2)$. The geometry is one
+visibility sweep of the lattice per obstacle vertex, with every near-degenerate
+decision referred to an exact rational predicate, and it is tested point by
+point against an exact geodesic in worlds with tilted walls. A representative on an edge
+is moved $10^{-6}$ off it, and its $D$ enlarged by as much, so that it is a
+point at which cost-to-go is defined beyond rounding.
+
+\section{The Lower End}
+\label{sec:witness}
+
+The lower end of the interval is a trajectory. Any admissible trajectory will
+do, and its legibility as measured by \eqref{eq:legibility} is a certified
+lower bound however it was found. What matters is finding a good one, and the
+metric makes that a cleaner problem than it first appears.
+
+\begin{lemma}
+\label{lem:realise}
+Let $y_0 = S, y_1, \dots, y_N = A$ be points on a path $\pi$ in $F$, with at
+most $\delta$ of arc along $\pi$ between consecutive points, where
+$(N - 1) \Delta < N \delta \le \min(N \Delta,\, c\, C_A(S))$. Then there is an
+admissible trajectory of length $N \delta$ whose samples are exactly
+$y_0, \dots, y_N$.
+\end{lemma}
+
+\begin{proof}
+From $y_i$ follow $\pi$ to $y_{i+1}$, overshooting by half the arc that is
+left over and returning, or backing up along $\pi$ by that much first where
+$\pi$ ends too soon.
+Each stage has length exactly $\delta$ and never leaves $\pi$, so the result
+lies in $F$, has length $N \delta$, is cut into $N$ steps by the metric, and
+its samples fall on the $y_i$.
+\end{proof}
+
+So as far as the objective is concerned a trajectory \emph{is} a chain of
+points at most one step apart. With $j$ steps to go a sample contributes
+$j\, b(y)$, and
+\begin{equation}
+\Leg = \frac{2}{N (N + 1)} \sum_{j=1}^{N} j\, b(y_{N-j}),
+\label{eq:chain}
+\end{equation}
+which is a longest path through layers indexed by $j$. Along a fixed route it
+is one-dimensional and is solved exactly on a grid of arc positions. Routes
+are proposed from three sources: the shortest path; routes threaded through
+the cells where the bound itself found the highest belief; and a
+two-dimensional version of the same dynamic program on a coarse lattice turned
+to face the goal. Each route is retimed optimally, the best is kept, checked
+admissible with exact predicates, and measured. The planner claims nothing;
+the measurement is the claim.
+
+The retracing in Lemma~\ref{lem:realise} is not an artefact. The objective is
+normalised by the trajectory's own length, so a trajectory that reaches a
+clear place early and spends the rest of its budget near it scores above one
+that arrives late, and under a cost budget the optimum does exactly that. In
+the designed world where the true goal is the middle of three, every change
+of shape loses, and a search over shapes returns the straight line at
+\MiddleShortest{} for every ceiling up to 1.25. Walking the same line and
+spending the budget beside the goal attains \MiddlePlanned{} at $c = 1.25$,
+against a bound of \MiddleBound{}. A bound that ignored such trajectories
+would not be a bound, and a benchmark that reports the straight line as the
+best available is reporting its parametrisation.
+
+\section{What a Constraint Costs}
+\label{sec:safety}
+
+Keep-out zones are regions a trajectory may enter and is penalised for
+entering. The usual way to measure what avoiding them costs is to compare a
+constrained search with an unconstrained one, which cannot establish that the
+constraint costs anything: a search that did worse under a constraint may only
+have been a worse search.
+
+A zone constrains the robot and not the observer. So the constrained problem
+is bounded by Theorem~\ref{thm:bound} with the distances in \eqref{eq:table}
+taken in the free space without the zones, and the belief \eqref{eq:belief}
+left as it is; Lemma~\ref{lem:cover} is applied twice, once for each set of
+polygons. Writing $\underline{v}, \overline{v}$ for the two ends of the
+unconstrained interval and $\underline{v}_s, \overline{v}_s$ for the
+constrained one, the price of the constraint is bracketed:
+\begin{equation}
+\underline{v} - \overline{v}_s \ \le\ \sup \Leg - \sup\nolimits_{\text{safe}} \Leg
+  \ \le\ \overline{v} - \underline{v}_s .
+\label{eq:price}
+\end{equation}
+The left side is a trajectory that exists against a bound over all safe
+trajectories. When it is positive the constraint is certified to cost at least
+that much, whatever planner is used. When the right side is small the
+constraint is certified to be nearly free.
+
+\section{Evaluation}
+\label{sec:results}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{generated/mechanism}
+\caption{A random world at $c = \MechCeiling{}$. Shading is the observer's
+belief in the true goal (star). The shortest path scores \MechShortest{} and a
+three-waypoint local search \MechSearch{}. The witness attains
+\MechWitness{}, and no admissible trajectory exceeds \MechBound{}: the search
+left more than a tenth of legibility unfound, and the bound says how little
+is left to find.}
+\label{fig:mechanism}
+\end{figure}
+
+\subsection{Setup}
+
+The implementation is in Python with NumPy. The sample spacing is
+$\Delta = 0.05$ in worlds of $12 \times 10$ units, the prior is uniform, and
+unless stated the observer reasons with geodesic cost-to-go and $\beta = 1$.
+Every lower end is measured by a reference implementation of
+\eqref{eq:legibility} that walks the trajectory one sample at a time with
+exact predicates and uses none of the vectorised geometry the bound is
+computed with. That independence is the point: the bound and any fast scorer
+built beside it take their distances from the same routine, and an error
+there cancels in every comparison between the two. A run fails if any trajectory it measures exceeds
+the bound claimed against it.
+
+Two families of worlds are used. The \emph{designed} worlds are
+\SuiteWorlds{} scenarios built to isolate one effect each, with two or three
+goals and up to three rectangular obstacles; they are bounded on a lattice of
+$h = \SuiteLattice{}$. A three-waypoint compass search over trajectory shapes,
+with \SuiteSearchBudget{} evaluations on the designed worlds and
+\RandSearchBudget{} on the random ones, stands for a conventional optimiser.
+The \emph{random} worlds are \RandWorlds{} seeded draws with one to four convex
+polygons of three to six sides at arbitrary angles, two to four goals and a
+varying start, bounded at $h = \RandLattice{}$. They exist because the designed
+worlds have every wall along a lattice line, which is the one arrangement in
+which an incomplete cover goes unnoticed.
+
+\input{generated/suite}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{generated/panels}
+\caption{Three designed worlds, each with its shortest path (dotted) and its
+witness (solid) over the observer's belief in the true goal (star). Left: the
+witness rounds the wall on the far side from the other goal, which costs path
+and buys belief. Centre: the true goal is the middle of three, every change of
+shape loses, and the witness is the straight line walked early with the rest
+of the budget spent beside the goal (circle). Right: a wall with two doors.}
+\label{fig:panels}
+\end{figure*}
+
+\subsection{Designed worlds}
+
+Table~\ref{tab:suite} gives both ends of all \SuitePairs{} intervals. The
+median gap is \SuiteGapMedian{} and the widest is \SuiteGapMax{}, in
+\SuiteGapMaxWorld{} at $c = \SuiteGapMaxCeiling{}$. The planned witness
+supplies the lower end in \SuitePlannedWins{} of the \SuitePairs{} pairs and
+exceeds the search by up to \SuiteBestGain{}. Fig.~\ref{fig:panels} shows
+three of the witnesses.
+
+A row licenses a statement of a kind a search cannot. In wall\_choice at
+$c = 1.50$: no trajectory spending at most fifty per cent more path than the
+shortest attains a legibility of \ExampleThreshold{} or above under this
+observer, and one attaining \ExampleAchieved{} exists. The first half is
+negative and quantifies over every trajectory, so no further search can
+overturn it. The shortest path there scores \ExampleShortest{}, so the
+statement is not vacuous either.
+
+\subsection{Random worlds}
+
+\input{generated/random}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{generated/gaps}
+\caption{Random worlds. Left: the width of the certified interval. Right: how
+far a conventional local search fell below a trajectory that exists.}
+\label{fig:gaps}
+\end{figure}
+
+Table~\ref{tab:random} and Fig.~\ref{fig:gaps} summarise \RandPairs{} pairs of
+world and ceiling. Three results are worth separating.
+
+\emph{Soundness.} The reference implementation measured \RefMeasured{}
+admissible trajectories: every witness, every result of the local search, each
+the best of up to \RandSearchBudget{} candidates, and \RefFromAudit{}
+trajectories laid along routes through random waypoints, which no planner
+chose. None exceeds its bound. The closest any came is \RandWorstMargin{}. A vectorised scorer used
+inside the planners agreed with the reference to within $\RefAgreement{}$ on
+every one of the random trajectories. The cover placed
+\RandEdgeCells{} cells in case (b) of Lemma~\ref{lem:cover} and
+\RandStarCells{} in case (c), and left \RandUncertified{} to the fallback.
+
+Two parts of the bound exist only for soundness, and it is fair to ask what
+they are worth in numbers. Over \AblPairs{} of these pairs, dropping every
+cell whose lattice point lies inside an obstacle lowers the computed value in
+\AblCentreCount{} and by at most \AblCentreMax{}; evaluating only the longest
+sample count lowers it in \AblLongestCount{} and by at most \AblLongestMax{}.
+A neighbouring cell nearly always admits the same belief. Neither shortcut
+moves the answer much, and neither is a bound: Lemma~\ref{lem:cover} and the
+maximum in \eqref{eq:bound} are what make the number a theorem.
+
+\emph{Tightness.} The median gap is \RandGapMedian{} and nine in ten are below
+\RandGapNinety{}. Intervals this narrow separate worlds: for
+\RandRankable{}\% of pairs of worlds at the same ceiling the two intervals do
+not overlap, so which of the two admits the more legible motion is decided
+with certainty, without reference to any planner.
+
+\emph{What a search leaves unfound.} The local search is certified within 0.03
+of optimal in \RandSearchNearShare{}\% of pairs, which is itself a statement
+only a bound can make. In \RandShortBigShare{}\% it falls at least 0.05 short
+of a trajectory that exists, and by as much as \RandShortMax{}. Without the
+bound those cases are indistinguishable from hard worlds.
+Fig.~\ref{fig:mechanism} is one of them.
+
+The median world takes \RandBuildSeconds{}\,s for the geometry,
+\RandBoundSeconds{}\,s for the bound at one ceiling, and
+\RandWitnessSeconds{}\,s for the witness, on one core.
+
+\subsection{Other observers}
+
+\input{generated/observers}
+
+The bound is a statement about a stated observer, so it was recomputed under
+others (Table~\ref{tab:observers}): rationality coefficients from 0.5 to 4,
+and an observer that scores goals by straight-line distance, modelling someone
+who cannot see the obstacles. For that observer the belief is defined and
+smooth everywhere, and Lemma~\ref{lem:cell} applies with $D = r$ in every
+cell. No bound is violated in any of the \ObsRuns{} runs. Under the geodesic
+observer the interval stays narrow across coefficients. Under the
+straight-line observer it is wider, with a median of \ObsLineMedian{} and a
+maximum of \ObsLineMax{}: where a wall forces a detour that this observer
+reads as heading for the wrong goal, the relaxation admits points of high
+belief that no single trajectory can string together. The bound is still
+sound there, and is reported as loose.
+
+\subsection{Lattice}
+
+\input{generated/refine}
+
+Table~\ref{tab:refine} recomputes intervals at five resolutions against a
+fixed lower end. The gap falls with $h$ and then levels off, so what remains
+at the finest lattice is not discretisation. It is larger at the tighter
+ceiling, which Section~\ref{sec:discussion} explains.
+
+\subsection{Keep-out zones}
+
+\input{generated/safety}
+
+Two designed worlds carry keep-out zones (Table~\ref{tab:safety}). Of their
+\SafetyPairs{} pairs, \SafetyPriced{} certify that the zone costs legibility,
+the most \SafetyTopPrice{} in \SafetyTopWorld{} at $c = \SafetyTopCeiling{}$,
+where the cheapest route is not safe to begin with. That row has no upper
+end: the zone touches the pillar, the only safe route within the budget is the
+passage of zero width between them, and a witness is not allowed through it
+although the bound allows for it. In the other world the
+cheapest route is already safe, so the zone costs nothing to a robot that does
+not try to be understood, and the certified price is the price of trying.
+Over \ZoneWorlds{} random worlds with one polygon made a zone, a positive
+price is certified in \ZonePriced{} of \ZonePairs{} pairs, of at most
+\ZoneTopPrice{}, and in \ZoneFreeShare{}\% the zone is certified to cost at
+most 0.02. The median distance
+between the two sides of \eqref{eq:price} is \ZoneWidthMedian{}.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\emph{Where the remaining width lives.} The interval is narrowest at loose
+ceilings and widest at tight ones, and refining the lattice does not close
+the difference. Over the designed worlds the median gap is \SuiteGapMedianD{}
+at $c = 1.50$ and \SuiteGapMedianA{} at $c = 1.05$, where the local search and
+the planned witness, which look for a trajectory in unrelated ways, reach lower
+ends within \SuiteTightAgree{} of one another. That points at the bound, and specifically
+at the coupling it discards: with five per cent of slack a trajectory can
+visit the edge of its reachable set once, and the relaxation lets every sample
+sit there.
+
+\emph{Why not dynamic programming for the upper end.} Equation
+\eqref{eq:chain} is a dynamic program, and it is natural to ask why the bound
+is not computed with it. On a lattice the recursion is a valid relaxation only
+if every step is lengthened by a cell diameter, since consecutive samples may
+lie anywhere in their cells. Over some 250 steps of 0.05 that is not a
+rounding error. It multiplies the budget by $1 + 2r / \Delta$, about 1.35 at
+$h = 0.0125$, so the certified program answers the question at a ceiling far
+looser than the one asked unless $h \ll (c - 1) \Delta$. The recursion is
+therefore used where its output can be checked, as the planner of a witness
+that is then measured, and the bound is kept free of error that compounds.
+A coupled bound on an adaptive mesh is the natural next step and the tight
+ceilings are where it would pay.
+
+\emph{The observer is a model.} Every result is exactly reproducible and none
+is validated against people. The observer cannot believe in neither goal: its
+posterior sums to one over the declared goals however strange the motion.
+Dragan and Srinivasa \cite{dragan2013generating} report that people do form
+that belief once motion departs far enough from expectation. The error grows
+with the cost ratio, which is why every number carries its ceiling, and it
+bears on the retracing witnesses in particular: a robot that doubles back
+beside its goal is admissible under the definitions and may not be read as
+the model reads it. The bound holds for every trajectory, including those a
+person would read well, so a negative statement survives this. A positive one
+about a retracing witness should be read as a statement about the objective.
+
+\emph{Scope.} The world is planar, obstacles are convex polygons, goals are
+fixed points and the objective is sampled at a fixed spacing. Non-convex
+obstacles that decompose into disjoint convex pieces are covered as they are;
+pieces that touch fall to the fallback of Section~\ref{sec:bound}, which is
+sound and weak. Nothing in Theorem~\ref{thm:bound} or Lemma~\ref{lem:cell} is
+planar: they need exact cost-to-go and a cover in which each cell is bounded
+from a point, and the second of those is the work in higher dimensions.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Legibility has been reported as a search outcome. This paper shows that for a
+planar problem its optimum can be bracketed instead: from above by a bound
+over every trajectory within a cost budget, sound for obstacles at any angle,
+and from below by a trajectory that exists and is measured. Over
+\RandWorlds{} random worlds the bracket is \RandGapMedian{} wide at the median
+and nothing measured breaks it. That changes what can be said. A world can be
+certified hard, rather than found hard by one planner; a planner can be scored
+against what was achievable; two environments can be ranked without running
+anything in them; and a safety constraint can be priced from both sides. What
+it does not change is that the objective is a model of an observer. Validating
+that model against people is the experiment that would decide how much any of
+this is worth outside the model, and no tightening substitutes for it.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
