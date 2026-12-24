@@ -21,9 +21,9 @@ from .vendored import Scenario
 BOUNDS = {"xmin": 0.0, "ymin": 0.0, "xmax": 12.0, "ymax": 10.0}
 
 
-def _polygon(rng, cx, cy):
+def _polygon(rng, cx, cy, smallest=0.5, largest=1.7):
     sides = rng.choice([3, 4, 4, 5, 6])
-    radius = rng.uniform(0.5, 1.7)
+    radius = rng.uniform(smallest, largest)
     while True:
         angles = sorted(rng.uniform(0, 2 * math.pi) for _ in range(sides))
         gaps = [(angles[(i + 1) % sides] - angles[i]) % (2 * math.pi) for i in range(sides)]
@@ -227,6 +227,123 @@ def cup_world() -> tuple[Scenario, dict]:
             {"id": "back", "vertices": [[5.0, 2.8], [6.0, 2.8], [6.0, 7.5], [5.0, 7.5]]},
             {"id": "upper", "vertices": [[5.5, 6.4], [8.5, 6.4], [8.5, 7.2], [5.5, 7.2]]},
             {"id": "lower", "vertices": [[5.5, 3.1], [8.5, 3.1], [8.5, 3.9], [5.5, 3.9]]},
+        ],
+        "keep_out_zones": [],
+        "properties": [],
+    }
+    return from_dict(document), document
+
+
+def cluttered_world(seed: int) -> tuple[Scenario, dict]:
+    """A random world with many small obstacles and many goals.
+
+    Ten to sixteen convex polygons a third the size of the other family's, and
+    five to eight goals spread over the far half of the world. It is the same
+    kind of world at a scale where a route has many ways through, there to
+    show what the method costs and how wide its interval is when the geometry
+    is busy. Obstacles keep the same quarter of a unit from one another.
+    """
+    from legible_motion_bench.world import from_dict
+
+    rng = random.Random(7000 + seed)
+    while True:
+        goals, goal_count = [], rng.choice([5, 6, 7, 8])
+        for _ in range(200):
+            if len(goals) == goal_count:
+                break
+            candidate = [round(rng.uniform(6.5, 11.5), 2), round(rng.uniform(0.8, 9.2), 2)]
+            if all(math.dist(candidate, other) >= 1.2 for other in goals):
+                goals.append(candidate)
+        if len(goals) < goal_count:
+            continue
+        wanted = rng.choice([10, 12, 14, 16])
+        polygons = []
+        for _ in range(600):
+            if len(polygons) == wanted:
+                break
+            candidate = _polygon(
+                rng, rng.uniform(2.2, 10.8), rng.uniform(0.9, 9.1), 0.25, 0.65
+            )
+            inside = all(0.3 <= x <= 11.7 and 0.3 <= y <= 9.7 for x, y in candidate)
+            if inside and all(_apart(candidate, other) > 0.25 for other in polygons):
+                polygons.append(candidate)
+        if len(polygons) < wanted:
+            continue
+        document = {
+            "schema_version": 1,
+            "id": f"clut_{seed:03d}",
+            "description": "A cluttered random world: many small tilted convex "
+                           "polygons and many goals, drawn from a seed.",
+            "bounds": dict(BOUNDS),
+            "start": [1.0, round(rng.uniform(2.0, 8.0), 2)],
+            "goals": [
+                {"id": "ABCDEFGH"[i], "position": g} for i, g in enumerate(goals)
+            ],
+            "true_goal": "A",
+            "obstacles": [
+                {"id": f"o{i}", "vertices": p} for i, p in enumerate(polygons)
+            ],
+            "keep_out_zones": [],
+            "properties": [],
+        }
+        try:
+            scenario = from_dict(document)
+        except Exception:
+            continue
+        places = [scenario.start] + [g.position for g in scenario.goals]
+        if any(b.distance_to_point(p) < 0.3 for b in scenario.obstacles for p in places):
+            continue
+        return scenario, document
+
+
+def floor_plan() -> tuple[Scenario, dict]:
+    """One floor of a building: a corridor with rooms off both sides.
+
+    The robot comes in at one end of the corridor. Six rooms each hold a goal,
+    and each room has one door onto the corridor. The true goal is in the
+    third room on the upper side, whose door is beyond it, so the shortest way
+    in passes two other doors first and then turns back.
+
+    Walls are rectangles a fifth of a unit thick. Where two meet, one runs
+    half way into the other: walls that only touched would leave a passage of
+    no width between them. Walls that reach the edge of the world are meant
+    to be sealed there, as the designed worlds are.
+    """
+    from legible_motion_bench.world import from_dict
+
+    def box(x0, y0, x1, y1):
+        return [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]
+
+    walls = []
+    # The corridor runs along the middle, between y = 5 and y = 7. Each of
+    # its two walls is broken by the doors of the rooms behind it.
+    for x0, x1 in ((0.0, 2.5), (3.5, 4.6), (5.6, 10.4), (11.4, 12.6), (13.6, 16.0)):
+        walls.append(box(x0, 7.0, x1, 7.2))
+    for x0, x1 in ((0.0, 1.5), (2.5, 7.5), (8.5, 13.5), (14.5, 16.0)):
+        walls.append(box(x0, 4.8, x1, 5.0))
+    # The walls between rooms, each begun half way into the corridor wall.
+    for x in (4.0, 8.0, 12.0):
+        walls.append(box(x - 0.1, 7.1, x + 0.1, 12.0))
+    for x in (5.5, 11.0):
+        walls.append(box(x - 0.1, 0.0, x + 0.1, 4.9))
+    document = {
+        "schema_version": 1,
+        "id": "floor_plan",
+        "description": "A corridor with four rooms above and three below, a "
+                       "goal in six of them, and the entrance at one end.",
+        "bounds": {"xmin": 0.0, "ymin": 0.0, "xmax": 16.0, "ymax": 12.0},
+        "start": [0.6, 6.0],
+        "goals": [
+            {"id": "A", "position": [9.0, 10.5]},
+            {"id": "B", "position": [6.5, 10.5]},
+            {"id": "C", "position": [14.5, 10.0]},
+            {"id": "D", "position": [1.5, 10.0]},
+            {"id": "E", "position": [8.0, 2.0]},
+            {"id": "F", "position": [14.0, 2.5]},
+        ],
+        "true_goal": "A",
+        "obstacles": [
+            {"id": f"wall{i}", "vertices": p} for i, p in enumerate(walls)
         ],
         "keep_out_zones": [],
         "properties": [],

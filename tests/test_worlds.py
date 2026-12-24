@@ -22,7 +22,10 @@ FINGERPRINTS = {
     "zone_000": "c2278c526db61964",
     "nonc_000": "bd081d9a93a7608a",
     "nonc_002": "198788354ecc88c4",
-    "cup": "9ca36980ed307fec"
+    "cup": "9ca36980ed307fec",
+    "clut_000": "6c221decf605d06b",
+    "clut_007": "2f21dd671e4b0647",
+    "floor_plan": "46ef75f042c2a4fd",
 }
 
 
@@ -34,9 +37,13 @@ def _fingerprint(document) -> str:
 def _draw(name):
     if name == "cup":
         return worlds.cup_world()
+    if name == "floor_plan":
+        return worlds.floor_plan()
     family, seed = name.split("_")
     if family == "nonc":
         return worlds.overlapping_world(int(seed))
+    if family == "clut":
+        return worlds.cluttered_world(int(seed))
     return worlds.random_world(int(seed), keep_out=family == "zone")
 
 
@@ -69,3 +76,26 @@ def test_the_cup_is_one_obstacle_in_three_pieces_with_the_goal_inside():
     assert any(back.contains_interior(v) for v in lower.vertices)
     x, y = scenario.true_goal_position
     assert 6.0 < x < 8.5 and 3.9 < y < 6.4
+
+
+@pytest.mark.parametrize("seed", range(6))
+def test_a_cluttered_world_is_busy_and_its_obstacles_stand_apart(seed):
+    scenario, _document = worlds.cluttered_world(seed)
+    assert 10 <= len(scenario.obstacles) <= 16
+    assert 5 <= len(scenario.goals) <= 8
+    assert lattice_module.touching_pairs(scenario.obstacles) == set()
+    places = [scenario.start] + [g.position for g in scenario.goals]
+    assert all(o.distance_to_point(p) >= 0.3 for o in scenario.obstacles for p in places)
+
+
+def test_the_walls_of_the_floor_plan_overlap_where_they_meet():
+    """Walls that only touched would leave a passage of no width between them."""
+    scenario, _document = worlds.floor_plan()
+    assert len(scenario.goals) == 6
+    assert lattice_module.touching_pairs(scenario.obstacles) == set()
+    polygons = [list(o.vertices) for o in scenario.obstacles]
+    joined = sum(
+        worlds._crossing(a, b) for i, a in enumerate(polygons) for b in polygons[:i]
+    )
+    # Each of the five walls between rooms runs into one corridor wall.
+    assert joined == 5
