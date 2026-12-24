@@ -243,7 +243,11 @@ class Router:
         for polygon in self.tested:
             v = np.array(polygon.vertices, dtype=float)
             self.edges.append((v, np.roll(v, -1, axis=0) - v))
-        self.nodes = [v for polygon in grown(real, 3.0 * GROWTH) for v in polygon.vertices]
+        # How far wide of each real corner this router turns.
+        self.nodes_clearance = 3.0 * GROWTH
+        self.nodes = [
+            v for polygon in grown(real, self.nodes_clearance) for v in polygon.vertices
+        ]
         count = len(self.nodes)
         self.links = [[] for _ in range(count)]
         for i in range(count):
@@ -346,3 +350,58 @@ class Router:
             last = before[last]
         route.append(a)
         return tuple(reversed(route))
+
+
+def router_with_crossings(scenario: Scenario):
+    """A router whose graph also has a node wherever two obstacles' edges cross.
+
+    The points where the pieces of a non-convex obstacle cross are corners of
+    their union. They are reflex corners, where the free space is locally
+    convex, so no shortest path turns at one and a visibility graph does not
+    need them. This builds the graph that has them anyway, so that the claim
+    can be tested instead of trusted. Returns the router and how many nodes
+    were added.
+    """
+    router = Router(scenario, False)
+    added = []
+    for i, (v1, e1) in enumerate(router.edges):
+        for v2, e2 in router.edges[i + 1:]:
+            for a in range(len(v1)):
+                for b in range(len(v2)):
+                    den = e1[a, 0] * e2[b, 1] - e1[a, 1] * e2[b, 0]
+                    if abs(den) < 1e-12:
+                        continue
+                    dx, dy = v2[b, 0] - v1[a, 0], v2[b, 1] - v1[a, 1]
+                    t = (dx * e2[b, 1] - dy * e2[b, 0]) / den
+                    u = (dx * e1[a, 1] - dy * e1[a, 0]) / den
+                    if not (0.0 <= t <= 1.0 and 0.0 <= u <= 1.0):
+                        continue
+                    x, y = v1[a, 0] + t * e1[a, 0], v1[a, 1] + t * e1[a, 1]
+                    # Outward normals of the two edges, and a step along their
+                    # sum, which leads into the free wedge at the crossing.
+                    n1 = (e1[a, 1], -e1[a, 0])
+                    n2 = (e2[b, 1], -e2[b, 0])
+                    s1 = math.hypot(n1[0], n1[1])
+                    s2 = math.hypot(n2[0], n2[1])
+                    mx, my = n1[0] / s1 + n2[0] / s2, n1[1] / s1 + n2[1] / s2
+                    size = math.hypot(mx, my)
+                    if size < 1e-9:
+                        continue
+                    point = (x + 5e-6 * mx / size, y + 5e-6 * my / size)
+                    if not router.inside(point):
+                        added.append(point)
+    if not added:
+        raise ScoringError("no two obstacles of this world cross")
+    router.nodes = list(router.nodes) + added
+    count = len(router.nodes)
+    router.links = [[] for _ in range(count)]
+    for i in range(count):
+        for j in range(i + 1, count):
+            if router.clear(router.nodes[i], router.nodes[j]):
+                d = math.hypot(
+                    router.nodes[i][0] - router.nodes[j][0],
+                    router.nodes[i][1] - router.nodes[j][1],
+                )
+                router.links[i].append((j, d))
+                router.links[j].append((i, d))
+    return router, len(added)

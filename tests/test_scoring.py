@@ -5,7 +5,9 @@ from __future__ import annotations
 import pytest
 
 from legibility_bounds import vendored, worlds
-from legibility_bounds.scoring import Router, Scorer, grown, sample_count
+from legibility_bounds.scoring import (
+    Router, Scorer, grown, router_with_crossings, sample_count,
+)
 from legible_motion_bench.geometry import polyline_enters_interior
 
 
@@ -135,3 +137,50 @@ def test_a_wall_that_reaches_the_edge_of_the_world_leaves_no_way_past_it():
     # A world whose walls stop short of the edge is returned unchanged.
     plain = vendored.scenario("wall_choice")
     assert sealed(plain).obstacles == plain.obstacles
+
+
+def _length(route) -> float:
+    return sum(
+        ((q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2) ** 0.5 for p, q in zip(route, route[1:])
+    )
+
+
+@pytest.mark.parametrize("which", ["cup", 0, 2, 3, 5])
+def test_shortest_paths_round_a_non_convex_obstacle_need_no_node_where_pieces_cross(which):
+    """The vendored graph against a separate one that has the crossings in it.
+
+    The bound and the reference metric both take their distances from the
+    vendored visibility graph, whose nodes are the corners of the convex
+    pieces. If a union of pieces needed more nodes than that, both would be
+    wrong together and no comparison between them would show it. The router
+    here shares no code with that graph. It is given the crossing points as
+    extra nodes, and its distances have to match the vendored ones.
+    """
+    import random as random_module
+
+    scenario = worlds.cup_world()[0] if which == "cup" else worlds.overlapping_world(which)[0]
+    plain = Router(scenario, False)
+    richer, added = router_with_crossings(scenario)
+    assert added >= 2
+    rng = random_module.Random(17)
+    b = scenario.bounds
+    places = [scenario.start] + [g.position for g in scenario.goals]
+    while len(places) < 14:
+        p = (rng.uniform(b.xmin, b.xmax), rng.uniform(b.ymin, b.ymax))
+        if all(o.distance_to_point(p) > 1e-3 for o in scenario.obstacles):
+            places.append(p)
+    compared = 0
+    for i, first in enumerate(places):
+        for second in places[i + 1:]:
+            exact = vendored.geodesic_cost(first, second, scenario.obstacles)
+            # The router turns at corners moved out by a few millionths, so
+            # its paths are longer than the exact ones by about that much.
+            for router in (plain, richer):
+                found = _length(router.path(first, second))
+                assert found == pytest.approx(exact, abs=1e-4)
+                # A path that clears the obstacles is never shorter than the
+                # true distance. If one were, the vendored graph would have
+                # missed a way through.
+                assert found >= exact - 1e-9
+            compared += 1
+    assert compared > 80
