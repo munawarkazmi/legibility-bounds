@@ -35,6 +35,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from .lattice import Lattice
+from .scoring import Router, Scorer, ScoringError, planning_blockers
 from .vendored import (
     GeometryError,
     Observer,
@@ -78,22 +79,27 @@ class Witness:
 
 
 def _blockers(scenario: Scenario, respect_keep_out: bool):
-    if respect_keep_out:
-        return tuple(scenario.obstacles) + tuple(scenario.keep_out_zones)
-    return tuple(scenario.obstacles)
+    """What the joins steer around: the real blockers enlarged a little.
+
+    A geodesic around the real obstacles runs flush along their edges, and a
+    sample taken on such a stretch can fall a rounding error inside. Routing
+    around obstacles a part in a million larger keeps every sample outside the
+    real ones, so the trajectory stays one the metric will score.
+    """
+    return planning_blockers(scenario, respect_keep_out)
 
 
-def _join(scenario: Scenario, waypoints, blockers) -> tuple:
-    """Thread a path through the waypoints along exact geodesics.
+def _join(scenario: Scenario, waypoints, router) -> tuple:
+    """Thread a path through the waypoints along shortest routes.
 
-    Joining with geodesics rather than straight lines is what makes the result
-    feasible by construction: a geodesic avoids the obstacle interiors by
-    definition, so no anchor can produce a trajectory that walks through a
-    wall however badly it is placed.
+    Joining with shortest routes rather than straight lines is what keeps the
+    result clear of obstacles: no anchor can produce a trajectory that walks
+    through a wall however badly it is placed. The routes come from the fast
+    router, so the result is checked with the exact predicates before use.
     """
     points: list = []
     for a, b in zip(waypoints, waypoints[1:]):
-        leg = geodesic(a, b, blockers).path
+        leg = router.path(a, b)
         if points and points[-1] == leg[0]:
             leg = leg[1:]
         points.extend(leg)
@@ -133,11 +139,92 @@ def _best_cell(built: Lattice, spent: float, remaining: float):
     is somewhere the trajectory will actually go.
     """
     reachable = built.reachable(spent, remaining)
+    if built.centre_free is not None:
+        # An anchor is somewhere the trajectory will go, so the lattice point
+        # itself has to be free, not merely some part of its cell.
+        reachable = reachable & built.centre_free
     if not reachable.any():
         return None
     values = np.where(reachable, built.belief, -np.inf)
     row, col = np.unravel_index(int(np.argmax(values)), values.shape)
     return (float(built.x[row, col]), float(built.y[row, col]))
+
+
+def routes(
+    scenario: Scenario,
+    observer: Observer,
+    ceiling: float,
+    built: Lattice,
+    anchors: int = 3,
+    respect_keep_out: bool = False,
+    router: Router | None = None,
+    scorer: Scorer | None = None,
+    levels: int = 24,
+    limit: float = 1.0,
+):
+    """Admissible routes through the bound's own anchors, widest first.
+
+    For each of a few fractions of the way along, the anchor is the reachable
+    lattice cell where the observer's belief is highest. A route runs through
+    points part of the way from the shortest path out to those anchors, and
+    `pullback` is how far out: zero is the shortest path, one passes through
+    the anchors themselves. Every level of pullback is tried, not only the
+    largest that fits, because feasibility is not monotone in it: a waypoint
+    can pass through an obstacle on its way out and emerge on the far side. A
+    waypoint that lands inside one is moved to its nearest free point.
+
+    Returns (pullback, route) pairs in decreasing order of pullback.
+    """
+    if anchors < 1:
+        raise WitnessError(f"a witness needs at least one anchor, found {anchors}")
+    if built.respect_keep_out != respect_keep_out:
+        raise WitnessError(
+            "the lattice given describes the other problem; a safe witness "
+            "needs a lattice built with respect_keep_out"
+        )
+    start, goal = scenario.start, scenario.true_goal_position
+    router = router or Router(scenario, respect_keep_out)
+    scorer = scorer or Scorer(scenario, observer)
+    try:
+        base_path = router.path(start, goal)
+    except ScoringError:
+        return []
+    budget = ceiling * scorer.optimal
+    fractions = [(i + 1) / (anchors + 1) for i in range(anchors)]
+    targets = []
+    for fraction in fractions:
+        cell = _best_cell(built, fraction * budget, (1.0 - fraction) * budget)
+        if cell is None:
+            return []
+        targets.append(cell)
+    anchored = [_point_at(base_path, f) for f in fractions]
+
+    found = []
+    for level in range(levels, 0, -1):
+        pullback = limit * level / levels
+        waypoints = [start]
+        for anchor, target in zip(anchored, targets):
+            waypoints.append(router.outside((
+                anchor[0] + pullback * (target[0] - anchor[0]),
+                anchor[1] + pullback * (target[1] - anchor[1]),
+            )))
+        waypoints.append(goal)
+        try:
+            points = _join(scenario, waypoints, router)
+        except GeometryError:
+            # A fact about the geometry, and this level is skipped. Nothing
+            # wider is caught here on purpose: an earlier version swallowed
+            # every exception, and a type error in the interpolation was
+            # reported for hours as "no admissible trajectory exists" in every
+            # world with an obstacle.
+            continue
+        except ScoringError:
+            continue
+        if scorer.admissible(points, ceiling, respect_keep_out):
+            found.append((pullback, points))
+    if not found and scorer.admissible(base_path, ceiling, respect_keep_out):
+        found.append((0.0, tuple(base_path)))
+    return found
 
 
 def build(
@@ -149,72 +236,26 @@ def build(
     respect_keep_out: bool = False,
     steps: int = 24,
     spacing: float = metrics.DEFAULT_SAMPLE_SPACING,
+    route_only: bool = False,
+    limit: float = 1.0,
+    router: Router | None = None,
+    scorer: Scorer | None = None,
 ) -> Witness | None:
     """One witness trajectory, or None if no admissible one could be built."""
-    if anchors < 1:
-        raise WitnessError(f"a witness needs at least one anchor, found {anchors}")
-    if built.respect_keep_out != respect_keep_out:
-        raise WitnessError(
-            "the lattice given describes the other problem; a safe witness "
-            "needs a lattice built with respect_keep_out"
-        )
-
-    blockers = _blockers(scenario, respect_keep_out)
-    start, goal = scenario.start, scenario.true_goal_position
-    base = geodesic(start, goal, blockers)
-    optimal = metrics.evaluate(scenario, observer, base.path).optimal_cost
-    budget = ceiling * optimal
-
-    fractions = [(i + 1) / (anchors + 1) for i in range(anchors)]
-    targets = []
-    for fraction in fractions:
-        cell = _best_cell(built, fraction * budget, (1.0 - fraction) * budget)
-        if cell is None:
-            return None
-        targets.append(cell)
-
-    # Pull the anchors back towards the shortest path until the budget holds.
-    # At pullback zero the trajectory is the shortest path, which always fits,
-    # so a feasible answer always exists and the search is for the largest
-    # pullback that still fits rather than for feasibility.
-    anchored = [_point_at(base.path, f) for f in fractions]
-    best = None
-    low, high = 0.0, 1.0
-    for _ in range(steps):
-        middle = (low + high) / 2.0
-        waypoints = [start]
-        for anchor, target in zip(anchored, targets):
-            waypoints.append((
-                anchor[0] + middle * (target[0] - anchor[0]),
-                anchor[1] + middle * (target[1] - anchor[1]),
-            ))
-        waypoints.append(goal)
-        try:
-            points = _join(scenario, waypoints, blockers)
-        except GeometryError:
-            # A waypoint landed inside an obstacle, which is a fact about the
-            # geometry and means this pullback is too far. Nothing wider is
-            # caught here on purpose: an earlier version swallowed every
-            # exception, and a type error in the interpolation was reported
-            # for hours as "no admissible trajectory exists" in every world
-            # with an obstacle.
-            high = middle
-            continue
-        if polyline_length(points) <= budget:
-            scored = metrics.evaluate(scenario, observer, points, spacing=spacing)
-            if scored.feasible and (
-                not respect_keep_out or scored.safety.keep_out_entries == 0
-            ):
-                best = (middle, points, scored)
-                low = middle
-            else:
-                high = middle
-        else:
-            high = middle
-
+    found = routes(
+        scenario, observer, ceiling, built, anchors=anchors,
+        respect_keep_out=respect_keep_out, router=router, scorer=scorer,
+        levels=steps, limit=limit,
+    )
+    best = found[0] if found else None
     if best is None:
         return None
-    pullback, points, scored = best
+    pullback, points = best
+    if route_only:
+        return pullback, points
+    # Measured once, by the vendored metric, which is the only source of a
+    # number that is reported.
+    scored = metrics.evaluate(scenario, observer, points, spacing=spacing)
     return Witness(
         scenario_id=scenario.id,
         observer=observer.name,

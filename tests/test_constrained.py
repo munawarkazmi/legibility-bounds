@@ -119,7 +119,13 @@ def test_the_observer_does_not_see_the_keep_out_zone(observer):
     safe = lattice_module.build(
         scenario, observer, TEST_GRID, respect_keep_out=True
     )
-    shared = free.usable & safe.usable
+    # Compared where both lattices represent the cell by its own lattice point.
+    # A cell cut by the zone's edge is represented from that edge in the
+    # constrained problem, and is checked in tests/test_cover.py instead.
+    shared = (
+        free.usable & safe.usable
+        & (free.kind == lattice_module.CLEAR) & (safe.kind == lattice_module.CLEAR)
+    )
     assert shared.any()
     assert (abs(free.belief[shared] - safe.belief[shared]) < 1e-12).all()
     # The reachability side, by contrast, has to have moved.

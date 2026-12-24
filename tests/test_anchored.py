@@ -73,8 +73,11 @@ def test_an_anchor_can_only_tighten(name, observer):
         anchored = anchored_bound(
             scenario, observer, CEILING, built, fraction=fraction
         )
-        assert anchored.bound <= plain.bound + 1e-12
-        assert anchored.unanchored == pytest.approx(plain.bound, abs=1e-12)
+        # Both figures are for the longest sample count alone, where the plain
+        # bound is at least as tight, since it also knows the first sample is
+        # the start itself.
+        assert anchored.bound <= anchored.unanchored + 1e-12
+        assert plain.bound <= anchored.unanchored + 1e-12
         assert anchored.tightening >= -1e-12
 
 

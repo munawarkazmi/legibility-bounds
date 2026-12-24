@@ -1,5 +1,12 @@
 """Tightening the bound by making the trajectory pass through somewhere.
 
+Kept as a measurement and not as a bound to quote. It looks only at
+trajectories of the longest admissible sample count, which is what the plain
+bound also did when this was written. The plain bound now covers every sample
+count; this module was not extended, because all it is for is the comparison
+between `bound` and `unanchored` below, which says how much of the looseness
+one restored constraint recovers. Both are computed here on the same footing.
+
 The reachability bound lets every sample of the trajectory sit wherever its
 own lens allows, independently of every other sample. It bounds a trajectory
 that need not be a trajectory, and that is where most of its remaining

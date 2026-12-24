@@ -1,48 +1,52 @@
 """An upper bound on achievable legibility, from reachability alone.
 
-This is the loosest useful member of the family of bounds this project is
-about, and it is here first because it is the one that decides whether the
-idea is alive.
-
 The argument
 ------------
 
 Legibility is a weighted average of the observer's belief along the path,
 
-    L = sum_i b(x_i) w_i / sum_i w_i,    w_i = 1 - i/N,
+    Leg = sum_i b(x_i) w_i / sum_i w_i,    w_i = 1 - i/N,
 
-where `b` is a static field over the plane, `N + 1` is the number of samples,
-and `x_i` is the sample at normalised arc length `s = i/N`. Both facts that
-make this so are asserted in `tests/test_vendored.py`: the belief depends
-only on position, and the duration cancels out of the weighting.
+where `b` is a static field over the plane and `x_0 ... x_N` are the samples
+the metric takes, equally spaced in arc length. Both facts that make this so
+are asserted in `tests/test_vendored.py`: the belief depends only on position,
+and the duration cancels out of the weighting.
 
-A trajectory of length `L_path` that starts at `S`, ends at the goal `G`, and
-passes through `x_i` after `s L_path` of arc length must satisfy
+The metric fixes the number of samples from the length: a trajectory of length
+`L` is cut into `N = ceil(L / spacing)` equal steps, so each step is an arc of
+at most `spacing`. Sample `i` therefore has at most `i` steps of arc behind it
+and at most `N - i` ahead, and arc length is at least optimal cost-to-go:
 
-    C*(S -> x_i) <= s L_path      and      C*(x_i -> G) <= (1 - s) L_path
+    C*(S -> x_i) <= i * spacing      and      C*(x_i -> G) <= (N - i) * spacing
 
-because arc length is at least optimal cost-to-go. So `x_i` lies in a lens
-`R(s)`, and
+Write `M(i, j)` for the largest belief anywhere a trajectory can be with `i`
+steps behind it and `j` ahead. Then for a trajectory of `N` steps
 
-    L <= sum_i [ max over R(s_i) of b ] w_i / sum_i w_i.
+    Leg <= sum_i M(i, N - i) w_i / sum_i w_i
 
-Both radii grow with `L_path`, so `R(s)` grows with it too, and evaluating at
-the largest admissible length `c C*(S -> G)` covers every shorter one. That
-is why this does not have to range over path lengths.
+and the bound is the largest of these over every `N` the budget admits.
+
+Why every N
+-----------
+
+An earlier version evaluated only the longest admissible length, on the
+grounds that the reachable set grows with length. It does, for a fixed
+fraction of the way along. But a shorter trajectory is sampled at a different
+set of fractions and under different weights, so the longest length does not
+cover it. The correction costs nothing: `M` is one table, and each `N` reads
+one anti-diagonal of it.
 
 What it throws away
 -------------------
 
 Everything connecting one sample to the next. The relaxation lets the point
-jump anywhere inside the next lens, so it bounds a trajectory that need not
-be a trajectory. Constraining consecutive samples to lie within `L_path / N`
-of each other is what a tighter bound would add, and it is not done here.
+jump anywhere the next entry of the table allows, so it bounds a trajectory
+that need not be a trajectory.
 
-Worlds with obstacles are handled, and the cells where the straight-line
-argument fails are handled separately rather than glossed. See `lattice.py`,
-which is where all of that lives. The one number to read alongside a bound in
-such a world is `weight_from_band`: the share of the result that came from
-cells too close to an obstacle to bound properly.
+Worlds with obstacles are handled in `lattice.py`, which is where the cell
+cover and the argument for each kind of cell live. The one number to read
+alongside a bound in such a world is `weight_from_band`: the share of the
+result decided by cells that are not clear of every obstacle.
 """
 
 from __future__ import annotations
@@ -78,6 +82,7 @@ class ReachabilityBound:
     optimal_cost: float
     path_length: float
     samples: int
+    binding_samples: int
     grid: float
     cell_detour: float
     band_detour: float
@@ -176,38 +181,55 @@ def reachability_bound(
         scenario.start, scenario.true_goal_position, scenario.obstacles
     )
     length = ceiling * optimal
+    # The same rounding the metric applies, so the longest sample count
+    # considered here is the longest the metric can produce within the budget.
+    top = max(1, int(-(-length // spacing)))
 
-    ceiling_on_belief = built.belief_bound()
-    steps = max(1, math.ceil(length / spacing))
+    live = built.usable
+    values = built.belief_bound()[live]
+    clear = ~built.near_obstacle[live]
+    spent, left = built.arc_bounds()
+    spent, left = spent[live], left[live]
+    prior = observer.prior_for(scenario)[scenario.true_goal]
 
-    numerator = 0.0
-    denominator = 0.0
-    from_band = 0.0
-    for i in range(steps + 1):
-        s = i / steps
-        reachable = built.reachable(s * length, (1.0 - s) * length)
-        weight = 1.0 - s
+    def tables(step):
+        every = _step_table(values, spent, left, step, top)
+        plain = _step_table(values[clear], spent[clear], left[clear], step, top)
+        return every, plain
 
-        # Split the slice so the band's contribution can be read rather than
-        # inferred: the band decided this slice when its best cell bounded
-        # higher than anything the straight-line argument covers.
-        clear = reachable & ~built.near_obstacle
-        band = reachable & built.near_obstacle
-        best_clear = float(ceiling_on_belief[clear].max()) if clear.any() else -1.0
-        best_band = float(ceiling_on_belief[band].max()) if band.any() else -1.0
+    # Every sample count below the top one has steps of at most `spacing`.
+    # The top one is cut short by the budget, so its steps are shorter and it
+    # gets a table of its own.
+    full = tables(spacing)
+    last = tables(length / top)
 
-        if best_clear < 0.0 and best_band < 0.0:
-            # No lattice point survives the lens. The belief is a probability
-            # whatever the truth is, so one is still a bound.
-            best = 1.0
-            banded = True
-        else:
-            best = max(best_clear, best_band)
-            banded = best_band > best_clear
-        numerator += best * weight
-        denominator += weight
-        if banded:
-            from_band += weight
+    best = None
+    for count in range(1, top + 1):
+        every, plain = last if count == top else full
+        i = np.arange(count + 1)
+        row = every[i, count - i].copy()
+        if count > 1 and not np.isfinite(row[1:count]).all():
+            # Some sample has nowhere to be. The cover holds every free point,
+            # so no trajectory with this many samples exists.
+            continue
+        banded = row > plain[i, count - i]
+        # The first sample is the start itself, where the belief is the prior
+        # exactly, and the last carries no weight.
+        row[0] = prior
+        row[count] = 0.0
+        banded[0] = banded[count] = False
+        weight = 1.0 - i / count
+        value = float((row * weight).sum() / weight.sum())
+        if best is None or value > best[0]:
+            best = (value, count, float((weight * banded).sum() / weight.sum()))
+    if best is None:
+        raise BoundError(
+            f"no trajectory from the start to the goal of {scenario.id!r} fits "
+            f"within ceiling {ceiling!r} of this problem, so there is nothing "
+            f"to bound"
+        )
+    bound, binding, from_band = best
+    certified = np.isfinite(built.detour) & np.isfinite(built.motion_detour) & live
 
     return ReachabilityBound(
         scenario_id=scenario.id,
@@ -216,14 +238,50 @@ def reachability_bound(
         ceiling=ceiling,
         optimal_cost=optimal,
         path_length=length,
-        samples=steps + 1,
+        samples=top + 1,
+        binding_samples=binding + 1,
         grid=grid,
         cell_detour=built.cell_radius,
-        band_detour=built.band_detour if built.detour_certified else math.inf,
+        band_detour=(
+            float(np.maximum(built.detour, built.motion_detour)[certified].max())
+            if certified.any() else math.inf
+        ),
         detour_certified=built.detour_certified,
-        bound=numerator / denominator,
-        weight_from_band=from_band / denominator,
+        bound=bound,
+        weight_from_band=from_band,
         band_cells=int(built.near_obstacle.sum()),
         uncertified_cells=built.uncertified_cells,
         unusable_cells=int((~built.usable).sum()),
     )
+
+
+def _steps(arc, step):
+    """The fewest whole steps that cover each arc, rounded so a margin is let in."""
+    return np.maximum(np.ceil(arc / step - 1e-9), 0).astype(np.int64)
+
+
+def _step_table(values, spent, left, step, top):
+    """M[i, j]: the largest value a trajectory can meet i steps in with j to go.
+
+    A cell can be occupied with `i` steps behind only if the least arc needed
+    to reach it fits in `i` steps, and likewise ahead. So each cell has a
+    smallest `i` and a smallest `j`, the table takes the largest value at each
+    such pair, and a running maximum along both axes turns "exactly" into
+    "at most". The rounding is outwards, so a cell on the margin is let in.
+    """
+    table = np.full((top + 1, top + 1), -np.inf)
+    if values.size == 0:
+        return table
+    first, second = _steps(spent, step), _steps(left, step)
+    keep = (first <= top) & (second <= top)
+    if not keep.any():
+        return table
+    flat = first[keep] * (top + 1) + second[keep]
+    kept = values[keep]
+    order = np.argsort(flat, kind="stable")
+    flat, kept = flat[order], kept[order]
+    starts = np.flatnonzero(np.r_[True, flat[1:] != flat[:-1]])
+    table.ravel()[flat[starts]] = np.maximum.reduceat(kept, starts)
+    np.maximum.accumulate(table, axis=0, out=table)
+    np.maximum.accumulate(table, axis=1, out=table)
+    return table

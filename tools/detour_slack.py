@@ -33,6 +33,18 @@ sampling almost never lands there.
 
 from __future__ import annotations
 
+# Retired on 23 December 2026. This measured how loose the corner constant was, for a
+# constant that no longer exists: corner cells are now bounded from the corner
+# itself, by a star-shape argument with no constant to be loose (see
+# `lattice.CellCover` and STATUS.md). The records it wrote are kept under
+# results/ because the August draft and the README blocks built from them
+# still quote them. It is left here as the record of how they were produced.
+raise SystemExit(
+    "this tool measured a constant that was replaced on 23 December 2026; "
+    "see STATUS.md, and tools/iros_experiments.py for the current experiments"
+)
+
+
 import argparse
 import json
 import math
