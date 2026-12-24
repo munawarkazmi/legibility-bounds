@@ -1,24 +1,24 @@
 % Written by tools/build_iros_tables.py from results/iros/. Do not edit:
 % a number typed by hand is a number that can disagree with the code.
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
-\caption{Random worlds, lattice $h = 0.025$. \emph{gap} is bound less achieved. \emph{search short} is how far the three-waypoint local search fell below a trajectory that exists. Non-convex obstacles are unions of overlapping convex polygons.}
+\caption{Random worlds, lattice $h = 0.025$. \emph{gap} is the bound less the best trajectory found. The next six columns give the share of cases in which each search is certified within 0.03 of the optimum, and in which it falls at least 0.05 below a trajectory that exists: the three-waypoint local search, the gradient method and CMA-ES. The last three concern doubling back: the share of cases in which CMA-ES returns a trajectory that does, and the gap from the bound to the best trajectory found that does not. Non-convex obstacles are unions of overlapping convex polygons.}
 \label{tab:random}
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{lrrrrrrr}
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{lrrrrrrrrrrrrrr}
 \toprule
- & & & \multicolumn{3}{c}{gap} & \multicolumn{2}{c}{search short} \\
-\cmidrule(lr){4-6}\cmidrule(lr){7-8}
-obstacles & $c$ & worlds & median & 90\% & max & median & $\ge 0.05$ \\
+ & & & \multicolumn{3}{c}{gap} & \multicolumn{3}{c}{within 0.03 of the bound (\%)} & \multicolumn{3}{c}{at least 0.05 short (\%)} & \multicolumn{3}{c}{doubling back} \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(lr){10-12}\cmidrule(lr){13-15}
+obstacles & $c$ & worlds & median & 90\% & max & local & gradient & CMA-ES & local & gradient & CMA-ES & occurs (\%) & gap without & $\le 0.03$ (\%) \\
 \midrule
-convex & 1.10 & 120 & 0.0251 & 0.0312 & 0.0402 & 0.0030 & 18\% \\
- & 1.25 & 120 & 0.0160 & 0.0257 & 0.0354 & 0.0054 & 16\% \\
- & 1.50 & 120 & 0.0122 & 0.0197 & 0.0311 & 0.0060 & 16\% \\
+convex & 1.10 & 120 & 0.0204 & 0.0265 & 0.0324 & 50 & 72 & 97 & 18 & 13 & 0 & 12 & 0.0205 & 97 \\
+ & 1.25 & 120 & 0.0138 & 0.0218 & 0.0297 & 64 & 62 & 99 & 16 & 22 & 0 & 22 & 0.0149 & 92 \\
+ & 1.50 & 120 & 0.0114 & 0.0196 & 0.0300 & 69 & 49 & 98 & 16 & 28 & 0 & 98 & 0.0189 & 73 \\
 \midrule
-non-convex & 1.10 & 20 & 0.0279 & 0.0321 & 0.0338 & 0.0050 & 10\% \\
- & 1.25 & 20 & 0.0197 & 0.0267 & 0.0306 & 0.0075 & 20\% \\
- & 1.50 & 20 & 0.0137 & 0.0210 & 0.0282 & 0.0102 & 20\% \\
+non-convex & 1.10 & 20 & 0.0226 & 0.0285 & 0.0306 & 35 & 65 & 95 & 10 & 10 & 0 & 5 & 0.0226 & 95 \\
+ & 1.25 & 20 & 0.0166 & 0.0243 & 0.0263 & 60 & 60 & 100 & 20 & 20 & 0 & 15 & 0.0166 & 90 \\
+ & 1.50 & 20 & 0.0124 & 0.0207 & 0.0259 & 55 & 40 & 95 & 20 & 40 & 0 & 90 & 0.0227 & 75 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}

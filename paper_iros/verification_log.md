@@ -24,6 +24,19 @@ star carry a claim the paper leans on.
 | `yammanuru2026legible` | arXiv 2602.09227, PDF front matter | legible planning for several observers with limited views; no bound on what is achievable | summary of the PDF; the submission date was not confirmed |
 | `lozano1979algorithm` | DBLP: CACM 22(10):560-570, DOI 10.1145/359156.359164 | shortest paths among polygons through the visibility graph | classical; not re-read |
 
+Two entries were added on 24 December 2026, when the gradient method and
+CMA-ES became the searches the bound is compared with.
+
+| key | record confirmed against | what the paper attributes to it | checked how |
+| :--- | :--- | :--- | :--- |
+| `hansen2001completely` | the authors' copy of the article and two indexes: Evolutionary Computation 9(2):159-195, 2001 | CMA-ES is the method of this paper | title and abstract: covariance matrix adaptation is introduced there by that name. Not read end to end |
+| `dragan2013generating` | already confirmed in `paper/verification_log.md` | the gradient method: ascent on legibility from the minimum-cost trajectory, the step preconditioned by a metric, the trust region kept by projecting the step | a summary of the proceedings PDF, asked for these three points: the update of its Eq. 7 applies the inverse of a metric M to the gradient, the start is the minimiser of the cost, and the constrained update of its Eq. 21 projects the gradient orthogonal to the cost's. The equations themselves were not re-read by eye |
+
+What `baselines.climb` runs is that method adapted, and the paper says
+"follows": the gradient is taken by central differences over waypoints, the
+budget is on path length, and obstacles are kept out by holding waypoints,
+none of which is in the cited paper.
+
 Two statements in the related work are about the literature as a whole and
 no single citation carries them: that none of the cited planners bounds what
 any trajectory could achieve, and that the complexity results of
