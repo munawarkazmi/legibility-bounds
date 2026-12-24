@@ -304,7 +304,10 @@ def cmd_refine(args):
 def cmd_random(args, family="random"):
     observer = vendored.Observer()
     first, last = (int(v) for v in args.seeds.split(":"))
-    draw = worlds.random_world if family == "random" else worlds.overlapping_world
+    draw = {
+        "random": worlds.random_world, "nonconvex": worlds.overlapping_world,
+        "cluttered": worlds.cluttered_world,
+    }[family]
     rows, documents = [], []
     for seed in range(first, last):
         scenario, document = draw(seed)
@@ -333,6 +336,7 @@ def cmd_random(args, family="random"):
             rows.append({
                 "seed": seed, "scenario": scenario.id, "ceiling": ceiling,
                 "goals": len(scenario.goals), "obstacles": len(scenario.obstacles),
+                "corners": sum(len(o.vertices) for o in scenario.obstacles),
                 "shortest": base, "search": search, "search_evaluations": evaluations,
                 "planned": None if found is None else found.legibility,
                 "retraced": None if found is None else found.retraced_share,
@@ -364,34 +368,147 @@ def cmd_nonconvex(args):
     return cmd_random(args, family="nonconvex")
 
 
-def cmd_cup(args):
-    """The designed non-convex world, at the ceilings of the designed suite."""
+def _busy(args, cases, ceilings, label):
+    """Both ends in worlds too busy for the exact scorer to search in.
+
+    With fifty obstacle corners the exact scorer takes seconds for one
+    trajectory, because a path that turns at corners has samples in line with
+    them and each of those is decided by a rational predicate. So nothing here
+    searches with it. The bound is computed as everywhere else. The lower end
+    is the better of the two optimisers in `baselines`, which search on the
+    tabulated belief, and their result is then checked with exact predicates
+    and measured once by the vendored metric, like every other lower end.
+    The time of each stage is recorded, since how the cost grows is part of
+    what these worlds are for.
+    """
+    from legibility_bounds import baselines
+
     observer = vendored.Observer()
-    scenario = sealed(worlds.cup_world()[0])
+    rows = []
+    for number, scenario in enumerate(cases):
+        started = time.perf_counter()
+        built = lattice_module.build(scenario, observer, args.grid)
+        build_seconds = time.perf_counter() - started
+        scorer = Scorer(scenario, observer)
+        started = time.perf_counter()
+        field = baselines.Field(scorer)
+        field_seconds = time.perf_counter() - started
+        kinds = np.bincount(built.kind.ravel(), minlength=6).tolist()
+        base = None
+        for ceiling in ceilings:
+            started = time.perf_counter()
+            bound = reachability_bound(scenario, observer, ceiling, grid=args.grid, built=built)
+            bound_seconds = time.perf_counter() - started
+            started = time.perf_counter()
+            arena = baselines.Arena(scenario, observer, ceiling, scorer=scorer, field=field)
+            climbed = baselines.climb(arena)
+            routes = baselines.starts(arena, most=args.starts)
+            evolved = [
+                baselines.evolve(arena, route, generations=args.generations,
+                                 seed=1000 * number + 10 * n)
+                for n, route in enumerate(routes)
+            ]
+            top = max(evolved, key=lambda found: found[0])
+            search_seconds = time.perf_counter() - started
+            started = time.perf_counter()
+            if base is None:
+                # The shortest path is the same at every budget: measured once.
+                base = vendored.metrics.evaluate(
+                    scenario, observer, baselines.tidy(arena.shortest)
+                ).legibility
+            measured = {"shortest": base}
+            for name, line in (("climb", climbed[1]), ("evolve", top[1])):
+                points = baselines.tidy(line)
+                measured[name] = (
+                    vendored.metrics.evaluate(scenario, observer, points).legibility
+                    if scorer.admissible(points, ceiling) else None
+                )
+            measure_seconds = time.perf_counter() - started
+            achieved = max(v for v in measured.values() if v is not None)
+            rows.append({
+                "scenario": scenario.id, "ceiling": ceiling,
+                "goals": len(scenario.goals), "obstacles": len(scenario.obstacles),
+                "corners": sum(len(o.vertices) for o in scenario.obstacles),
+                "shortest": measured["shortest"], "climb": measured["climb"],
+                "evolve": measured["evolve"],
+                "evolve_doubles_back": bool(arena.doubles_back(top[1][None])[0]),
+                "evolve_starts": len(routes),
+                "achieved": achieved, "bound": bound.bound, "gap": bound.bound - achieved,
+                "uncertified_cells": bound.uncertified_cells, "cell_kinds": kinds,
+                "build_seconds": build_seconds, "field_seconds": field_seconds,
+                "bound_seconds": bound_seconds, "search_seconds": search_seconds,
+                "measure_seconds": measure_seconds,
+            })
+            r = rows[-1]
+            print(f"{scenario.id} {ceiling:.2f} short {r['shortest'] or 0:.4f} climb "
+                  f"{r['climb'] or 0:.4f} evolve {r['evolve'] or 0:.4f} bound "
+                  f"{bound.bound:.4f} gap {r['gap']:.4f} | build {build_seconds:.0f}s field "
+                  f"{field_seconds:.0f}s search {search_seconds:.0f}s measure "
+                  f"{measure_seconds:.0f}s", flush=True)
+            write(label, {
+                "observer": observer.name, "grid": args.grid, "field_grid": field.grid,
+                "evolve_generations": args.generations, "evolve_starts_at_most": args.starts,
+                "rows": rows, "violations": sum(1 for r in rows if r["gap"] < 0),
+            })
+    return 1 if any(r["gap"] < 0 for r in rows) else 0
+
+
+def cmd_cluttered(args):
+    """Random worlds where obstacles and goals are many."""
+    first, last = (int(v) for v in args.seeds.split(":"))
+    cases = [worlds.cluttered_world(seed)[0] for seed in range(first, last)]
+    return _busy(args, cases, RANDOM_CEILINGS, f"cluttered_{first:03d}_{last:03d}.json")
+
+
+def cmd_floor(args):
+    """One floor of a building: a corridor, seven rooms and six goals."""
+    return _busy(args, [sealed(worlds.floor_plan()[0])], SUITE_CEILINGS, "floor.json")
+
+
+def _one_designed(args, scenario, label):
+    """A designed non-convex world at the ceilings of the designed suite."""
+    observer = vendored.Observer()
+    started = time.perf_counter()
     built = lattice_module.build(scenario, observer, args.grid)
+    build_seconds = time.perf_counter() - started
     scorer = Scorer(scenario, observer)
     base = shortest_score(scenario, scorer, Router(scenario, False))
     kinds = np.bincount(built.kind.ravel(), minlength=6).tolist()
     rows = []
     for ceiling in SUITE_CEILINGS:
+        started = time.perf_counter()
         bound = reachability_bound(scenario, observer, ceiling, grid=args.grid, built=built)
+        bound_seconds = time.perf_counter() - started
+        started = time.perf_counter()
         found = planned.best(scenario, observer, ceiling, built, polish_evaluations=args.polish)
+        witness_seconds = time.perf_counter() - started
         search, _evaluations = compass_search(scenario, observer, ceiling, args.search)
         search = base if search is None else max(search, base)
         achieved = max(search, found.legibility if found else 0.0)
         rows.append({
             "scenario": scenario.id, "ceiling": ceiling, "shortest": base,
             "search": search, "planned": None if found is None else found.legibility,
+            "retraced": None if found is None else found.retraced_share,
             "achieved": achieved, "bound": bound.bound, "gap": bound.bound - achieved,
             "uncertified_cells": bound.uncertified_cells, "cell_kinds": kinds,
+            "goals": len(scenario.goals), "obstacles": len(scenario.obstacles),
+            "corners": sum(len(o.vertices) for o in scenario.obstacles),
+            "build_seconds": build_seconds, "bound_seconds": bound_seconds,
+            "witness_seconds": witness_seconds,
         })
-        print(f"cup {ceiling:.2f} search {search:.4f} planned {rows[-1]['planned'] or 0:.4f} "
-              f"bound {bound.bound:.4f} gap {rows[-1]['gap']:.4f}", flush=True)
-        write("cup.json", {
+        print(f"{scenario.id} {ceiling:.2f} search {search:.4f} planned "
+              f"{rows[-1]['planned'] or 0:.4f} bound {bound.bound:.4f} "
+              f"gap {rows[-1]['gap']:.4f}", flush=True)
+        write(label, {
             "observer": observer.name, "grid": args.grid, "search_budget": args.search,
             "rows": rows, "violations": sum(1 for r in rows if r["gap"] < 0),
         })
     return 1 if any(r["gap"] < 0 for r in rows) else 0
+
+
+def cmd_cup(args):
+    """The designed non-convex world, at the ceilings of the designed suite."""
+    return _one_designed(args, sealed(worlds.cup_world()[0]), "cup.json")
 
 
 def cmd_zones(args):
@@ -697,6 +814,137 @@ def cmd_graphcheck(args):
     return 1 if any(r["disagreements"] for r in rows) else 0
 
 
+def _recorded_bounds():
+    """The bound of every world and budget already on record, by world name."""
+    bounds = {}
+    # Read from the repository's own records, wherever this run writes its own.
+    records = Path(__file__).resolve().parents[1] / "results" / "iros"
+    for pattern in ("random_*.json", "nonconvex_[0-9]*.json", "suite.json", "cup.json",
+                    "cluttered_*.json", "floor.json"):
+        for path in sorted(records.glob(pattern)):
+            for r in json.loads(path.read_text(encoding="utf-8"))["rows"]:
+                bounds[(r["scenario"], r["ceiling"])] = r["bound"]
+    return bounds
+
+
+def cmd_strong(args):
+    """Two optimisers a reader would call a fair attempt, in every world.
+
+    The gradient method legibility was introduced with, from the shortest
+    path over sixteen waypoints, and CMA-ES over eight, restarted from routes
+    that pass different sides of the obstacles. Each result is checked with
+    exact predicates and measured by the vendored metric, and set against the
+    bound already on record for that world and budget.
+
+    Three more things are recorded. The best CMA-ES route is handed to the
+    witness's own retiming, to see what it is worth as a lower end. Whether
+    each result doubles back is noted. And the best trajectory found that does
+    not double back is kept, searching again under that rule where the
+    unrestricted search came back with one that does.
+    """
+    from legibility_bounds import baselines
+
+    observer = vendored.Observer()
+    bounds = _recorded_bounds()
+    if args.family == "designed":
+        names = sorted(p.stem for p in vendored.SCENARIO_DIR.glob("*.json"))
+        cases = [designed(n) for n in names if n != "keep_out_shortcut"]
+        cases.append(sealed(worlds.cup_world()[0]))
+        ceilings, label = SUITE_CEILINGS, "strong_designed.json"
+    elif args.family == "floor":
+        cases = [sealed(worlds.floor_plan()[0])]
+        ceilings, label = SUITE_CEILINGS, "strong_floor.json"
+    else:
+        first, last = (int(v) for v in args.seeds.split(":"))
+        draw = {
+            "random": worlds.random_world, "nonconvex": worlds.overlapping_world,
+            "cluttered": worlds.cluttered_world,
+        }[args.family]
+        cases = [draw(seed)[0] for seed in range(first, last)]
+        ceilings = RANDOM_CEILINGS
+        label = f"strong_{args.family}_{first:03d}_{last:03d}.json"
+    rows = []
+    for number, scenario in enumerate(cases):
+        scorer = Scorer(scenario, observer)
+        field = baselines.Field(scorer)
+        for ceiling in ceilings:
+            started = time.perf_counter()
+            arena = baselines.Arena(scenario, observer, ceiling, scorer=scorer, field=field)
+            bound = bounds[(scenario.id, ceiling)]
+
+            def measured(line):
+                points = baselines.tidy(line)
+                if not scorer.admissible(points, ceiling):
+                    return None
+                return vendored.metrics.evaluate(scenario, observer, points).legibility
+
+            def folds(line):
+                return bool(arena.doubles_back(np.asarray(line, dtype=float)[None])[0])
+
+            climbed = baselines.climb(arena)
+            routes = baselines.starts(arena, most=args.starts)
+            evolved = [
+                baselines.evolve(arena, route, generations=args.generations,
+                                 seed=1000 * number + 10 * n)
+                for n, route in enumerate(routes)
+            ]
+            top = max(evolved, key=lambda found: found[0])
+            # The best trajectory that does not double back: whatever the
+            # free searches found that does not, or, where the best of them
+            # does, a search made again under the rule.
+            plain = [("shortest", np.array(arena.shortest, dtype=float))]
+            plain += [("climb", climbed[1])] + [("evolve", found[1]) for found in evolved]
+            plain = [(name, line) for name, line in plain if not folds(line)]
+            steady_evaluations = 0
+            if folds(top[1]) or (folds(climbed[1]) and climbed[0] > top[0]):
+                again = baselines.steadiest(
+                    arena, generations=args.generations, seed=1000 * number + 5
+                )
+                plain.append((again[2] + ", steady", again[1]))
+                steady_evaluations = again[3]
+            steady_name, steady_line = max(
+                plain, key=lambda item: float(arena.value(item[1][None])[0])
+            )
+            retimed = planned.from_route(
+                scenario, observer, ceiling, baselines.tidy(top[1]), scorer=scorer
+            )
+            row = {
+                "scenario": scenario.id, "ceiling": ceiling, "bound": bound,
+                "shortest": scorer.legibility(arena.shortest),
+                "climb": measured(climbed[1]), "climb_doubles_back": folds(climbed[1]),
+                "climb_evaluations": climbed[2],
+                "evolve": measured(top[1]), "evolve_doubles_back": folds(top[1]),
+                "evolve_starts": len(routes),
+                "evolve_evaluations": sum(found[2] for found in evolved),
+                "evolve_retimed": None if retimed is None else retimed.legibility,
+                "evolve_retimed_retraced": None if retimed is None else retimed.retraced_share,
+                "steady": measured(steady_line), "steady_from": steady_name,
+                "steady_evaluations": steady_evaluations,
+                "steady_length": float(arena.lengths(steady_line[None])[0]) / scorer.optimal,
+                "best_length": float(arena.lengths(top[1][None])[0]) / scorer.optimal,
+                "seconds": time.perf_counter() - started,
+            }
+            if args.family not in ("designed", "floor"):
+                row["seed"] = int(args.seeds.split(":")[0]) + number
+            values = [row[k] for k in ("climb", "evolve", "evolve_retimed", "steady")]
+            row["measured"] = sum(v is not None for v in values)
+            row["refused"] = sum(v is None for v in values)
+            row["worst_margin"] = bound - max(v for v in values if v is not None)
+            rows.append(row)
+            print(f"{scenario.id} {ceiling:.2f} climb {row['climb'] or 0:.4f} evolve "
+                  f"{row['evolve'] or 0:.4f} retimed {row['evolve_retimed'] or 0:.4f} steady "
+                  f"{row['steady'] or 0:.4f} ({steady_name}) bound {bound:.4f} "
+                  f"in {row['seconds']:.1f}s", flush=True)
+        write(label, {
+            "observer": observer.name, "family": args.family,
+            "climb_waypoints": 16, "evolve_waypoints": 8, "evolve_population": 16,
+            "evolve_generations": args.generations, "evolve_starts_at_most": args.starts,
+            "field_grid": field.grid, "detour": baselines.DETOUR, "rows": rows,
+            "violations": sum(1 for r in rows if r["worst_margin"] < 0),
+        })
+    return 1 if any(r["worst_margin"] < 0 for r in rows) else 0
+
+
 def cmd_spacing(args):
     """Both ends of the interval at other sample spacings.
 
@@ -900,7 +1148,8 @@ def main(argv=None) -> int:
                        ("ablate", 0.025), ("audit", 0.025), ("spacing", 0.0125),
                        ("budget", 0.025), ("nonconvex", 0.025), ("cup", 0.0125),
                        ("baseline", 0.0), ("prior", 0.025), ("cupfive", 0.0),
-                       ("graphcheck", 0.0)):
+                       ("graphcheck", 0.0), ("strong", 0.0), ("cluttered", 0.025),
+                       ("floor", 0.025)):
         p = sub.add_parser(name)
         p.add_argument("--grid", type=float, default=grid)
         p.add_argument("--polish", type=int, default=300)
@@ -916,6 +1165,10 @@ def main(argv=None) -> int:
         p.add_argument("--overlap", action="store_true")
         p.add_argument("--designed", action="store_true")
         p.add_argument("--evaluations", type=int, default=2000)
+        p.add_argument("--family", default="random",
+                       choices=("random", "nonconvex", "designed", "cluttered", "floor"))
+        p.add_argument("--starts", type=int, default=4)
+        p.add_argument("--generations", type=int, default=300)
     args = parser.parse_args(argv)
     return globals()[f"cmd_{args.command}"](args)
 
