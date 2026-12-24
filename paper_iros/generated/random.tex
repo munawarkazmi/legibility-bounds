@@ -3,18 +3,22 @@
 
 \begin{table}[t]
 \centering
-\caption{Random worlds with tilted obstacles, lattice 0.025. \emph{gap} is bound minus achieved. \emph{search short} is how far the local search fell below a trajectory that exists. No trajectory scored exceeds its bound.}
+\caption{Random worlds, lattice $h = 0.025$. \emph{gap} is bound less achieved. \emph{search short} is how far the three-waypoint local search fell below a trajectory that exists. Non-convex obstacles are unions of overlapping convex polygons.}
 \label{tab:random}
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lrrrrrr}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrrr}
 \toprule
- & & \multicolumn{3}{c}{gap} & \multicolumn{2}{c}{search short} \\
-\cmidrule(lr){3-5}\cmidrule(lr){6-7}
-$c$ & pairs & median & 90\% & max & median & $\ge 0.05$ \\
+ & & & \multicolumn{3}{c}{gap} & \multicolumn{2}{c}{search short} \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-8}
+obstacles & $c$ & worlds & median & 90\% & max & median & $\ge 0.05$ \\
 \midrule
-1.10 & 120 & 0.0251 & 0.0312 & 0.0402 & 0.0034 & 18\% \\
-1.25 & 120 & 0.0160 & 0.0257 & 0.0354 & 0.0066 & 16\% \\
-1.50 & 120 & 0.0122 & 0.0197 & 0.0311 & 0.0065 & 16\% \\
+convex & 1.10 & 120 & 0.0251 & 0.0312 & 0.0402 & 0.0030 & 18\% \\
+ & 1.25 & 120 & 0.0160 & 0.0257 & 0.0354 & 0.0054 & 16\% \\
+ & 1.50 & 120 & 0.0122 & 0.0197 & 0.0311 & 0.0060 & 16\% \\
+\midrule
+non-convex & 1.10 & 20 & 0.0279 & 0.0321 & 0.0338 & 0.0050 & 10\% \\
+ & 1.25 & 20 & 0.0197 & 0.0267 & 0.0306 & 0.0075 & 20\% \\
+ & 1.50 & 20 & 0.0137 & 0.0210 & 0.0282 & 0.0102 & 20\% \\
 \bottomrule
 \end{tabular}
 \end{table}

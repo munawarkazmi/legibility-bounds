@@ -64,9 +64,13 @@ def mechanism(seed=1, ceiling=1.25, grid=0.025):
     )
     for obstacle in scenario.obstacles:
         ax.add_patch(Polygon(obstacle.vertices, closed=True, fc="#8a8a8a", ec=INK, lw=0.5, zorder=3))
-    ax.plot(*zip(*shortest), ls=":", color=INK, lw=1.1, zorder=4, label=f"shortest path, {scorer.legibility(shortest):.3f}")
+    ax.plot(*zip(*shortest), ls=":", color=INK, lw=1.1, zorder=4, label="shortest path")
+    if searched is not None:
+        ax.plot(*zip(*iros_experiments.compass_search.last_points), ls="--", color=INK,
+                lw=1.0, zorder=4, label="local search")
     chain = np.array(found.chain)
-    ax.plot(chain[:, 0], chain[:, 1], ls="-", color=INK, lw=1.4, zorder=5, label=f"witness, {found.legibility:.3f}")
+    ax.plot(chain[:, 0], chain[:, 1], ls="-", color=INK, lw=1.4, zorder=5,
+            label="constructed trajectory")
     ax.plot(*scenario.start, marker="o", ms=4, mfc="white", mec=INK, mew=0.8, zorder=6)
     for goal in scenario.goals:
         true = goal.id == scenario.true_goal
@@ -84,17 +88,18 @@ def mechanism(seed=1, ceiling=1.25, grid=0.025):
     bar.ax.tick_params(labelsize=6, width=0.4, length=2)
     fig.savefig(OUT / "mechanism.pdf", bbox_inches="tight", pad_inches=0.01, dpi=300)
     plt.close(fig)
-    facts = {
-        "MechSeed": seed, "MechCeiling": f"{ceiling:.2f}",
-        "MechShortest": f"{scorer.legibility(shortest):.4f}",
-        "MechSearch": f"{searched:.4f}", "MechWitness": f"{found.legibility:.4f}",
-        "MechBound": f"{bound.bound:.4f}", "MechRetraced": f"{100 * found.retraced_share:.0f}",
-    }
-    (OUT / "mechanism.tex").write_text(
-        "% Written by tools/build_iros_figures.py. Do not edit.\n"
-        + "".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in facts.items()),
-        encoding="utf-8",
-    )
+    # The numbers quoted beside this figure are the records' own and are
+    # written by build_iros_tables.py. What is drawn here must be the same
+    # world at the same budget, and the same trajectory to four places.
+    record = None
+    for path in sorted(RESULTS.glob("random_*.json")):
+        for row in json.loads(path.read_text(encoding="utf-8"))["rows"]:
+            if row["seed"] == seed and row["ceiling"] == ceiling:
+                record = row
+    if record is None or abs(record["bound"] - bound.bound) > 1e-9:
+        raise SystemExit("the figure's world is not the one in the records")
+    if abs(record["planned"] - found.legibility) > 5e-5:
+        raise SystemExit("the figure's trajectory is not the one in the records")
 
 
 def cover(grid=0.2):
@@ -102,22 +107,26 @@ def cover(grid=0.2):
 
     scenario = from_dict({
         "schema_version": 1, "id": "cover", "description": "for a figure",
-        "bounds": {"xmin": 0.0, "ymin": 0.0, "xmax": 4.0, "ymax": 3.0},
-        "start": [0.2, 0.2], "goals": [{"id": "A", "position": [3.8, 2.8]}, {"id": "B", "position": [3.8, 0.2]}],
+        "bounds": {"xmin": 0.0, "ymin": 0.0, "xmax": 4.4, "ymax": 3.0},
+        "start": [0.2, 0.2], "goals": [{"id": "A", "position": [4.2, 2.8]}, {"id": "B", "position": [4.2, 0.2]}],
         "true_goal": "A",
-        "obstacles": [{"id": "o", "vertices": [[0.93, 0.52], [3.31, 1.07], [1.52, 2.61]]}],
+        "obstacles": [
+            {"id": "o", "vertices": [[0.93, 0.52], [3.31, 1.07], [1.52, 2.61]]},
+            {"id": "p", "vertices": [[2.36, 1.33], [3.87, 1.62], [3.71, 2.48], [2.61, 2.57]]},
+        ],
         "keep_out_zones": [], "properties": [],
     })
-    xs = np.arange(0.0, 4.0 + grid, grid)
+    xs = np.arange(0.0, 4.4 + grid, grid)
     ys = np.arange(0.0, 3.0 + grid, grid)
     mx, my = np.meshgrid(xs, ys)
     found = lattice_module.classify_cells(mx, my, scenario.obstacles, grid)
     shade = {lattice_module.CLEAR: "#ffffff", lattice_module.EDGE: "#cfe0f1",
              lattice_module.STAR: "#f3c99a", lattice_module.DEAD: "#9a9a9a",
-             lattice_module.UNCERTIFIED: "#e9a3a3"}
+             lattice_module.PIECES: "#bfe3c0", lattice_module.UNCERTIFIED: "#e9a3a3"}
     hatch = {lattice_module.EDGE: "", lattice_module.STAR: "////", lattice_module.DEAD: "",
-             lattice_module.CLEAR: "", lattice_module.UNCERTIFIED: "xx"}
-    fig, ax = plt.subplots(figsize=(WIDTH, WIDTH * 0.74))
+             lattice_module.CLEAR: "", lattice_module.PIECES: "....",
+             lattice_module.UNCERTIFIED: "xx"}
+    fig, ax = plt.subplots(figsize=(WIDTH, WIDTH * 0.66))
     for r in range(mx.shape[0]):
         for c in range(mx.shape[1]):
             k = int(found.kind[r, c])
@@ -130,16 +139,21 @@ def cover(grid=0.2):
                         color=INK, lw=0.5, zorder=4)
                 ax.plot(found.rep_x[r, c], found.rep_y[r, c], marker="o", ms=1.8,
                         mfc=INK, mec=INK, zorder=5)
-    ax.add_patch(Polygon(scenario.obstacles[0].vertices, closed=True, fc="none", ec=INK, lw=1.0, zorder=3))
+            if k == lattice_module.PIECES:
+                for x, y, _reach in found.pieces[(r, c)]:
+                    ax.plot(x, y, marker="o", ms=1.8, mfc=INK, mec=INK, zorder=5)
+    for obstacle in scenario.obstacles:
+        ax.add_patch(Polygon(obstacle.vertices, closed=True, fc="none", ec=INK, lw=1.0, zorder=3))
     handles = [
-        plt.Rectangle((0, 0), 1, 1, fc=shade[lattice_module.EDGE], ec=PALE, label="edge cell"),
-        plt.Rectangle((0, 0), 1, 1, fc=shade[lattice_module.STAR], ec=PALE, hatch="////", label="corner cell"),
+        plt.Rectangle((0, 0), 1, 1, fc=shade[lattice_module.EDGE], ec=PALE, label="(b) one edge"),
+        plt.Rectangle((0, 0), 1, 1, fc=shade[lattice_module.STAR], ec=PALE, hatch="////", label="(c) a corner"),
+        plt.Rectangle((0, 0), 1, 1, fc=shade[lattice_module.PIECES], ec=PALE, hatch="....", label="(d) in pieces"),
         plt.Rectangle((0, 0), 1, 1, fc=shade[lattice_module.DEAD], ec=PALE, label="no free part"),
-        plt.Line2D([], [], marker="o", ms=2.5, color=INK, lw=0.5, label="representative"),
+        plt.Line2D([], [], marker="o", ms=2.5, color=INK, lw=0.5, label="point used"),
     ]
-    ax.legend(handles=handles, loc="upper right", fontsize=6.5, frameon=True, framealpha=0.95,
-              edgecolor=PALE, borderpad=0.4, handlelength=1.6)
-    ax.set_xlim(0.3, 3.9)
+    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.02), ncol=3,
+              fontsize=6.2, frameon=False, handlelength=1.6, columnspacing=1.2)
+    ax.set_xlim(0.3, 4.3)
     ax.set_ylim(0.1, 2.95)
     ax.set_aspect("equal")
     ax.set_xticks([])
@@ -152,13 +166,14 @@ def panels(grid=0.0125):
     """Three designed worlds, each with its shortest path and its witness."""
     import iros_experiments
 
-    cases = [("wall_choice", 1.5), ("fan_middle", 1.25), ("door_pair", 1.25)]
-    fig, axes = plt.subplots(
-        1, 3, figsize=(7.0, 2.1), gridspec_kw={"width_ratios": [12, 12, 14]}
-    )
+    cases = [("wall_choice", 1.5), ("fan_middle", 1.25), ("cup", 1.25)]
+    fig, axes = plt.subplots(1, 3, figsize=(7.0, 2.05))
     observer = vendored.Observer()
     for ax, (name, ceiling) in zip(axes, cases):
-        scenario = iros_experiments.designed(name)
+        if name == "cup":
+            scenario = iros_experiments.sealed(worlds.cup_world()[0])
+        else:
+            scenario = iros_experiments.designed(name)
         built = lattice_module.build(scenario, observer, grid)
         bound = reachability_bound(scenario, observer, ceiling, grid=grid, built=built)
         found = planned.best(scenario, observer, ceiling, built, polish_evaluations=300)
@@ -170,10 +185,17 @@ def panels(grid=0.0125):
             interpolation="nearest", rasterized=True,
         )
         b = scenario.bounds
-        for obstacle in scenario.obstacles:
-            clipped = [(min(max(x, b.xmin), b.xmax), min(max(y, b.ymin), b.ymax))
-                       for x, y in obstacle.vertices]
-            ax.add_patch(Polygon(clipped, closed=True, fc="#8a8a8a", ec=INK, lw=0.5, zorder=3))
+        # Outlines first and fills over them, so that pieces of one obstacle
+        # that overlap are drawn as the one shape they make.
+        shapes = [
+            [(min(max(x, b.xmin), b.xmax), min(max(y, b.ymin), b.ymax))
+             for x, y in obstacle.vertices]
+            for obstacle in scenario.obstacles
+        ]
+        for shape in shapes:
+            ax.add_patch(Polygon(shape, closed=True, fc="#8a8a8a", ec=INK, lw=1.0, zorder=3))
+        for shape in shapes:
+            ax.add_patch(Polygon(shape, closed=True, fc="#8a8a8a", ec="none", zorder=3.1))
         ax.plot(*zip(*shortest), ls=":", color=INK, lw=1.0, zorder=4)
         chain = np.array(found.chain)
         ax.plot(chain[:, 0], chain[:, 1], ls="-", color=INK, lw=1.3, zorder=5)
@@ -193,10 +215,7 @@ def panels(grid=0.0125):
         ax.set_aspect("equal")
         ax.set_xticks([])
         ax.set_yticks([])
-        ax.set_title(
-            f"{name}, c = {ceiling:.2f}\nachieved {found.legibility:.4f}, bound {bound.bound:.4f}",
-            fontsize=6.8, pad=3, linespacing=1.25,
-        )
+        ax.set_title(f"{name}, c = {ceiling:.2f}", fontsize=6.8, pad=3)
     fig.subplots_adjust(wspace=0.04)
     fig.savefig(OUT / "panels.pdf", bbox_inches="tight", pad_inches=0.01, dpi=300)
     plt.close(fig)
@@ -206,7 +225,20 @@ def gaps():
     rows = []
     for path in sorted(RESULTS.glob("random_*.json")):
         rows.extend(json.loads(path.read_text(encoding="utf-8"))["rows"])
-    fig, axes = plt.subplots(1, 2, figsize=(WIDTH, 1.55), sharey=True)
+    # The same lower ends as the tables: where the larger search found a
+    # better trajectory than the witness, that trajectory is the lower end.
+    larger = {}
+    for path in sorted(RESULTS.glob("budget_*.json")):
+        for r in json.loads(path.read_text(encoding="utf-8"))["rows"]:
+            larger[(r["seed"], r["ceiling"])] = max(
+                v for v in (r["large"], r["large_five"], 0.0) if v is not None
+            )
+    for r in rows:
+        found = larger.get((r["seed"], r["ceiling"]), 0.0)
+        if found > r["achieved"]:
+            r["achieved"] = found
+            r["gap"] = r["bound"] - found
+    fig, axes = plt.subplots(1, 2, figsize=(WIDTH, 1.45), sharey=True)
     styles = {1.1: (":", "c = 1.10"), 1.25: ("--", "c = 1.25"), 1.5: ("-", "c = 1.50")}
     for ceiling, (style, label) in styles.items():
         here = [r for r in rows if r["ceiling"] == ceiling]
@@ -214,8 +246,8 @@ def gaps():
         axes[0].plot(gap, np.arange(1, len(gap) + 1) / len(gap), ls=style, color=INK, lw=1.0, label=label)
         short = np.sort([r["achieved"] - r["search"] for r in here if r["search"] is not None])
         axes[1].plot(short, np.arange(1, len(short) + 1) / len(short), ls=style, color=INK, lw=1.0)
-    axes[0].set_xlabel("bound minus achieved")
-    axes[1].set_xlabel("achieved minus local search")
+    axes[0].set_xlabel("width of the interval")
+    axes[1].set_xlabel("local search short by")
     axes[0].set_ylabel("share of worlds")
     axes[0].set_xlim(0, 0.06)
     axes[0].set_xticks([0, 0.02, 0.04, 0.06])

@@ -3,8 +3,8 @@
 #
 #   make          the anonymous build, paper.pdf
 #   make named    the signed build, paper-named.pdf
-#   make check    fail on undefined references, overfull boxes, Type 3 fonts
-#                 and on more than eight pages
+#   make check    fail on undefined references, overfull boxes, Type 3 fonts,
+#                 more than eight pages, and numbers from a draft build
 
 RECORDS := $(wildcard ../results/iros/*.json)
 
@@ -23,6 +23,7 @@ check: paper.pdf
 	@! grep -n "Overfull \\\\hbox" paper.log || (echo "overfull box"; exit 1)
 	@! pdffonts paper.pdf | grep -q "Type 3" || (echo "Type 3 font"; exit 1)
 	@test `pdfinfo paper.pdf | awk '/Pages/ {print $$2}'` -le 8 || (echo "over eight pages"; exit 1)
+	@! grep -q "DRAFT" generated/numbers.tex || (echo "built from draft numbers"; exit 1)
 	@echo "checks pass"
 
 clean:
