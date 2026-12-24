@@ -15,7 +15,8 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from legibility_bounds import vendored
+from legibility_bounds import lattice as lattice_module
+from legibility_bounds import vendored, worlds
 from legibility_bounds.visibility import visible
 
 GRID = 0.1
@@ -101,3 +102,84 @@ def test_a_world_with_no_obstacles_sees_everything():
     result = visible(mesh_x, mesh_y, scenario.true_goal_position, scenario.obstacles, _exact)
     assert result.visible.all()
     assert not result.uncertain.any()
+
+
+# Every wall above is a rectangle lying along the axes, and for those the
+# corner rule stays exact whatever floating point does. The tests below turn
+# the walls. World 60 is here by name: it is the one in which the fast test
+# hid a corner from a whole wedge of free space until 23 December 2026, and a
+# trajectory measured by the vendored metric then stood above its own bound.
+TILTED = [60, 0, 17, 33]
+
+
+@pytest.mark.parametrize("seed", TILTED)
+def test_the_fast_test_matches_the_exact_one_where_the_walls_are_tilted(seed):
+    scenario, _document = worlds.random_world(seed)
+    assert scenario.obstacles
+    mesh_x, mesh_y = _lattice(scenario, 0.25)
+    for node in _nodes(scenario):
+        fast = visible(mesh_x, mesh_y, node, scenario.obstacles, _exact)
+        slow = np.array([
+            not any(
+                _exact(polygon, (float(x), float(y)), node)
+                for polygon in scenario.obstacles
+            )
+            for x, y in zip(mesh_x.ravel(), mesh_y.ravel())
+        ]).reshape(mesh_x.shape)
+        disagreements = int((fast.visible != slow).sum())
+        assert disagreements == 0, (
+            f"world {seed}: {disagreements} disagreements against node {node}"
+        )
+
+
+@pytest.mark.parametrize("seed", TILTED)
+def test_the_fast_cost_to_go_is_the_vendored_one_where_the_walls_are_tilted(seed):
+    """The distances the lattice and the fast scorer both rest on.
+
+    They share one routine, so comparing them with each other shows nothing.
+    This compares that routine with the vendored geodesic, one call at a time.
+    """
+    scenario, _document = worlds.random_world(seed)
+    targets = [g.position for g in scenario.goals] + [scenario.start]
+    index = vendored.CostToGoIndex(scenario.obstacles, targets)
+    mesh_x, mesh_y = _lattice(scenario, 0.5)
+    free = np.array([
+        not any(o.contains_closed((float(x), float(y))) for o in scenario.obstacles)
+        for x, y in zip(mesh_x.ravel(), mesh_y.ravel())
+    ]).reshape(mesh_x.shape)
+    fast = lattice_module._geodesic_costs(
+        mesh_x, mesh_y, scenario.obstacles, index, targets, targets, None
+    )
+    checked = 0
+    for (row, col), is_free in np.ndenumerate(free):
+        if not is_free:
+            continue
+        point = (float(mesh_x[row, col]), float(mesh_y[row, col]))
+        for target in targets:
+            exact = vendored.geodesic_cost(point, target, scenario.obstacles)
+            assert fast[target][row, col] == pytest.approx(exact, abs=1e-9)
+            checked += 1
+    assert checked > 500
+
+
+def test_a_corner_at_the_far_end_of_a_tilted_edge_is_seen_from_the_open_side():
+    """The defect itself, reduced to one corner and one point."""
+    scenario, _document = worlds.random_world(60)
+    polygon = scenario.obstacles[0]
+    edges = list(polygon.edges())
+    # An edge whose end vertex is not reproduced by adding the edge vector to
+    # its start vertex: the case floating point gets wrong by one last place.
+    slipped = [
+        end for start, end in edges
+        if (start[0] + (end[0] - start[0]), start[1] + (end[1] - start[1])) != end
+    ]
+    assert slipped, "world 60 is supposed to have such an edge"
+    point = (5.0, 2.0)
+    for corner in slipped:
+        expected = not _exact(polygon, point, corner)
+        found = visible(
+            np.array([[point[0]]]), np.array([[point[1]]]), corner,
+            scenario.obstacles, _exact,
+        ).visible[0, 0]
+        assert found == expected
+    assert any(not _exact(polygon, point, corner) for corner in slipped)

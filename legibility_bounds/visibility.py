@@ -69,14 +69,26 @@ def _enters_interior(px, py, node, polygon):
     # Python floats, not numpy scalars: the vendored predicate branches on
     # comparisons and returns an int built from them, and numpy booleans do
     # not support the subtraction it uses to make a sign.
+    #
+    # It is asked about the edge's own two vertices and never about the start
+    # vertex plus the edge vector. Those are the same point on paper and not
+    # in floating point: v + (w - v) can miss w by one unit in the last place,
+    # and then a node sitting exactly on the end of an edge is reported a
+    # hair off its line. The corner rule below needs both edges at the node,
+    # and with one of them missing it called a point blocked as soon as it
+    # was inside the other edge's half plane, which hid the corner from a
+    # whole wedge of free space. Axis-aligned walls never showed it, because
+    # their edges keep one coordinate fixed and the test stays exact; a
+    # tilted obstacle showed it at once. Until 23 December 2026 this line
+    # used the reconstructed end point.
     side_b = np.array(
         [
             orientation(
-                (float(v[i][0]), float(v[i][1])),
-                (float(v[i][0] + e[i][0]), float(v[i][1] + e[i][1])),
+                (float(start[0]), float(start[1])),
+                (float(end[0]), float(end[1])),
                 (bx, by),
             )
-            for i in range(n_edges)
+            for start, end in polygon.edges()
         ],
         dtype=int,
     )
