@@ -21,6 +21,9 @@
 \newcommand{\dist}{d}
 \newcommand{\Leg}{\mathrm{Leg}}
 \newcommand{\world}[1]{\emph{#1}}
+% A formula in a sentence is never broken after a relation sign: a line that
+% ends in "N <=" with the other side on the next line reads as a misprint.
+\relpenalty=10000
 
 \begin{document}
 
@@ -219,11 +222,11 @@ the goal, and $-\infty$ if there is no such point.
 
 \begin{theorem}
 \label{thm:bound}
-Let $\bar N = \lceil c\, C_A(S) / \Delta \rceil$, and set $\delta_N = \Delta$
-for $N < \bar N$ and $\delta_{\bar N} = c\, C_A(S) / \bar N$. Every admissible
+Let $\overline{N} = \lceil c\, C_A(S) / \Delta \rceil$, and set $\delta_N = \Delta$
+for $N < \overline{N}$ and $\delta_{\overline{N}} = c\, C_A(S) / \overline{N}$. Every admissible
 trajectory satisfies
 \begin{equation}
-\Leg(\xi) \le \max_{N \le \bar N}\ \frac{2}{N + 1} \Big( b(S) +
+\Leg(\xi) \le \max_{N \le \overline{N}}\ \frac{2}{N + 1} \Big( b(S) +
   \sum_{i=1}^{N-1} \big( 1 - \tfrac{i}{N} \big) M_{\delta_N}(i, N - i) \Big),
 \label{eq:bound}
 \end{equation}
@@ -231,9 +234,9 @@ the maximum being over those $N$ for which every term is finite.
 \end{theorem}
 
 \begin{proof}
-Let $\xi$ be admissible with sample count $N$. Then $N \le \bar N$, and its step
-$L / N$ is at most $\delta_N$: by the definition of $N$ if $N < \bar N$, and by
-the budget if $N = \bar N$. The arc from $S$ to $x_i$ has length $i L / N$ and
+Let $\xi$ be admissible with sample count $N$. Then $N \le \overline{N}$, and its step
+$L / N$ is at most $\delta_N$: by the definition of $N$ if $N < \overline{N}$, and by
+the budget if $N = \overline{N}$. The arc from $S$ to $x_i$ has length $i L / N$ and
 is at least $\dist(S, x_i)$, and likewise from $x_i$ onwards, so
 $b(x_i) \le M_{\delta_N}(i, N - i)$. The first sample is $S$, the last carries
 no weight, and the weights sum to $(N + 1) / 2$.
@@ -367,7 +370,7 @@ Each kept cell has a smallest $i$ and a smallest $j$ at which it is admitted,
 obtained by rounding its two distance bounds up to whole steps. The table is
 the largest cell bound at each such pair followed by a running maximum along
 both axes, and each sample count reads one anti-diagonal. With $n$ cells the
-cost beyond the geometry is $O(n \log n + \bar N^2)$. The geometry is one
+cost beyond the geometry is $O(n \log n + \overline{N}^2)$. The geometry is one
 visibility sweep of the lattice per obstacle vertex, in floating point, with
 every near-degenerate decision referred to an exact rational predicate. A
 representative on an obstacle edge is moved $10^{-6}$ off it into free space,
