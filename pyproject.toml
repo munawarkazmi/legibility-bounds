@@ -11,6 +11,10 @@ dev = ["pytest>=8"]
 # tests/ imports it, so a checkout that never builds the paper does not need
 # it either.
 figures = ["matplotlib>=3.8"]
+# Only `tools/iros_experiments.py strong`, `cluttered` and `floor` need this:
+# the CMA-ES the bound is compared with. The tests that use it are skipped
+# where it is not installed.
+experiments = ["cma>=4"]
 
 # Named explicitly rather than discovered. vendor/ holds the submodule, which
 # is a checkout of another project and not a package of this one.
