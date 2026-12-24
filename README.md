@@ -4,6 +4,12 @@
 <a href="https://munawarkazmi.com/projects/legibility-bounds.html#watch"><img src="https://raw.githubusercontent.com/munawarkazmi/munawarkazmi/main/assets/link-film.svg" height="42" alt="Watch the film"></a>
 <a href="https://munawarkazmi.com/projects/legibility-bounds-guide.html"><img src="https://raw.githubusercontent.com/munawarkazmi/munawarkazmi/main/assets/link-guide.svg" height="42" alt="Read the plain-language guide"></a>
 
+> **December 2026.** The bound and its proof were corrected and extended
+> after an audit on worlds with tilted obstacles. The current results are under
+> `results/iros/` and the current paper under `paper_iros/`. The figures and
+> numbers below are still the August 2026 ones and are being brought up to
+> date. `STATUS.md` records what changed and why.
+
 **Certified two-sided bounds on how legible a robot trajectory can be, under a
 budget on how much path it may spend.**
 

@@ -4,6 +4,113 @@ A living document, written as the work happens. Every tick below is
 verifiable from this repository; nothing is marked done that cannot be
 inspected.
 
+## What changed on 23 December 2026, and why
+
+RA-L returned the August draft without review on 18 September, on scope: one
+restricted setting, eight scenarios, four ceilings, one observer. Before
+sending it anywhere else the argument and the code were audited end to end
+against worlds the suite does not contain. Five things were wrong, two of them
+in the proof and one in the geometry code, and all five were invisible on the
+committed suite for the same reason: every wall in it is a rectangle lying
+along lattice lines.
+
+**The cover was incomplete.** `lattice.build` kept a cell only if its lattice
+point was free. That is complete when walls lie along lattice lines and
+incomplete otherwise: a trajectory hugging a tilted wall passes through cells
+whose centres are inside it, and the bound never looked at them. So the
+statement "no trajectory exceeds this" was not proved for a general convex
+polygon. `lattice.CellCover` now keeps every cell with a free part and gives
+each a representative point that sees all of it: the lattice point, the foot
+of its perpendicular on the one edge that cuts the cell, or the obstacle
+corner. `tests/test_cover.py` probes thousands of free points beside tilted
+walls against the vendored exact geodesic.
+
+**The corner constant is gone.** A corner cell used to be bounded from its
+centre by a wrapping argument, `D <= (3 + pi) r`, loose by a factor of six and
+written up at length. Bounded from the corner instead, the cell is star
+shaped and `D` is the distance to its furthest corner, at most `2 r`, with a
+three-line proof. The same argument covers a cell that a sharp corner passes
+clean through, which the old precondition refused. `tools/detour_slack.py`
+and `tools/detour_lower_bound.py` are retired with the constant they measured.
+The August draft also stated the constant as `(3 + 2 pi)` in Section IV and
+`(3 + pi)` in Section VI.
+
+**Only the longest trajectory was bounded.** The bound was evaluated at the
+largest admissible length, on the grounds that the reachable set grows with
+length. It does, at a fixed fraction of the way along. A shorter trajectory is
+sampled at different fractions under different weights, so it was not covered.
+`reachability_bound` now takes the maximum over every sample count, all read
+from one table.
+
+**A trajectory could leave the world, or squeeze past a wall.** The vendored
+metric does not check the bounds, and the lattice covers only the bounds.
+`scoring.Scorer.admissible` now refuses a trajectory that leaves them. And in
+`door_pair` and `narrow_gap` a wall is drawn exactly to the world's edge, which
+under open obstacles leaves a passage of zero width along that edge. The lower
+ends recorded in August for `door_pair` at 1.25 and 1.50 and for `narrow_gap`
+at 1.50 ran through it: the witness went along `y = 10`, between the wall and
+the edge of the world. `scoring.sealed` continues such walls beyond the edge.
+With that passage closed the bounds in those worlds fall sharply, because the
+bound had been allowing for it too.
+
+**The fast visibility test hid corners of tilted obstacles.** This one is a
+defect in code, not in the argument, and it is the most serious of the five.
+`visibility._enters_interior` decides the special case of a node that sits on
+an obstacle corner from the two edges meeting there, and it found those edges
+by asking an exact predicate whether the node lies on each edge's line. It
+asked about the edge's start vertex and the start vertex plus the edge vector,
+and in floating point `v + (w - v)` can miss `w` by one unit in the last
+place. When it did, the edge ending at the corner went unrecognised, and every
+point inside the other edge's half plane was called blocked, which hid the
+corner from a whole wedge of free space. Cost-to-go was then too large there,
+the belief field was wrong on both sides of the comparison, and reachable
+cells were ruled out. A wall along the axes keeps one coordinate fixed, the
+test stays exact, and none of the eight committed worlds has a tilted edge, so
+no committed number is touched. Of the first 120 random worlds, 11 had wrong
+distances somewhere, by up to 5.5 units. It was found because a witness in
+random world 60, measured by the vendored metric, stood 0.09 above its own
+bound. The predicate is now asked about the edge's two vertices.
+`tests/test_visibility.py` compares the fast test and the fast cost-to-go
+with the vendored exact ones in tilted worlds, world 60 among them, and those
+tests fail on the old line.
+
+The lesson is recorded because it nearly went unseen. The lattice and the fast
+scorer take their distances from the same routine, so every check of one
+against the other passed with the routine wrong. Only a measurement that
+shares nothing with the bound can see such an error. So
+`tools/iros_experiments.py audit` now measures trajectories nobody optimised
+with the vendored metric in every random world and compares each with the
+bound and with the fast scorer, and the paper counts only trajectories
+measured that way as evidence of soundness.
+
+How much the first and third were worth, measured rather than argued
+(`tools/iros_experiments.py ablate`): on random worlds, dropping the cells
+whose centres are inside an obstacle changes the computed value by less than a
+thousandth, and looking only at the longest sample count by less than that.
+A neighbouring cell nearly always admits the same belief. So the August
+numbers were not materially wrong. The August proof was.
+
+**The lower end was the weak end.** The widest interval in the August draft,
+0.0567 in `fan_middle`, was not looseness in the bound. The metric sees a
+trajectory only at its samples, so any chain of points a step apart is
+realised exactly by a trajectory that retraces to spend the arc left over
+(`planned.py`). And the objective is normalised by the trajectory's own
+length, so reaching the goal early and spending the budget beside it scores
+above arriving late. The straight line in `fan_middle` scores 0.4343; the same
+line retimed scores 0.4868 at ceiling 1.25, against a bound of 0.4909. The
+search had been reporting its parametrisation.
+
+**What was added.** Random worlds with tilted polygons (`worlds.py`), a fast
+scorer held equal to the vendored metric (`scoring.py`), the planned witness
+(`planned.py`), and one driver for every experiment in the conference paper
+(`tools/iros_experiments.py`), writing to `results/iros/`. The paper is in
+`paper_iros/` and types no number by hand.
+
+**What has not been brought up to date.** The README's generated blocks, the
+plain-language guide and the August draft under `paper/` still carry the
+August numbers and the retired constant. They are consistent with the records
+they were built from, which are still committed, and they are out of date.
+
 ## Current status
 
 - [x] The geometry is vendored rather than copied. `legible-motion-bench` is
