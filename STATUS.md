@@ -111,6 +111,179 @@ plain-language guide and the August draft under `paper/` still carry the
 August numbers and the retired constant. They are consistent with the records
 they were built from, which are still committed, and they are out of date.
 
+## What changed on 24 December 2026, and why
+
+A reviewer's reading of the conference draft found overclaims, unexplained
+subsets and two things that were wrong. This is what was done about each.
+
+**The cover now has a last case, and obstacles need not be convex.** A cell
+that none of the three arguments settled used to fall to the fallback: a
+belief of one. Three such cells in one random world were enough to widen its
+interval at a budget of 1.25 from 0.030 to 0.138. The cell's square is now cut along the edge lines of the polygons
+that meet it into convex pieces of free space, each piece is bounded from its
+own centroid, which sees all of it, and the cell takes the worst of its
+pieces. `lattice.free_pieces` does the cutting and `CellCover` says what each
+kind of cell is. That settles a cell at a reflex corner of a non-convex
+obstacle given as convex polygons that overlap, a cell in a passage narrower
+than itself, and a cell holding a corner of one polygon beside another. A
+corner of one polygon buried inside another is no longer a node of the
+visibility sweep, since nothing sees it. What still falls to the fallback is a
+cell met by two polygons that touch without overlapping, because the line they
+share is free and has no width; `lattice.touching_pairs` finds those.
+
+The draft's scope paragraph had said that pieces of a non-convex obstacle
+which touch are covered by the fallback and that this is sound and weak. It
+was worse than weak: two pieces sharing an edge leave a passage of no width
+between them, and the observer's distances would run through the obstacle.
+Pieces have to overlap, and the paper now says so.
+
+None of this moves an earlier number. The bounds of the eight designed
+worlds, both keep-out worlds and a sample of the random ones were recomputed
+with the new code and agree with the committed records exactly.
+
+**Seven designed worlds, not eight.** `keep_out_shortcut` is `open_pair` with
+a zone added, and without the zone respected it is the same problem, so the
+two rows of the old table were one result printed twice. It now appears only
+where its zone matters. The eighth designed world is new: `cup`, a non-convex
+obstacle with the true goal inside it, in `legibility_bounds/worlds.py`.
+
+**One lower end per world.** Two tables had given the same world two slightly
+different lower ends, because two runs had each found their own trajectory.
+`tools/build_iros_tables.py` now takes the best trajectory any run found for a
+world, budget and observer, and uses it in every table.
+
+**Subsets are gone or explained.** The observer sweep and the ablation now
+cover every random world with convex obstacles. The lattice table keeps its
+three worlds and says why those three.
+
+**New runs.** `tools/iros_experiments.py` gained `observers` in slices,
+`spacing` (both ends at three sample spacings), `budget` (the local search
+with ten times the evaluations, and with five waypoints), `cup`, `nonconvex`
+(random worlds whose polygons overlap) and `audit --overlap`.
+
+**The local search had been run too small.** It was given 300 evaluations on
+the random worlds and 500 on the designed ones, where the package it comes
+from defaults to 2000, and most of those runs used every evaluation they had.
+`tools/iros_experiments.py baseline` reruns it at the default everywhere, and
+the tables take the better of the two runs as what the local search found. At
+that size no run reaches its limit. One claim of the earlier draft did not
+survive: that in `fan_middle` a search over shapes returns only the straight
+line. With enough evaluations it finds most of what the witness finds there,
+and the sentence is gone. The share of random cases in which the search falls
+at least 0.05 short did not move.
+
+**The paper's claims were tightened.** It no longer says the question becomes
+decidable, since an interval that straddles a threshold decides nothing. It
+says the objective is the sampled form and that the spacing is part of the
+problem. It says a retracing trajectory attains every score, not that the best
+trajectory must retrace, and reports how much the witnesses do retrace. It
+says the keep-out price has two sides only where a safe trajectory was found.
+It names the search it compares against for what it is. And it states the
+setting once, in one paragraph: a point robot, a known planar map, polygonal
+obstacles, fixed goals, an observer model not validated against people.
+
+**A second reading the same day found six more things, all of them right.**
+A share in the random-world table was 2 of 19 and printed as 11 per cent,
+because a world where the search returned nothing had been left out of the
+share; such a run is now credited with the shortest path, as the designed
+worlds always were. In `cup` the draft said the search does not find the
+legible route. The truth is plainer: a path round that obstacle turns at four
+corners and three waypoints cannot represent one, so there the search is now
+given five (`cupfive`). Every observer setting had a uniform prior, so there is
+now one that does not (`prior`). The paper says how the search is defined, how
+many of its runs reached their limit, which worlds the larger search was rerun
+on, and that the 120 random worlds are the convex ones.
+
+One point in that reading was wrong in its geometry and right in its worry. It
+said the visibility graph of a union needs a node wherever two pieces cross.
+It does not: the union has a reflex corner there, and no shortest path turns
+at one. But the bound and the reference metric share that graph, so a mistake
+in how it is built would cancel between them like the visibility defect did.
+`tests/test_scoring.py` now compares the vendored distances round non-convex
+obstacles with a separate router that shares no code with it and is given the
+crossing points as extra nodes. They agree.
+
+**A last full reading of the paper against its records, the same day.** It
+found things no outside reader had, because they could only be seen from the
+records.
+
+`results/iros/safety.json` did not come from the code as it stands. It had
+been written a few minutes before the lower end's construction last changed,
+and was never rerun. Its bounds were right and its lower ends were valid, since
+any measured trajectory is a valid lower end, but running the command again
+gave slightly better ones. It has been rerun. Every other record was then
+tested the same way: the designed worlds in full, and a sample of the random
+worlds, the keep-out worlds, the cup, the observer sweep and the skewed prior.
+All of those came back identical to the last digit.
+
+A trajectory that keeps out of a zone is admissible without the zone, so a
+safe lower end is a free one too. The builder now offers it as one, and in
+`pillar_aisle` at two budgets it is the best free trajectory known. The
+record says which of the two ways of looking found each lower end, so the
+count of rows the witness supplies is still read from records.
+
+Printed figures now round outward: a lower end down, a bound up. A difference
+printed beside two figures is the difference of those figures. Before, the
+price of a zone could be printed a ten-thousandth above what the record
+certifies, and a gap in the text could differ from the gap a reader gets by
+subtracting two columns of the table beside it.
+
+Five sentences said more than the records do, or something other than what
+was run, and have been corrected.
+- The median gap was said to stay below a figure "in every setting" that was
+  computed over eight settings, and the ninth, the skewed prior, is above it.
+- The count of measured trajectories was called a count "across all
+  experiments". It is the count in the random worlds.
+- The straight-line observer was said to be run on the eight designed worlds.
+  It is run on the five that have obstacles, since elsewhere it is the
+  geodesic observer.
+- Worlds were said to be 12 by 10. Two of the designed ones are 14 by 10.
+- The gap was said to level off as the lattice is refined. It converges at
+  first order, each halving removing about half of what the last did, and the
+  paper now says that and gives the last step.
+
+In the designed worlds the best route is refined by a short local search over
+its corners before it is measured. The paper did not say so and now does.
+
+Case (d) of the cover lemma claimed slightly too much as stated. A part of
+zero area was said to lie in the others, which fails for a cell whose side
+lies along an obstacle's edge, and at a point where three overlapping pieces
+meet. The code never relied on it: it cuts a square slightly larger than the
+cell and drops only what has no area. The lemma now says what the code does.
+
+The first figure had drifted above the abstract when it was made smaller. It
+is now declared where it cannot fit there.
+
+**Three last checks from a reader, all taken.** The test of the shared
+visibility graph is now also a record, `graphcheck`: in the cup and all 20
+random worlds with non-convex obstacles, a router that shares no code with the
+vendored graph is built with and without a node wherever two pieces cross, and
+its distances are compared with the vendored ones between every two of the
+start, the goals, every corner of the obstacles' outline, every crossing point
+and ten random free points. The paper gives the count and the sign of the
+difference. The router's paths clear the real obstacles, so it can never be
+shorter than the true distance, and it is not: it is longer by a few
+hundred-thousandths at most, which is what turning a few millionths wide of
+each corner costs. The builder refuses to run if the router ever comes out
+shorter, since that would mean the shared graph had missed a way through.
+The first version of this record silently skipped every pair that involved a
+crossing point, because those points were passed to the exact predicates as
+numpy numbers and the error was caught as if the points were walled in. The
+count of violations gave it away. Only the vendored geometry error is caught
+now. The paper now says how
+the local search is started: how the shortest path becomes three waypoints,
+the scale of the shifts and perturbations, the first step, that there are ten
+starts, and that the four refined are the most legible admissible ones. And the count
+of its runs was four too many. The world that is `open_pair` under a second
+name had been searched twice and counted twice. The count is now one run for
+each row of the two tables, with the five-waypoint run in the cup, and the
+builder refuses any other total.
+
+The number builder now refuses to run if the paper quotes a number that no
+record supplies, and `tests/test_worlds.py` fingerprints the seeded worlds so
+that a change to a generator cannot leave the records describing worlds that
+no longer exist.
+
 ## Current status
 
 - [x] The geometry is vendored rather than copied. `legible-motion-bench` is
