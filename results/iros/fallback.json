@@ -1,0 +1,140 @@
+{
+ "geometry_commit": "a376ab28ce6cccc7a5af75fe64c06e60dd197db6",
+ "observer": "geodesic_beta1",
+ "grid": 0.0125,
+ "rows": [
+  {
+   "scenario": "keep_out_shortcut",
+   "free_uncertified_cells": 0,
+   "safe_uncertified_cells": 0
+  },
+  {
+   "scenario": "pillar_aisle",
+   "free_uncertified_cells": 0,
+   "safe_uncertified_cells": 161
+  }
+ ],
+ "random_grid": 0.025,
+ "random_rows": [
+  {
+   "scenario": "zone_000",
+   "seed": 0,
+   "free_uncertified_cells": 0,
+   "safe_uncertified_cells": 0
+  },
+  {
+   "scenario": "zone_001",
+   "seed": 1,
+   "free_uncertified_cells": 0,
+   "safe_uncertified_cells": 0
+  },
+  {
+   "scenario": "zone_002",
+   "seed": 2,
+   "free_uncertified_cells": 0,
+   "safe_uncertified_cells": 0
+  },
+  {
+   "scenario": "zone_003",
+   "seed": 3,
+   "free_uncertified_cells": 0,
+   "safe_uncertified_cells": 0
+  },
+  {
+   "scenario": "zone_004",
+   "seed": 4,
+   "free_uncertified_cells": 0,
+   "safe_uncertified_cells": 0
+  },
+  {
+   "scenario": "zone_005",
+   "seed": 5,
+   "free_uncertified_cells": 0,
+   "safe_uncertified_cells": 0
+  },
+  {
+   "scenario": "zone_006",
+   "seed": 6,
+   "free_uncertified_cells": 0,
+   "safe_uncertified_cells": 0
+  },
+  {
+   "scenario": "zone_007",
+   "seed": 7,
+   "free_uncertified_cells": 0,
+   "safe_uncertified_cells": 0
+  },
+  {
+   "scenario": "zone_008",
+   "seed": 8,
+   "free_uncertified_cells": 0,
+   "safe_uncertified_cells": 0
+  },
+  {
+   "scenario": "zone_009",
+   "seed": 9,
+   "free_uncertified_cells": 0,
+   "safe_uncertified_cells": 0
+  },
+  {
+   "scenario": "zone_010",
+   "seed": 10,
+   "free_uncertified_cells": 0,
+   "safe_uncertified_cells": 0
+  },
+  {
+   "scenario": "zone_011",
+   "seed": 11,
+   "free_uncertified_cells": 0,
+   "safe_uncertified_cells": 0
+  },
+  {
+   "scenario": "zone_012",
+   "seed": 12,
+   "free_uncertified_cells": 0,
+   "safe_uncertified_cells": 0
+  },
+  {
+   "scenario": "zone_013",
+   "seed": 13,
+   "free_uncertified_cells": 0,
+   "safe_uncertified_cells": 0
+  },
+  {
+   "scenario": "zone_014",
+   "seed": 14,
+   "free_uncertified_cells": 0,
+   "safe_uncertified_cells": 0
+  },
+  {
+   "scenario": "zone_015",
+   "seed": 15,
+   "free_uncertified_cells": 0,
+   "safe_uncertified_cells": 0
+  },
+  {
+   "scenario": "zone_016",
+   "seed": 16,
+   "free_uncertified_cells": 0,
+   "safe_uncertified_cells": 0
+  },
+  {
+   "scenario": "zone_017",
+   "seed": 17,
+   "free_uncertified_cells": 0,
+   "safe_uncertified_cells": 0
+  },
+  {
+   "scenario": "zone_018",
+   "seed": 18,
+   "free_uncertified_cells": 0,
+   "safe_uncertified_cells": 0
+  },
+  {
+   "scenario": "zone_019",
+   "seed": 19,
+   "free_uncertified_cells": 0,
+   "safe_uncertified_cells": 0
+  }
+ ]
+}

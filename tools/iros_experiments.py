@@ -225,6 +225,48 @@ def cmd_safety(args):
     return 1 if broken else 0
 
 
+def cmd_fallback(args):
+    """How many cells of each keep-out world take the bounds that need no representative.
+
+    With the zones left open there are none, as the records of the designed
+    worlds already say. With the zones closed to the robot, a cell that meets
+    a zone and an obstacle where the two touch has no point that represents
+    it, and this counts those cells.
+    """
+    observer = vendored.Observer()
+    rows = []
+    for name in sorted(p.stem for p in vendored.SCENARIO_DIR.glob("*.json")):
+        scenario = designed(name)
+        if not scenario.keep_out_zones:
+            continue
+        free_built = lattice_module.build(scenario, observer, args.grid)
+        safe_built = lattice_module.build(scenario, observer, args.grid, respect_keep_out=True)
+        rows.append({
+            "scenario": scenario.id,
+            "free_uncertified_cells": int(free_built.uncertified_cells),
+            "safe_uncertified_cells": int(safe_built.uncertified_cells),
+        })
+        print(rows[-1], flush=True)
+    # The random worlds with a zone, at their own lattice.
+    first, last = (int(v) for v in args.seeds.split(":"))
+    random_rows = []
+    for seed in range(first, last):
+        scenario, _document = worlds.random_world(seed, keep_out=True)
+        free_built = lattice_module.build(scenario, observer, args.random_grid)
+        safe_built = lattice_module.build(scenario, observer, args.random_grid, respect_keep_out=True)
+        random_rows.append({
+            "scenario": scenario.id, "seed": seed,
+            "free_uncertified_cells": int(free_built.uncertified_cells),
+            "safe_uncertified_cells": int(safe_built.uncertified_cells),
+        })
+        print(random_rows[-1], flush=True)
+    write("fallback.json", {
+        "observer": observer.name, "grid": args.grid, "rows": rows,
+        "random_grid": args.random_grid, "random_rows": random_rows,
+    })
+    return 0
+
+
 def _price_row(scenario, observer, ceiling, grid, free_built, safe_built, before, polish):
     free_bound = reachability_bound(scenario, observer, ceiling, grid=grid, built=free_built)
     try:
@@ -945,6 +987,113 @@ def cmd_strong(args):
     return 1 if any(r["worst_margin"] < 0 for r in rows) else 0
 
 
+def cmd_sameroutes(args):
+    """Gradient ascent from every route CMA-ES starts from, and what each optimiser costs.
+
+    The gradient method starts from the shortest path and CMA-ES from up to
+    four routes on different sides of the obstacles, so a shortfall of the
+    first against the second could come from where it starts and not from how
+    it searches. Here gradient ascent is run from each of those routes, and
+    every result is checked with exact predicates and measured by the vendored
+    metric.
+
+    Both optimisers are also timed apart. Each is run as the earlier record
+    ran it, with the seeds that record used, and what it returns must be what
+    is on record to the last digit before its time is kept. The seeds follow a
+    world's place in the run, so the worlds must be given in the same batches.
+    """
+    from legibility_bounds import baselines
+
+    observer = vendored.Observer()
+    bounds = _recorded_bounds()
+    first, last = (int(v) for v in args.seeds.split(":"))
+    records = Path(__file__).resolve().parents[1] / "results" / "iros"
+    earlier = records / f"strong_{args.family}_{first:03d}_{last:03d}.json"
+    if not earlier.is_file():
+        raise SystemExit(f"no earlier record for this batch: {earlier.name}")
+    earlier = json.loads(earlier.read_text(encoding="utf-8"))
+    if (earlier["evolve_generations"], earlier["evolve_starts_at_most"]) != (args.generations, args.starts):
+        raise SystemExit("the earlier record was made with other settings")
+    recorded = {(r["scenario"], r["ceiling"]): r for r in earlier["rows"]}
+    draw = {"random": worlds.random_world, "nonconvex": worlds.overlapping_world}[args.family]
+    cases = [draw(seed)[0] for seed in range(first, last)]
+    rows = []
+    for number, scenario in enumerate(cases):
+        scorer = Scorer(scenario, observer)
+        started = time.perf_counter()
+        field = baselines.Field(scorer)
+        field_seconds = time.perf_counter() - started
+        for ceiling in RANDOM_CEILINGS:
+            arena = baselines.Arena(scenario, observer, ceiling, scorer=scorer, field=field)
+            bound = bounds[(scenario.id, ceiling)]
+            before = recorded[(scenario.id, ceiling)]
+
+            def measured(line):
+                points = baselines.tidy(line)
+                if not scorer.admissible(points, ceiling):
+                    return None
+                return vendored.metrics.evaluate(scenario, observer, points).legibility
+
+            started = time.perf_counter()
+            climbed = baselines.climb(arena)
+            climb_seconds = time.perf_counter() - started
+            started = time.perf_counter()
+            routes = baselines.starts(arena, most=args.starts)
+            routes_seconds = time.perf_counter() - started
+            started = time.perf_counter()
+            evolved = [
+                baselines.evolve(arena, route, generations=args.generations,
+                                 seed=1000 * number + 10 * n)
+                for n, route in enumerate(routes)
+            ]
+            evolve_seconds = time.perf_counter() - started
+            top = max(evolved, key=lambda found: found[0])
+            again = {"climb": measured(climbed[1]), "evolve": measured(top[1])}
+            for name, value in again.items():
+                if value is None or before[name] is None or abs(value - before[name]) > 1e-12:
+                    raise SystemExit(
+                        f"{scenario.id} {ceiling:.2f}: {name} came back as {value}, "
+                        f"and the record has {before[name]}"
+                    )
+            # The first route is the shortest path, which is the run just made.
+            started = time.perf_counter()
+            others = [baselines.climb(arena, route=route) for route in routes[1:]]
+            others_seconds = time.perf_counter() - started
+            from_routes = [again["climb"]] + [measured(found[1]) for found in others]
+            lines = [climbed[1]] + [found[1] for found in others]
+            kept = [(v, n) for n, v in enumerate(from_routes) if v is not None]
+            best, which = max(kept)
+            row = {
+                "scenario": scenario.id, "seed": first + number, "ceiling": ceiling, "bound": bound,
+                "routes": len(routes), "field_seconds": field_seconds,
+                "routes_seconds": routes_seconds,
+                "climb": again["climb"], "climb_seconds": climb_seconds,
+                "climb_evaluations": climbed[2],
+                "evolve": again["evolve"], "evolve_seconds": evolve_seconds,
+                "evolve_evaluations": sum(found[2] for found in evolved),
+                "climb_from_routes": from_routes, "climb_routes": best,
+                "climb_routes_from": which,
+                "climb_routes_doubles_back": bool(arena.doubles_back(lines[which][None])[0]),
+                "climb_routes_seconds": climb_seconds + others_seconds,
+                "climb_routes_evaluations": climbed[2] + sum(found[2] for found in others),
+                "measured": sum(v is not None for v in from_routes[1:]),
+                "refused": sum(v is None for v in from_routes[1:]),
+                "worst_margin": bound - max(best, again["evolve"]),
+            }
+            rows.append(row)
+            print(f"{scenario.id} {ceiling:.2f} climb {row['climb']:.4f} in {climb_seconds:.1f}s, "
+                  f"from {len(routes)} routes {best:.4f} (route {which}), evolve "
+                  f"{row['evolve']:.4f} in {evolve_seconds:.1f}s, bound {bound:.4f}", flush=True)
+        write(f"sameroutes_{args.family}_{first:03d}_{last:03d}.json", {
+            "observer": observer.name, "family": args.family,
+            "climb_waypoints": 16, "evolve_waypoints": 8, "evolve_population": 16,
+            "evolve_generations": args.generations, "evolve_starts_at_most": args.starts,
+            "field_grid": field.grid, "rows": rows,
+            "violations": sum(1 for r in rows if r["worst_margin"] < 0),
+        })
+    return 1 if any(r["worst_margin"] < 0 for r in rows) else 0
+
+
 def cmd_spacing(args):
     """Both ends of the interval at other sample spacings.
 
@@ -1148,7 +1297,9 @@ def main(argv=None) -> int:
                        ("ablate", 0.025), ("audit", 0.025), ("spacing", 0.0125),
                        ("budget", 0.025), ("nonconvex", 0.025), ("cup", 0.0125),
                        ("baseline", 0.0), ("prior", 0.025), ("cupfive", 0.0),
-                       ("graphcheck", 0.0), ("strong", 0.0), ("cluttered", 0.025),
+                       ("graphcheck", 0.0), ("strong", 0.0), ("sameroutes", 0.0),
+                       ("fallback", 0.0125),
+                       ("cluttered", 0.025),
                        ("floor", 0.025)):
         p = sub.add_parser(name)
         p.add_argument("--grid", type=float, default=grid)
@@ -1169,6 +1320,7 @@ def main(argv=None) -> int:
                        choices=("random", "nonconvex", "designed", "cluttered", "floor"))
         p.add_argument("--starts", type=int, default=4)
         p.add_argument("--generations", type=int, default=300)
+        p.add_argument("--random-grid", type=float, default=0.025)
     args = parser.parse_args(argv)
     return globals()[f"cmd_{args.command}"](args)
 
