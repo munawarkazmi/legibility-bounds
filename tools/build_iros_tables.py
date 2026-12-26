@@ -246,6 +246,8 @@ def main() -> int:
             parts = [v for v in (r[f"{kind}_planned"], r[f"{kind}_search"]) if v]
             if (max(parts) if parts else None) != (r[f"{kind}_achieved"] or None):
                 raise SystemExit(f"{r['scenario']}: a lower end that neither search explains")
+        if (r["safe_search"] or 0.0) > (r["safe_planned"] or 0.0):
+            raise SystemExit("the paper says the local search supplies no lower end")
     for r in rows:
         key = (SAME_AS.get(r["scenario"], r["scenario"]), r["ceiling"])
         r["achieved"], r["source"] = best_free[key], best_from[key]
@@ -740,13 +742,12 @@ r"\emph{sp} is the legibility of the shortest path. The obstacle in \emph{cup} "
     lines = [
         r"\begin{table*}[t]", r"\centering",
         r"\caption{Random worlds, lattice $h = " + f"{grid:g}" + r"$. \emph{gap} is the "
-        r"bound less the best trajectory found. The next six columns give the share of "
-        r"cases in which each search is certified within 0.03 of the optimum, and in "
-        r"which it falls at least 0.05 below a trajectory that exists: the three-waypoint "
-        r"local search, the gradient method and CMA-ES. The last three concern doubling "
-        r"back: the share of cases in which CMA-ES returns a trajectory that does, and "
-        r"the gap from the bound to the best trajectory found that does not. Non-convex "
-        r"obstacles are unions of overlapping convex polygons.}",
+        r"bound less the best trajectory found. The next six columns give, for the "
+        r"three-waypoint local search, the gradient method and CMA-ES, the share of cases "
+        r"certified within 0.03 of the optimum and the share at least 0.05 below a "
+        r"trajectory that exists. The last three concern doubling back: how often what "
+        r"CMA-ES returns does, and the median gap and the share within 0.03 for the best "
+        r"trajectory found that does not.}",
         r"\label{tab:random}", r"\setlength{\tabcolsep}{3.4pt}",
         r"\begin{tabular}{lrrrrrrrrrrrrrr}", r"\toprule",
         r" & & & \multicolumn{3}{c}{gap} & \multicolumn{3}{c}{within 0.03 of the bound (\%)}"
@@ -918,10 +919,35 @@ r"\emph{sp} is the legibility of the shortest path. The obstacle in \emph{cup} "
     audited = audit + zone_audit + nonc_audit
     if any(r["margin"] is not None and r["margin"] < 0 for r in audited):
         raise SystemExit("an audited trajectory stands above its bound")
+    # The other random worlds. Where there is a keep-out zone the lower ends
+    # are witnesses, one with the zone open and one with it closed, and the
+    # second is sometimes the first over again. In the cluttered worlds they
+    # are what the two optimisers returned.
+    elsewhere, elsewhere_margins = 0, []
+    for r in zones:
+        for kind in ("free", "safe"):
+            value, bound = r[f"{kind}_achieved"], r[f"{kind}_bound"]
+            if not value:
+                continue
+            if bound is None or value > bound:
+                raise SystemExit(f"{r['scenario']}: a witness above its bound")
+            note("zones", r["seed"], r["ceiling"], value, "witness")
+            elsewhere += 1
+            elsewhere_margins.append(bound - value)
+    cluttered_rows, _ = merged("cluttered")
+    for r in cluttered_rows:
+        for key, source in (("climb", "gradient"), ("evolve", "cmaes")):
+            if r[key] is None:
+                continue
+            if r[key] > r["bound"]:
+                raise SystemExit(f"{r['scenario']}: a trajectory above its bound")
+            note("cluttered", r["scenario"], r["ceiling"], r[key], source)
+            elsewhere += 1
+            elsewhere_margins.append(r["bound"] - r[key])
     measured_ends = returned + sum(
         (r["large"] is not None) + (r["large_five"] is not None) for r in budget
     )
-    measured_ends += measured_again + measured_strong
+    measured_ends += measured_again + measured_strong + elsewhere
     if sum(len(entries) for entries in ledger.values()) != measured_ends:
         raise SystemExit("the ledger of measured trajectories and the count of measurements disagree")
     # A search run twice can return the same trajectory twice, and the best
@@ -940,7 +966,7 @@ r"\emph{sp} is the legibility of the shortest path. The obstacle in \emph{cup} "
     from_audit = sum(r["measured"] for r in audited)
     margins = [r["worst_margin"] for r in rand + nonc] + [
         r["margin"] for r in audited if r["margin"] is not None
-    ]
+    ] + elsewhere_margins
     disagreement = max(r["fast_scorer_disagreement"] for r in audited)
     if disagreement > 1e-9:
         raise SystemExit(f"the fast scorer is off by {disagreement:.3g} from the reference")
@@ -955,8 +981,15 @@ r"\emph{sp} is the legibility of the shortest path. The obstacle in \emph{cup} "
         "RefWorstMargin": f4(min(margins)),
         "RefAgreement": f"10^{{{exponent}}}",
         "RefWorlds": len(seeds) + len({r["seed"] for r in nonc})
-        + len({r["seed"] for r in zone_audit}),
+        + len({r["seed"] for r in zone_audit}) + len({r["scenario"] for r in cluttered_rows}),
     })
+    if {r["seed"] for r in zone_audit} != zone_worlds:
+        raise SystemExit("the audit does not cover every random world with a zone")
+    # The paper says the local search is among the sources of a lower end and
+    # supplies none. The designed and convex worlds are checked where their
+    # sources are counted; these are the rest.
+    if any(r["source"] == "search" for r in nonc):
+        raise SystemExit("the local search supplies a lower end in a non-convex world")
 
     # How the runs of the local search behind the two tables ended. A world
     # that is another one under a second name was searched twice and counts
@@ -1291,6 +1324,8 @@ r"\emph{sp} is the legibility of the shortest path. The obstacle in \emph{cup} "
         if sum(r["uncertified_cells"] for r in first.values()) != 0:
             raise SystemExit("the paper says no cell of a cluttered world fell to the fallback")
         macros["AllRandomWorlds"] += len(first)
+        if macros["RefWorlds"] != macros["AllRandomWorlds"]:
+            raise SystemExit("the count of measured trajectories does not cover every random world")
     if (RESULTS / "floor.json").is_file():
         floor = load("floor.json")["rows"]
         fgaps = [r["gap"] for r in floor]
@@ -1315,11 +1350,60 @@ r"\emph{sp} is the legibility of the shortest path. The obstacle in \emph{cup} "
     else:
         missing("floor.json")
 
+    # Every bound again, with its world moved. The paper says this of every
+    # bound under the default observer, so each one on record must be among
+    # them, and must be the bound the unmoved world was given here.
+    shifted, _ = merged("shift")
+    if not shifted:
+        missing("the bounds of the worlds moved")
+    else:
+        on_record = {}
+
+        def known(family, rows_, free="bound", safe=None):
+            for r in rows_:
+                on_record[(family, r["scenario"], r["ceiling"], False)] = r[free]
+                if safe and r[safe] is not None:
+                    on_record[(family, r["scenario"], r["ceiling"], True)] = r[safe]
+
+        known("designed", suite["rows"])
+        known("designed", load("cup.json")["rows"])
+        known("designed", load("safety.json")["rows"], "free_bound", "safe_bound")
+        known("random", merged("random")[0])
+        known("nonconvex", merged("nonconvex")[0])
+        known("zones", zones, "free_bound", "safe_bound")
+        known("cluttered", cluttered_rows)
+        known("floor", load("floor.json")["rows"])
+        again = {
+            (r["family"], r["scenario"], r["ceiling"], r["respect_keep_out"]): r
+            for r in shifted if r["bound"] is not None
+        }
+        if not set(on_record) <= set(again):
+            raise SystemExit("a bound on record was not computed again with its world moved")
+        if any(abs(again[key]["bound"] - value) > 1e-12 for key, value in on_record.items()):
+            raise SystemExit("a world that was to be moved was given another bound than on record")
+        if any(tuple(r["uncertified_cells"])[0] != tuple(r["uncertified_cells"])[1] for r in shifted):
+            raise SystemExit("moving a world changed how many of its cells take the fallback")
+        if len({tuple(load(p.name)["shift"]) for p in RESULTS.glob("shift_*.json")}) != 1:
+            raise SystemExit("the worlds were not all moved by the same offset")
+        offset = load(sorted(RESULTS.glob("shift_*.json"))[0].name)["shift"]
+        furthest_moved = max(abs(again[key]["difference"]) for key in on_record)
+        if furthest_moved > 1e-12:
+            raise SystemExit(f"moving a world moved a bound by {furthest_moved:.3g}")
+        macros.update({
+            "ShiftBounds": count(len(on_record)),
+            "ShiftX": f"{offset[0]:g}", "ShiftY": f"{offset[1]:g}",
+            "ShiftMax": "10^{%d}" % max(-16, math.ceil(math.log10(furthest_moved)))
+            if furthest_moved > 0 else "10^{-16}",
+            "ShiftKindsMoved": sum(
+                1 for key in on_record if again[key]["cells_of_another_kind"]
+            ),
+        })
+
     # Every macro the paper uses must have come from a record.
     import re
     used = set(re.findall(
         r"\\((?:Suite|Rand|Nonc|Ref|Budget|Abl|Obs|Spacing|Cup|Zone|Safety|Mech|Example"
-        r"|Middle|AllRandom|Baseline|Prior|Search|Refine|Graph|Fold|Clut|Floor)[A-Za-z]*)",
+        r"|Middle|AllRandom|Baseline|Prior|Search|Refine|Graph|Fold|Clut|Floor|Shift)[A-Za-z]*)",
         (ROOT / "paper_iros" / "paper.tex").read_text(encoding="utf-8"),
     ))
     absent = sorted(
