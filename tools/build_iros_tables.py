@@ -93,8 +93,23 @@ def missing(what):
     print(f"DRAFT: {what} is missing, its numbers are left as ??")
 
 
+# What is added to every bound before it is reported. A bound's distances,
+# exponentials and sums are rounded to nearest and not outwards. Their
+# combined effect on a bound is below 1e-11 by a forward analysis, which
+# STATUS.md sets out, and measured at 1.6e-13 at most by moving each world.
+# The margin is a hundred times the first. It is added wherever a bound is
+# printed or decides a claim, and no other printed figure may turn on it.
+MARGIN = 1e-9
+
+
 def f4(value):
-    return f"{value:.4f}"
+    """A statistic to four places, which the margin on a bound must not move."""
+    shown = f"{value:.4f}"
+    if isinstance(value, Decimal):
+        return shown  # made of figures as printed, the margin already in them
+    if round(value + MARGIN, 4) != round(value, 4) or round(value - MARGIN, 4) != round(value, 4):
+        raise SystemExit(f"a printed figure, {value!r}, turns on the margin added to a bound")
+    return shown
 
 
 PLACE = Decimal("0.0001")
@@ -106,8 +121,10 @@ def down(value):
 
 
 def up(value):
-    """A bound as printed: four places, never below the record."""
-    return Decimal(repr(float(value))).quantize(PLACE, rounding=ROUND_CEILING)
+    """A bound as printed: the margin added, then four places, never below."""
+    return (Decimal(repr(float(value))) + Decimal(repr(MARGIN))).quantize(
+        PLACE, rounding=ROUND_CEILING
+    )
 
 
 def middle_of(values):
@@ -488,15 +505,17 @@ r"\emph{sp} is the legibility of the shortest path. The obstacle in \emph{cup} "
         fallback_random_grid = fallen["random_grid"]
     zones, zones_grid = merged("zones")
     both = [r for r in zones if r["price_at_most"] is not None and r["safe_bound"] is not None]
-    zpriced = [r for r in zones if r["price_at_least"]]
+    zpriced = [r for r in zones if r["price_at_least"] and r["price_at_least"] > MARGIN]
     macros.update({
         "ZoneWorlds": len({r["seed"] for r in zones}), "ZonePairs": len(zones),
         "ZonePriced": len(zpriced),
-        "ZoneTopPrice": down(max((r["price_at_least"] for r in zpriced), default=0.0)),
+        "ZoneTopPrice": down(max((r["price_at_least"] - MARGIN for r in zpriced), default=0.0)),
         "ZoneWidthMedian": f4(statistics.median(
             r["price_at_most"] - (r["price_at_least"] or 0.0) for r in both
         )),
-        "ZoneFreeShare": pct(sum(1 for r in both if r["price_at_most"] <= 0.02) / len(both)),
+        "ZoneFreeShare": pct(
+            sum(1 for r in both if r["price_at_most"] + MARGIN <= 0.02) / len(both)
+        ),
     })
     if len(zpriced) != 1:
         raise SystemExit("the paper speaks of the one random world whose zone has a price")
@@ -713,7 +732,9 @@ r"\emph{sp} is the legibility of the shortest path. The obstacle in \emph{cup} "
         return max(r["shortest"], r[key]) if r.get(key) is not None else r["shortest"]
 
     def near(records, key):
-        return sum(1 for r in records if r["bound"] - reached(r, key) <= 0.03) / len(records)
+        return sum(
+            1 for r in records if r["bound"] + MARGIN - reached(r, key) <= 0.03
+        ) / len(records)
 
     def short_big(records, key):
         return sum(1 for r in records if r["achieved"] - reached(r, key) >= 0.05) / len(records)
@@ -733,7 +754,7 @@ r"\emph{sp} is the legibility of the shortest path. The obstacle in \emph{cup} "
             cells += [
                 pct(sum(1 for r in here if r["evolve_doubles_back"]) / len(here)),
                 f4(statistics.median(steady)),
-                pct(sum(1 for v in steady if v <= 0.03) / len(steady)),
+                pct(sum(1 for v in steady if v + MARGIN <= 0.03) / len(steady)),
             ]
             out.append(" & ".join(cells) + r" \\")
             label = ""
@@ -774,7 +795,9 @@ r"\emph{sp} is the legibility of the shortest path. The obstacle in \emph{cup} "
         for i, a in enumerate(here):
             for b in here[i + 1:]:
                 pairs += 1
-                rankable += a["bound"] < b["achieved"] or b["bound"] < a["achieved"]
+                rankable += (
+                    a["bound"] + MARGIN < b["achieved"] or b["bound"] + MARGIN < a["achieved"]
+                )
     first_rows = {}
     for r in rand:
         first_rows.setdefault(r["seed"], r)
@@ -786,7 +809,7 @@ r"\emph{sp} is the legibility of the shortest path. The obstacle in \emph{cup} "
         "RandGapNinety": f4(quantile(gaps, 0.9)),
         "RandGapMax": f4(max(gaps)),
         "RandRankable": pct(rankable / pairs),
-        "RandSearchNearShare": pct(sum(1 for v in regret if v <= 0.03) / len(regret)),
+        "RandSearchNearShare": pct(sum(1 for v in regret if v + MARGIN <= 0.03) / len(regret)),
         "RandShortBigShare": pct(sum(1 for v in short if v >= 0.05) / len(short)),
         "RandShortMax": f4(max(short)),
         "RandUncertified": sum(r["uncertified_cells"] for r in first_rows.values()),
@@ -855,7 +878,9 @@ r"\emph{sp} is the legibility of the shortest path. The obstacle in \emph{cup} "
             restricted = [r["bound"] - r["steady"] for r in here]
             macros.update({
                 f"FoldShare{tag}": pct(sum(1 for r in here if r["evolve_doubles_back"]) / len(here)),
-                f"FoldNear{tag}": pct(sum(1 for v in restricted if v <= 0.03) / len(here)),
+                f"FoldNear{tag}": pct(
+                    sum(1 for v in restricted if v + MARGIN <= 0.03) / len(here)
+                ),
                 f"FoldCostMedian{tag}": f4(statistics.median(cost)),
                 f"FoldCostMax{tag}": f4(max(cost)),
             })
@@ -957,12 +982,23 @@ r"\emph{sp} is the legibility of the shortest path. The obstacle in \emph{cup} "
     # twelve places are taken to be one trajectory.
     order = ("witness", "local", "gradient", "cmaes", "steady")
     distinct = dict.fromkeys(order, 0)
-    for entries in ledger.values():
+    where = {}
+    for (family, _world, _ceiling), entries in ledger.items():
         seen = []
         for value, source in sorted(entries, key=lambda entry: order.index(entry[1])):
             if all(abs(value - other) > 1e-12 for other in seen):
                 seen.append(value)
                 distinct[source] += 1
+                where[(family, source)] = where.get((family, source), 0) + 1
+    # The paper says where the witnesses, the gradient method's trajectories
+    # and CMA-ES's come from, world family by world family.
+    if {family for family, _source in where} != {"random", "nonconvex", "zones", "cluttered"}:
+        raise SystemExit("the paper names four families of random worlds in its count")
+    if {source for family, source in where if family == "zones"} != {"witness"} or {
+            source for family, source in where if family == "cluttered"} != {"gradient", "cmaes"}:
+        raise SystemExit("the paper says which searches were measured in which worlds")
+    if where[("cluttered", "gradient")] != where[("cluttered", "cmaes")]:
+        raise SystemExit("the paper gives one number for both optimisers in the cluttered worlds")
     from_audit = sum(r["measured"] for r in audited)
     margins = [r["worst_margin"] for r in rand + nonc] + [
         r["margin"] for r in audited if r["margin"] is not None
@@ -977,6 +1013,8 @@ r"\emph{sp} is the legibility of the shortest path. The obstacle in \emph{cup} "
         "RefWitnesses": count(distinct["witness"]), "RefLocal": count(distinct["local"]),
         "RefGradient": count(distinct["gradient"]), "RefCma": count(distinct["cmaes"]),
         "RefSteady": count(distinct["steady"]),
+        "RefZoneWitnesses": count(where[("zones", "witness")]),
+        "RefClutEach": count(where[("cluttered", "cmaes")]),
         "RefFromAudit": count(from_audit),
         "RefWorstMargin": f4(min(margins)),
         "RefAgreement": f"10^{{{exponent}}}",
@@ -1208,6 +1246,8 @@ r"\emph{sp} is the legibility of the shortest path. The obstacle in \emph{cup} "
         else:
             missing("designedobservers.json")
         total_runs = len(orows) + len(drows) + len(skewed)
+        if max(r["beta"] for r in orows) > 4:
+            raise SystemExit("an observer is sharper than the analysis of rounding allows for")
         macros.update({
             "ObsRuns": count(total_runs),
             "ObsRandomRuns": count(len(orows) + len(skewed)), "ObsDesignedRuns": len(drows),
@@ -1381,6 +1421,11 @@ r"\emph{sp} is the legibility of the shortest path. The obstacle in \emph{cup} "
             raise SystemExit("a bound on record was not computed again with its world moved")
         if any(abs(again[key]["bound"] - value) > 1e-12 for key, value in on_record.items()):
             raise SystemExit("a world that was to be moved was given another bound than on record")
+        # The forward analysis behind the margin, set out in STATUS.md, takes a
+        # shortest path to have at most 68 legs, which is one more than the
+        # corners of the busiest world.
+        if max(r["corners"] for r in cluttered_rows + load("floor.json")["rows"]) > 67:
+            raise SystemExit("a world has more corners than the analysis of rounding allows for")
         if any(tuple(r["uncertified_cells"])[0] != tuple(r["uncertified_cells"])[1] for r in shifted):
             raise SystemExit("moving a world changed how many of its cells take the fallback")
         if len({tuple(load(p.name)["shift"]) for p in RESULTS.glob("shift_*.json")}) != 1:
