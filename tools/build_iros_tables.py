@@ -298,6 +298,7 @@ def main() -> int:
         "SuiteCeilings": len(ceilings),
         "SuitePairs": len(designed),
         "SuiteLattice": f"{suite['grid']:g}",
+        "SuiteUncertified": sum(r["uncertified_cells"] for r in suite["rows"]),
         "SuiteGapMedian": f4(middle_of(gaps)),
         "SuiteGapMax": f4(widest["shown_gap"]),
         "SuiteGapMaxWorld": name_of(widest["scenario"]),
@@ -399,19 +400,21 @@ r"\emph{sp} is the legibility of the shortest path. The obstacle in \emph{cup} "
             if max(o["climb"] for o in ours) > min(r["planned"] for r in cup) - 0.1:
                 raise SystemExit("the paper says the gradient method stays below the cup")
 
-    # Keep-out prices on the designed worlds, from the shared lower ends.
+    # Keep-out prices on the designed worlds, from the shared lower ends. Both
+    # ends of both intervals are printed, so that each price can be checked.
     lines = [
         r"\begin{table}[t]", r"\centering",
-        r"\caption{What respecting a keep-out zone costs in the two designed worlds that "
-        r"have one. The price lies between \emph{at least}, a free trajectory that "
-        r"exists less the bound on safe ones, and \emph{at most}, the bound on free "
-        r"ones less a safe trajectory that exists.}",
-        r"\label{tab:safety}", r"\setlength{\tabcolsep}{4pt}",
-        r"\begin{tabular}{lrrrrr}", r"\toprule",
-        r" & & free & safe & \multicolumn{2}{c}{price} \\", r"\cmidrule(lr){5-6}",
-        r"world & $c$ & ach & bnd & at least & at most \\", r"\midrule",
+        r"\caption{What respecting a keep-out zone costs in \world{WORLDS}, with the "
+        r"lower end (ach) and the bound (bnd) of the free and of the safe problem. The "
+        r"price is \emph{at least} the free lower end less the safe bound, and \emph{at "
+        r"most} the free bound less the safe lower end.}",
+        r"\label{tab:safety}", r"\setlength{\tabcolsep}{4.5pt}",
+        r"\begin{tabular}{rrrrrrr}", r"\toprule",
+        r" & \multicolumn{2}{c}{free} & \multicolumn{2}{c}{safe} & \multicolumn{2}{c}{price} \\",
+        r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}",
+        r"$c$ & ach & bnd & ach & bnd & at least & at most \\",
     ]
-    priced = []
+    priced, last_world, table_worlds = [], None, []
     for r in safety:
         world = SAME_AS.get(r["scenario"], r["scenario"])
         free = down(best_free[(world, r["ceiling"])])
@@ -430,13 +433,25 @@ r"\emph{sp} is the legibility of the shortest path. The obstacle in \emph{cup} "
             raise SystemExit(f"{r['scenario']} at {r['ceiling']}: the price bracket is inverted")
         if at_least is not None and at_least > 0:
             priced.append((at_least, r))
+        if r["scenario"] != last_world:
+            last_world = r["scenario"]
+            lines.append(r"\midrule")
+            table_worlds.append(name_of(r["scenario"]))
         lines.append(
-            f"{name_of(r['scenario'])} & {r['ceiling']:.2f} & {free} & "
+            f"{r['ceiling']:.2f} & {free} & {up(free_bound)} & "
+            f"{down(r['safe_achieved']) if r['safe_achieved'] is not None else 'none'} & "
             f"{up(r['safe_bound']) if r['safe_bound'] is not None else 'none'} & "
             f"{at_least if at_least is not None and at_least > 0 else '0'} & "
             f"{at_most if at_most is not None else 'none'} \\\\"
         )
     lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    if len(table_worlds) != 2:
+        raise SystemExit("the caption of the keep-out table names two worlds, above and below")
+    lines = [
+        line.replace(r"\world{WORLDS}", r"\world{" + table_worlds[0] + r"} (above) and \world{"
+                     + table_worlds[1] + "} (below)")
+        for line in lines
+    ]
     table("safety.tex", lines)
     top_price, top = max(priced, key=lambda item: item[0])
     macros.update({
@@ -444,7 +459,32 @@ r"\emph{sp} is the legibility of the shortest path. The obstacle in \emph{cup} "
         "SafetyTopPrice": f4(top_price),
         "SafetyTopWorld": name_of(top["scenario"]), "SafetyTopCeiling": f"{top['ceiling']:.2f}",
     })
-    zones, _grid = merged("zones")
+    if load("safety.json")["grid"] != suite["grid"]:
+        raise SystemExit("the paper gives one lattice for every designed world")
+    if macros["SuiteUncertified"] != 0:
+        raise SystemExit("the paper says no cell of a designed world's free problem was given the fallback")
+    # Which cells were given the bounds that need no representative. The paper
+    # says the only ones anywhere are in one keep-out world, where the zone
+    # touches a pillar.
+    if not (RESULTS / "fallback.json").is_file():
+        missing("the count of cells given the fallback in the keep-out worlds")
+    else:
+        fallen = load("fallback.json")
+        if fallen["grid"] != suite["grid"]:
+            raise SystemExit("the fallback cells were counted at another lattice")
+        if {r["scenario"] for r in fallen["rows"]} != {r["scenario"] for r in safety}:
+            raise SystemExit("the fallback cells were not counted in every designed keep-out world")
+        if any(r["free_uncertified_cells"] for r in fallen["rows"] + fallen["random_rows"]):
+            raise SystemExit("a cell of a free problem was given the fallback")
+        with_cells = [r for r in fallen["rows"] if r["safe_uncertified_cells"]]
+        if len(with_cells) != 1 or name_of(with_cells[0]["scenario"]) != name_of(top["scenario"]):
+            raise SystemExit("the paper says the fallback is used only where the zone touches the pillar")
+        if any(r["safe_uncertified_cells"] for r in fallen["random_rows"]):
+            raise SystemExit("a cell of a random keep-out world was given the fallback")
+        macros["SafetyFallbackCells"] = with_cells[0]["safe_uncertified_cells"]
+        fallback_seeds = {r["seed"] for r in fallen["random_rows"]}
+        fallback_random_grid = fallen["random_grid"]
+    zones, zones_grid = merged("zones")
     both = [r for r in zones if r["price_at_most"] is not None and r["safe_bound"] is not None]
     zpriced = [r for r in zones if r["price_at_least"]]
     macros.update({
@@ -471,8 +511,34 @@ r"\emph{sp} is the legibility of the shortest path. The obstacle in \emph{cup} "
     elif nonc_grid != grid:
         raise SystemExit("the non-convex worlds were bounded at a different lattice")
 
+    if zones_grid != grid:
+        raise SystemExit("the paper gives one lattice for every random world")
+    if (RESULTS / "fallback.json").is_file() and (
+            fallback_seeds != {r["seed"] for r in zones} or fallback_random_grid != grid):
+        raise SystemExit("the fallback cells were not counted in every random keep-out world")
+    macros["SearchedRandomWorlds"] = len(seeds) + len({r["seed"] for r in nonc})
+    # Every trajectory the reference metric measured in these worlds, by the
+    # search that produced it. Kept from the records as they were written,
+    # before any of them is credited with another search's result.
+    ledger = {}
+
+    def note(family, seed, ceiling, value, source):
+        if value is not None:
+            ledger.setdefault((family, seed, ceiling), []).append((value, source))
+
+    for family, records in (("random", rand), ("nonconvex", nonc)):
+        for r in records:
+            note(family, r["seed"], r["ceiling"], r["planned"], "witness")
+            note(family, r["seed"], r["ceiling"], r["search"], "local")
+
     base_rows, _ = merged("baseline")
     nonc_base_rows, _ = merged("nonconvexbaseline")
+    for family, records, again_rows in (("random", rand, base_rows),
+                                        ("nonconvex", nonc, nonc_base_rows)):
+        wanted = {(r["seed"], r["ceiling"]) for r in records}
+        for r in again_rows:
+            if (r["seed"], r["ceiling"]) in wanted:
+                note(family, r["seed"], r["ceiling"], r["search"], "local")
     measured_again = 0
     for records, again_rows, what in (
         (rand, base_rows, "the default-size search on the random worlds"),
@@ -521,6 +587,9 @@ r"\emph{sp} is the legibility of the shortest path. The obstacle in \emph{cup} "
         if span != list(range(0, span[-1] + 1)):
             raise SystemExit("the paper calls the larger search's worlds the first ones")
     larger = {(r["seed"], r["ceiling"]): r for r in budget}
+    for r in budget:
+        note("random", r["seed"], r["ceiling"], r["large"], "local")
+        note("random", r["seed"], r["ceiling"], r["large_five"], "local")
     for r in rand:
         again = larger.get((r["seed"], r["ceiling"]))
         if again is None:
@@ -538,9 +607,9 @@ r"\emph{sp} is the legibility of the shortest path. The obstacle in \emph{cup} "
     strong_rand, _ = merged("strong_random")
     strong_nonc, _ = merged("strong_nonconvex")
     measured_strong = 0
-    for records, strong, what in (
-        (rand, strong_rand, "the gradient method and CMA-ES on the random worlds"),
-        (nonc, strong_nonc, "the gradient method and CMA-ES on the non-convex worlds"),
+    for records, strong, what, family in (
+        (rand, strong_rand, "the gradient method and CMA-ES on the random worlds", "random"),
+        (nonc, strong_nonc, "the gradient method and CMA-ES on the non-convex worlds", "nonconvex"),
     ):
         found = {(r["scenario"], r["ceiling"]): r for r in strong}
         if len(found) != len(strong):
@@ -565,11 +634,52 @@ r"\emph{sp} is the legibility of the shortest path. The obstacle in \emph{cup} "
             r["gap"] = r["bound"] - r["achieved"]
             r["worst_margin"] = min(r["worst_margin"], mine["worst_margin"])
             measured_strong += mine["measured"]
+            note(family, r["seed"], r["ceiling"], mine["climb"], "gradient")
+            note(family, r["seed"], r["ceiling"], mine["evolve"], "cmaes")
+            note(family, r["seed"], r["ceiling"], mine["evolve_retimed"], "cmaes")
+            note(family, r["seed"], r["ceiling"], mine["steady"], "steady")
             for key in ("climb", "evolve", "steady", "evolve_doubles_back",
                         "climb_evaluations", "evolve_evaluations"):
                 r[key] = mine[key]
             if mine["steady"] is None:
                 raise SystemExit(f"{r['scenario']}: nothing that never doubles back was measured")
+
+    # Gradient ascent started from every route CMA-ES is started from, on the
+    # worlds with convex obstacles, with each optimiser timed apart. That run
+    # made the earlier two again and was stopped if either came back
+    # different, and the same is required here of what it wrote down.
+    same_rand, _ = merged("sameroutes_random")
+    if strong_rand and not same_rand:
+        missing("gradient ascent from the routes CMA-ES starts from")
+    if same_rand:
+        found = {(r["scenario"], r["ceiling"]): r for r in same_rand}
+        if len(found) != len(same_rand) or set(found) != {(r["scenario"], r["ceiling"]) for r in rand}:
+            raise SystemExit("gradient ascent from CMA-ES's routes does not cover the random worlds once each")
+        for r in rand:
+            mine = found[(r["scenario"], r["ceiling"])]
+            if any(abs(mine[key] - r[key]) > 1e-12 for key in ("bound", "climb", "evolve")):
+                raise SystemExit(f"{r['scenario']}: the timed run is not the run on record")
+            if mine["climb_routes"] > r["bound"]:
+                raise SystemExit(f"{r['scenario']}: a trajectory above its bound")
+            if mine["climb_routes"] < r["climb"] - 1e-12 or mine["climb_from_routes"][0] != mine["climb"]:
+                raise SystemExit(f"{r['scenario']}: the first route is the shortest path")
+            if mine["climb_routes"] > r["achieved"]:
+                r["achieved"], r["source"] = mine["climb_routes"], "gradient"
+                r["gap"] = r["bound"] - r["achieved"]
+            r["worst_margin"] = min(r["worst_margin"], mine["worst_margin"])
+            measured_strong += mine["measured"]
+            for value in mine["climb_from_routes"][1:]:
+                note("random", r["seed"], r["ceiling"], value, "gradient")
+            for key in ("climb_routes", "climb_routes_evaluations", "climb_routes_seconds",
+                        "climb_seconds", "evolve_seconds", "routes_seconds", "field_seconds",
+                        "routes"):
+                r[key] = mine[key]
+        setups_same = {
+            tuple(load(path.name)[key] for key in (
+                "climb_waypoints", "evolve_waypoints", "evolve_population",
+                "evolve_generations", "evolve_starts_at_most", "field_grid"))
+            for path in sorted(RESULTS.glob("sameroutes_*.json"))
+        }
 
     # How the two optimisers were set up, which every one of their records
     # states, and which the paper quotes from them.
@@ -586,6 +696,8 @@ r"\emph{sp} is the legibility of the shortest path. The obstacle in \emph{cup} "
         setup = setups.pop()
         if abs(setup[6] - math.sqrt(2.0)) > 1e-12:
             raise SystemExit("the paper gives the limit on doubling back as the root of two")
+        if same_rand and setups_same != {setup[:6]}:
+            raise SystemExit("the timed run set the optimisers up differently")
         macros.update({
             "SearchGradWaypoints": setup[0], "SearchEvolveWaypoints": setup[1],
             "SearchEvolvePopulation": setup[2], "SearchEvolveGenerations": setup[3],
@@ -701,6 +813,35 @@ r"\emph{sp} is the legibility of the shortest path. The obstacle in \emph{cup} "
             "RandEvolveEvaluations": count(int(statistics.median(r["evolve_evaluations"] for r in rand))),
             "RandGradEvaluations": count(int(statistics.median(r["climb_evaluations"] for r in rand))),
         })
+        if same_rand:
+            worlds_once = {}
+            for r in rand:
+                worlds_once.setdefault(r["seed"], r)
+            macros.update({
+                # Gradient ascent from every route CMA-ES is started from.
+                "RandGradRoutesNearShare": pct(near(rand, "climb_routes")),
+                "RandGradRoutesShortBigShare": pct(short_big(rand, "climb_routes")),
+                "RandGradRoutesShortMax": f4(worst_short(rand, "climb_routes")),
+                "RandGradRoutesEvaluations": count(int(statistics.median(
+                    r["climb_routes_evaluations"] for r in rand))),
+                "RandGradRoutesBeatsCma": sum(
+                    1 for r in rand if r["climb_routes"] > reached(r, "evolve") + 1e-12),
+                "RandRoutesMedian": int(statistics.median(r["routes"] for r in rand)),
+                # One core. CMA-ES is charged for finding its routes.
+                "RandGradSeconds": f"{statistics.median(r['climb_seconds'] for r in rand):.2f}",
+                "RandGradRoutesSeconds": f"{statistics.median(r['routes_seconds'] + r['climb_routes_seconds'] for r in rand):.1f}",
+                "RandEvolveSeconds": f"{statistics.median(r['routes_seconds'] + r['evolve_seconds'] for r in rand):.1f}",
+                "RandFieldSeconds": f"{statistics.median(r['field_seconds'] for r in worlds_once.values()):.1f}",
+            })
+            # "Most of what it left unfound was a matter of where it started."
+            from_one = sum(1 for r in rand if r["achieved"] - reached(r, "climb") >= 0.05)
+            from_all = sum(1 for r in rand if r["achieved"] - reached(r, "climb_routes") >= 0.05)
+            if not from_all * 4 <= from_one:
+                raise SystemExit("the paper says gradient ascent from CMA-ES's routes leaves little unfound")
+            if not near(rand, "climb") < near(rand, "climb_routes") < near(rand, "evolve"):
+                raise SystemExit("the paper orders the three by how often each is within 0.03 of the bound")
+            if any(r["routes"] > macros["SearchEvolveStarts"] for r in rand):
+                raise SystemExit("a case was started from more routes than the paper says")
         if macros["RandEvolveShortBig"] != 0:
             raise SystemExit("the paper says CMA-ES is never 0.05 short in the random worlds")
         if (macros["RandCmaWins"] + macros["RandPlannedWins"] + macros["RandGradWins"]
@@ -781,6 +922,21 @@ r"\emph{sp} is the legibility of the shortest path. The obstacle in \emph{cup} "
         (r["large"] is not None) + (r["large_five"] is not None) for r in budget
     )
     measured_ends += measured_again + measured_strong
+    if sum(len(entries) for entries in ledger.values()) != measured_ends:
+        raise SystemExit("the ledger of measured trajectories and the count of measurements disagree")
+    # A search run twice can return the same trajectory twice, and the best
+    # trajectory that never doubles back is often one already measured. Each
+    # trajectory is counted once, under the first search in this order that
+    # produced it. Two measurements in one world at one budget that agree to
+    # twelve places are taken to be one trajectory.
+    order = ("witness", "local", "gradient", "cmaes", "steady")
+    distinct = dict.fromkeys(order, 0)
+    for entries in ledger.values():
+        seen = []
+        for value, source in sorted(entries, key=lambda entry: order.index(entry[1])):
+            if all(abs(value - other) > 1e-12 for other in seen):
+                seen.append(value)
+                distinct[source] += 1
     from_audit = sum(r["measured"] for r in audited)
     margins = [r["worst_margin"] for r in rand + nonc] + [
         r["margin"] for r in audited if r["margin"] is not None
@@ -790,7 +946,11 @@ r"\emph{sp} is the legibility of the shortest path. The obstacle in \emph{cup} "
         raise SystemExit(f"the fast scorer is off by {disagreement:.3g} from the reference")
     exponent = max(-16, math.ceil(math.log10(disagreement))) if disagreement > 0 else -16
     macros.update({
-        "RefMeasured": count(measured_ends + from_audit),
+        "RefMeasured": count(sum(distinct.values()) + from_audit),
+        "RefMeasurements": count(measured_ends + from_audit),
+        "RefWitnesses": count(distinct["witness"]), "RefLocal": count(distinct["local"]),
+        "RefGradient": count(distinct["gradient"]), "RefCma": count(distinct["cmaes"]),
+        "RefSteady": count(distinct["steady"]),
         "RefFromAudit": count(from_audit),
         "RefWorstMargin": f4(min(margins)),
         "RefAgreement": f"10^{{{exponent}}}",
@@ -1017,6 +1177,7 @@ r"\emph{sp} is the legibility of the shortest path. The obstacle in \emph{cup} "
         total_runs = len(orows) + len(drows) + len(skewed)
         macros.update({
             "ObsRuns": count(total_runs),
+            "ObsRandomRuns": count(len(orows) + len(skewed)), "ObsDesignedRuns": len(drows),
             "ObsConditions": len({(r["condition"], r["beta"]) for r in orows})
             + (1 if skewed else 0),
             "ObsGeoMedian": f4(statistics.median(geo)), "ObsGeoMax": f4(max(geo)),
@@ -1136,6 +1297,8 @@ r"\emph{sp} is the legibility of the shortest path. The obstacle in \emph{cup} "
         loose = max(floor, key=lambda r: r["ceiling"])
         if min(fgaps) < 0 or floor[0]["uncertified_cells"] != 0:
             raise SystemExit("the floor plan breaks its bound or leaves a cell to the fallback")
+        if load("floor.json")["grid"] != grid:
+            raise SystemExit("the paper bounds the floor plan on the lattice of the random worlds")
         if len(floor) != macros["SuiteCeilings"]:
             raise SystemExit("the paper says the floor plan was run at the designed worlds' budgets")
         macros.update({

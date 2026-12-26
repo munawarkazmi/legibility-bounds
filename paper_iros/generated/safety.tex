@@ -3,23 +3,24 @@
 
 \begin{table}[t]
 \centering
-\caption{What respecting a keep-out zone costs in the two designed worlds that have one. The price lies between \emph{at least}, a free trajectory that exists less the bound on safe ones, and \emph{at most}, the bound on free ones less a safe trajectory that exists.}
+\caption{What respecting a keep-out zone costs in \world{keep\_out\_shortcut} (above) and \world{pillar\_aisle} (below), with the lower end (ach) and the bound (bnd) of the free and of the safe problem. The price is \emph{at least} the free lower end less the safe bound, and \emph{at most} the free bound less the safe lower end.}
 \label{tab:safety}
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lrrrrr}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{rrrrrrr}
 \toprule
- & & free & safe & \multicolumn{2}{c}{price} \\
-\cmidrule(lr){5-6}
-world & $c$ & ach & bnd & at least & at most \\
+ & \multicolumn{2}{c}{free} & \multicolumn{2}{c}{safe} & \multicolumn{2}{c}{price} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+$c$ & ach & bnd & ach & bnd & at least & at most \\
 \midrule
-keep\_out\_shortcut & 1.05 & 0.7895 & 0.7882 & 0.0013 & 0.0486 \\
-keep\_out\_shortcut & 1.10 & 0.8112 & 0.7981 & 0.0131 & 0.0476 \\
-keep\_out\_shortcut & 1.25 & 0.8393 & 0.8199 & 0.0194 & 0.0461 \\
-keep\_out\_shortcut & 1.50 & 0.8617 & 0.8642 & 0 & 0.0069 \\
-pillar\_aisle & 1.05 & 0.8047 & 0.7480 & 0.0567 & none \\
-pillar\_aisle & 1.10 & 0.8239 & 0.8345 & 0 & 0.0134 \\
-pillar\_aisle & 1.25 & 0.8496 & 0.8550 & 0 & 0.0068 \\
-pillar\_aisle & 1.50 & 0.8707 & 0.8753 & 0 & 0.0048 \\
+1.05 & 0.7895 & 0.8068 & 0.7582 & 0.7882 & 0.0013 & 0.0486 \\
+1.10 & 0.8112 & 0.8247 & 0.7771 & 0.7981 & 0.0131 & 0.0476 \\
+1.25 & 0.8393 & 0.8454 & 0.7993 & 0.8199 & 0.0194 & 0.0461 \\
+1.50 & 0.8617 & 0.8670 & 0.8601 & 0.8642 & 0 & 0.0069 \\
+\midrule
+1.05 & 0.8047 & 0.8205 & none & 0.7480 & 0.0567 & none \\
+1.10 & 0.8239 & 0.8356 & 0.8222 & 0.8345 & 0 & 0.0134 \\
+1.25 & 0.8496 & 0.8551 & 0.8483 & 0.8550 & 0 & 0.0068 \\
+1.50 & 0.8707 & 0.8754 & 0.8706 & 0.8753 & 0 & 0.0048 \\
 \bottomrule
 \end{tabular}
 \end{table}
