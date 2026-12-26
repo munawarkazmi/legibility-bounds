@@ -54,10 +54,11 @@ not, and the trajectory is measured by a reference implementation. On
 pairs of worlds by the legibility they admit. None of the \RefMeasured{}
 distinct trajectories measured in the random worlds exceeds its bound. The
 interval also tells searches apart. In those convex worlds, gradient ascent
-from the shortest path falls at least 0.05 short of a trajectory that exists
-in \RandGradShortBigShare{}\% of cases. Started also from routes on other
-sides of the obstacles it does so in \RandGradRoutesShortBigShare{}\%, and
-CMA-ES from the same routes is certified within 0.03 of the optimum in
+falls at least 0.05 short of a trajectory that exists in
+\RandGradShortBigShare{}\% of cases from the shortest path, and in
+\RandGradRoutesShortBigShare{}\% when also started from routes on other
+sides of the obstacles: most of the shortfall lay in the start. CMA-ES from
+the same routes is certified within 0.03 of the optimum in
 \RandEvolveNearShare{}\%. The same construction bounds from below what a
 keep-out zone costs in legibility, and from above when a safe trajectory is
 found.
@@ -662,8 +663,8 @@ reference to any other. The gradient method is certified to be within 0.03 of
 the optimum in \RandGradNearShare{}\% of the convex cases. In
 \RandGradShortBigShare{}\% it falls at least 0.05 short of a trajectory that
 exists, and by as much as \RandGradShortMax{}. From its own score those
-cases could not be told from hard worlds. The starts differ, though: the
-gradient method climbs from the shortest path, and in
+cases could not be told from hard worlds. The same measure finds the cause.
+The gradient method climbs from the shortest path, and in
 Fig.~\ref{fig:mechanism} it stays on that path's side of the obstacle while
 the best trajectory passes on the other. Started from every route CMA-ES is
 given, it is within 0.03 in \RandGradRoutesNearShare{}\% of cases and at

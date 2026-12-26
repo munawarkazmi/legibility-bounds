@@ -638,6 +638,14 @@ still agrees with the code that made it.
 in a sentence of its own. The paper has about two lines of references to
 spare on its last page.
 
+**The gradient result as a finding.** The abstract gave the gradient
+method's shortfall from the shortest path in one sentence and, in the next,
+what it is from the other routes, which read as a claim and then a
+correction. The two are now one sentence with what they show at the end of
+it: most of the shortfall lay in the start. In the results the lead-in "The
+starts differ, though" became "The same measure finds the cause". No number
+changed.
+
 ## Current status
 
 - [x] The geometry is vendored rather than copied. `legible-motion-bench` is
