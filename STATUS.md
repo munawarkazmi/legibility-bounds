@@ -481,6 +481,101 @@ machine, each on its own core.
 **Records.** `sameroutes_random_*`, in the same three batches as the
 `strong_random_*` records and for the same reason, and `fallback.json`.
 
+## The count, the pool and what rounding is certified, 26 December 2026
+
+A second outside reading the same day raised five more points. All five held.
+
+**The count covers every random world.** The abstract and the conclusion said
+the trajectories were measured "in the random worlds", and Section VII said
+in the 160 that are not cluttered. The count now takes in all 170. It gains
+the witnesses of the 20 random worlds with a keep-out zone, one with the zone
+open and one with it closed, 120 measurements of 76 distinct trajectories,
+and the 60 trajectories the two optimisers returned in the cluttered worlds.
+That makes 8,919 measurements of 7,852 distinct trajectories: 496 witnesses,
+533 from the local search, 1,391 from gradient ascent, 452 from CMA-ES, 180
+more under the rule against doubling back and 4,800 along random routes. The
+closest still comes within 0.0041 of its bound. The builder refuses a build
+in which the worlds counted are not all the random worlds.
+
+**Which searches can supply a lower end.** The Setup said three searches are
+set against the bound "and the last also supplies lower ends". That was
+wrong: the gradient method supplies one lower end in the designed worlds and
+twelve in the convex ones. It now says a lower end is the best trajectory
+that the witness or any search run in that world found, and that the local
+search supplies none of those reported, which the builder checks in the
+designed, convex and non-convex worlds and for the safe problems of the
+designed keep-out worlds. The paper also says now that in the random worlds
+with a zone both lower ends are witnesses.
+
+**The equal-starts run is in the Setup.** One sentence: each of CMA-ES's
+routes is resampled to the gradient method's 16 waypoints and run with the
+same steps and stopping rule, in the convex random worlds, and the best
+result is kept.
+
+**What rounding is certified.** The paragraph on numerical soundness said
+that where rounding could decide an outcome the choice made cannot lower the
+bound. That is a statement about decisions, and it now says so, and says the
+rest: distances, exponentials and sums are rounded to nearest, with no
+interval arithmetic, so a bound is certified up to that rounding. To measure
+it, `tools/iros_experiments.py shift` computes every bound under the default
+observer twice, once for the world as drawn and once with the whole world
+moved by (0.1, 0.3). The lattice is anchored to the world's rectangle, so
+the cover is the same and every rounding is different. Of 618 bounds the two
+differ by at most 1.6e-13, and all but two by less than 2e-15. No cell
+changes its case. The builder also requires the first of each pair to equal
+the bound on record to twelve places, so every bound on record under the
+default observer has been reproduced by the code as it now stands.
+
+**What the first run of it found.** In one non-convex world, `nonc_009`, the
+moved world's bound was higher by 0.022 to 0.039, because one cell had gone
+to the fallback. Two overlapping polygons leave a free triangle about twenty
+millionths across at the corner of that cell. The centroid of a piece was
+computed by the usual formula in world coordinates, where a piece that small,
+some units from the origin, loses most of its figures to cancellation: the
+point that came out was five millionths off. In the world as drawn it was
+still inside the triangle. In the moved world it was outside, the test that a
+piece contains its point caught it, and the cell took the fallback. So the
+decision went the safe way and both bounds are valid, but one cell cost up to
+0.04 of tightness for no reason. `free_pieces` now takes the centroid about
+one of the piece's own corners when the first attempt fails that test, and
+only then, so that no cell that already had a point gets another and no
+bound on record changes. That is checked three ways: the run above reproduces
+every recorded bound; the three worlds of the refinement table at its five
+lattices and the nine designed worlds at the lattice of the observer sweep,
+which that run does not reach, have no fallback cell and never use the second
+attempt, by a count made for the purpose; and a test in `tests/test_cover.py`
+holds the triangle, in four positions, and fails on the code as it was. That
+count also settles what the entry above left open: there is no fallback cell
+at any lattice of the refinement table or in the designed worlds at 0.025.
+
+**The four uses, in one sentence.** The conclusion says again what the
+interval certifies: that a world is hard for every planner, how far a
+planner is from the optimum, which of two worlds admits the more legible
+motion, and the least a constraint costs.
+
+**What made room.** The paper has no line to spare at eight pages. The
+abstract went from about 280 words to about 250: it no longer names the
+gradient method as the one first proposed, and the sentence on the optimum
+is folded into the one before. The local search is described in less detail.
+What the paper no longer says, and the code does: the first start keeps the
+corners of the shortest path and halves its longest leg until it has three
+waypoints, or takes three evenly spaced if it has more corners; the three
+perturbations are of the first admissible of the seven starts before them,
+with standard deviation d, widened until admissible; and a run that returns
+nothing admissible is credited with the shortest path like one that returns
+less. The captions of Table II and Fig. 3 are shorter, Fig. 3 is a tenth
+narrower, venues in the bibliography are abbreviated in full, and a dozen
+sentences lost a few words each. Three phrases went with them: "by the
+triangle inequality" in the proof of Lemma 1, "for the narrower problem"
+after the intervals without doubling back, and the note that CMA-ES is given
+routes on both sides, which the Setup now covers.
+
+**What was not done.** The worlds were moved by one offset only, and under
+the default observer only. Gradient ascent from every route is still for the
+convex random worlds alone.
+
+**Records.** `shift_*.json`, one for each family of worlds.
+
 ## Current status
 
 - [x] The geometry is vendored rather than copied. `legible-motion-bench` is
@@ -515,6 +610,8 @@ machine, each on its own core.
 - [x] Gradient ascent from every route CMA-ES is given, with each optimiser
   timed apart, and a count of the cells given the fallback in the keep-out
   worlds.
+- [x] Every bound under the default observer computed again with its world
+  moved, and the centroid of a very small piece made reliable.
 - [x] Worlds with many obstacles and goals, and one floor of a building, in
   `legibility_bounds/worlds.py`, fingerprinted with the other seeded worlds.
 
