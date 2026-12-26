@@ -378,6 +378,109 @@ dependency `experiments`; the tests that use it are skipped without it.
 
 The paper is eight pages, which is all it may be.
 
+## Claims at the scope they were tested, 26 December 2026
+
+An outside reading of the paper of 24 December raised five points: claims
+wider than what was run, a comparison of searches that did not say how their
+starts and effort differed, numerical margins scattered over three sections,
+a rule on doubling back defined one way and tested another, and totals that
+could not be added up. Each was checked against the text, the code and the
+records. All but part of one stood. This is what changed.
+
+**The same starts for both optimisers.** The gradient method starts from the
+shortest path and CMA-ES from up to four routes on different sides of the
+obstacles, so the gap between them could have been a matter of starts.
+`tools/iros_experiments.py sameroutes` runs gradient ascent from every route
+CMA-ES is given, in all 360 convex cases. From the shortest path alone it is
+within 0.03 of the bound in 61% of cases and at least 0.05 short of a
+trajectory that exists in 21%. From every route it is within 0.03 in 88% and
+0.05 short in 3 cases, under 1%, by at most 0.0970. So most of what the
+gradient method left unfound was a matter of where it started, and the paper
+now says so in the abstract and beside the headline figures. CMA-ES is still
+ahead, at 98% and never 0.05 short, for six times the candidates: a median of
+19,204 against 3,202, and 881 for the single start. Gradient ascent from
+another route beats CMA-ES in 12 cases and improves a lower end in 4, by at
+most 0.0002, so the lower end now comes from CMA-ES in 321 convex cases, the
+witness in 27 and gradient ascent in 12.
+
+**Times.** The same run times each optimiser apart, on one core. Before a
+time is kept, the gradient method and CMA-ES are run as the earlier record
+ran them and must return what is on record to twelve places, which all 360
+cases did. A world takes a median of 0.6 s for the belief table both read. A
+case then takes 0.05 s for the gradient method, 0.2 s for gradient ascent
+from every route and 4.7 s for CMA-ES, beside 0.08 s for a bound and 4.9 s
+for the witness.
+
+**Trajectories counted once.** The paper said 7,798 trajectories had been
+measured against their bounds. That was a count of measurements. A search
+run twice often returns the same trajectory, a CMA-ES route handed to the
+witness's timing usually comes back unchanged, and the best trajectory that
+never doubles back is often one already measured: 1,023 of the 7,798 were
+repeats. The builder now keeps a ledger of every measurement and counts a
+trajectory once, under the first search that produced it, taking two
+measurements in one world at one budget that agree to twelve places to be one
+trajectory. With the 941 new trajectories of the run above there are 8,739
+measurements and 7,716 distinct trajectories: 420 witnesses, 533 from the
+local search, 1,361 from gradient ascent, 422 from CMA-ES, 180 more found
+under the rule against doubling back and 4,800 along random routes. None
+exceeds its bound. The paper gives the distinct count and the breakdown.
+
+**Scope.** The abstract now says the search figures are for the convex
+worlds, names the observer model and says the optimum is that of the sampled
+objective. The contribution on the lower end says it is the best measured
+trajectory of the witness and the optimisers. The contribution on the
+evaluation says what was run where: three searches in the designed worlds and
+the 140 convex and non-convex random ones, nine observer settings in the 120
+convex ones. The abstract no longer calls the gradient method the one first
+proposed. It is gradient ascent from the shortest path after that method, as
+the Setup already said.
+
+**Numerical margins in one place.** Section IV has a paragraph on numerical
+soundness that gathers what was in three sections and adds two things the
+paper had not said: a cell is admitted to an entry of the table when its
+distance bounds fit to within a billionth of a step, and a witness is built a
+part in a billion shorter than the budget. The fallback is now named where it
+is first needed: a belief of one and the straight-line distance less the cell
+radius. `tools/iros_experiments.py fallback` counts the cells given it in the
+keep-out worlds, which no record held: 161 in `pillar_aisle` with the zone
+closed, where the zone touches the pillar, and none in the other designed
+keep-out world or in any of the twenty random ones, open or closed. With the
+records of the other worlds, that makes those 161 the only cells given the
+fallback at the lattices of the Setup, and the builder refuses the build if
+that stops being so.
+
+**Doubling back, on the samples.** Section V defined doubling back for any
+two points of a trajectory, and the search enforced it at the samples, so a
+sharp turn between two samples would have passed. The definition is now on
+the samples, which is all the objective sees. "Retraced" is defined where the
+lemma introduces the back and forth.
+
+**Details a reader needs.** The cluttered worlds and the floor plan are said
+to be bounded on the lattice of the random worlds, and the keep-out worlds on
+that of the designed ones; the builder checks both. The 1,132 observer rows
+are given as 1,080 on the random worlds and 52 on the designed. The keep-out
+table prints both ends of both intervals, so each price can be checked by
+subtraction.
+
+**What made room.** The paper was at its eight pages. The discussion's
+restatement of the contributions went, the local search is described in fewer
+words with every setting kept, the note on complexity is two sentences and
+keeps its caveat that it is no hardness proof for the planar problem, and
+three figures are a little narrower. In the bibliography, proceedings are
+abbreviated in the IEEE manner and cities are left out; no reference was
+dropped.
+
+**What was not done.** Gradient ascent from every route was run in the
+convex random worlds only. The length of a trajectory an optimiser returns is
+compared with the budget in double precision with no margin of its own. The
+cells given the fallback were not counted at the other lattices of the
+refinement table or for the designed worlds at the coarser lattice the
+observer sweep uses. The timed batches ran two at a time on a two-core
+machine, each on its own core.
+
+**Records.** `sameroutes_random_*`, in the same three batches as the
+`strong_random_*` records and for the same reason, and `fallback.json`.
+
 ## Current status
 
 - [x] The geometry is vendored rather than copied. `legible-motion-bench` is
@@ -407,8 +510,11 @@ The paper is eight pages, which is all it may be.
   lower bound on what safety costs. `tools/safety_price.py`, six tests.
 - [x] Two searches to set the bound against, the gradient method and CMA-ES,
   and a rule for when a trajectory doubles back.
-  `legibility_bounds/baselines.py`, twelve tests, two of which need the `cma`
-  package and are skipped without it.
+  `legibility_bounds/baselines.py`, thirteen tests, two of which need the
+  `cma` package and are skipped without it.
+- [x] Gradient ascent from every route CMA-ES is given, with each optimiser
+  timed apart, and a count of the cells given the fallback in the keep-out
+  worlds.
 - [x] Worlds with many obstacles and goals, and one floor of a building, in
   `legibility_bounds/worlds.py`, fingerprinted with the other seeded worlds.
 
