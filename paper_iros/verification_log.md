@@ -45,3 +45,18 @@ proof for the planar problem. The second replaces the August draft's opening,
 which called the optimum intractable on the strength of that result. A
 reviewer in planning would have objected: the paper never proves hardness for
 its own problem, and now says so.
+
+## 26 December 2026
+
+No reference was added or removed. Proceedings titles were abbreviated in the
+IEEE manner, and the cities of three conferences and the series name of one
+were left out. None of this changes which paper an entry points to.
+
+The related work now cites `miura2021unifying` and `lepers2025observer` in
+two sentences. It still says their results are for discrete models and are no
+hardness proof for the planar problem, and it claims no hardness result of
+the second paper.
+
+The abstract no longer calls the gradient method the one first proposed for
+generating legible motion. It says gradient ascent from the shortest path,
+after that method, which is what the note on "follows" above allows.
