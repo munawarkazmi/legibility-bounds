@@ -49,3 +49,8 @@ paper_iros/*.log
 paper_iros/*.out
 paper_iros/paper-named.*
 !paper_iros/paper-named.pdf
+
+# What tools/run_more_worlds.py leaves behind: its logs and markers, and the
+# file it gathers the new records into. The records themselves are committed.
+runs/
+more_worlds_results.zip

@@ -646,6 +646,41 @@ it: most of the shortfall lay in the start. In the results the lead-in "The
 starts differ, though" became "The same measure finds the cause". No number
 changed.
 
+## More worlds, and a way to run them on every core, 26 December 2026
+
+The evaluation has 170 random worlds: 120 convex, 20 non-convex, 20 with a
+keep-out zone and 10 cluttered. The plan is to take those to 300, 60, 60 and
+60. The convex worlds alone would have been easier to triple, but a reader
+who doubts the evaluation will point at the families of twenty and ten, not
+at the one of a hundred and twenty.
+
+The first 170 took about three minutes of one core for each convex world,
+everything included, and were run a few at a time on two cores. The 310 more
+are about sixteen hours of one core. `tools/run_more_worlds.py` makes the
+same runs for the new seeds, several at once, each on one thread, and can be
+stopped and started: a finished run leaves a marker under `runs/more_worlds/`
+and is not made again, and an interrupted one starts over. It checks first
+that the machine draws the known worlds and has the pinned geometry, by the
+tests that hold those. At the end it gathers the new records into one file.
+
+The batches are fixed, ten worlds to a run and five in the cluttered family,
+because the seeds CMA-ES is given follow a world's place in its run. They are
+written with the versions of Python, NumPy and cma into
+`results/iros/environment_more_worlds.json`. The records before this were
+made on Linux with Python 3.13, NumPy 2.5 and cma 4.6.
+
+`strong` and `sameroutes` read the bounds on record before they search. They
+read every record of the family, which is unsafe when another run is writing
+one of those a world at a time, so they can now be told the one record to
+read, `--bounds-from`.
+
+A trial of the script on five new worlds, in a copy of the repository, made
+all nineteen of its runs with no bound broken, and the builder accepted those
+records beside the old ones. Those trial records were thrown away: the real
+ones will be made in batches of ten.
+
+Not yet done: the run itself, and after it every number in the paper.
+
 ## Current status
 
 - [x] The geometry is vendored rather than copied. `legible-motion-bench` is

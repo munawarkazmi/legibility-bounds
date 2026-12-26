@@ -949,13 +949,21 @@ def cmd_graphcheck(args):
     return 1 if any(r["disagreements"] for r in rows) else 0
 
 
-def _recorded_bounds():
-    """The bound of every world and budget already on record, by world name."""
+def _recorded_bounds(only=""):
+    """The bound of every world and budget already on record, by world name.
+
+    With `only`, the bounds of that one record. Runs made side by side write
+    their records a world at a time, and a run that read every record could
+    meet one half written.
+    """
     bounds = {}
     # Read from the repository's own records, wherever this run writes its own.
     records = Path(__file__).resolve().parents[1] / "results" / "iros"
-    for pattern in ("random_*.json", "nonconvex_[0-9]*.json", "suite.json", "cup.json",
-                    "cluttered_*.json", "floor.json"):
+    patterns = (only,) if only else (
+        "random_*.json", "nonconvex_[0-9]*.json", "suite.json", "cup.json",
+        "cluttered_*.json", "floor.json",
+    )
+    for pattern in patterns:
         for path in sorted(records.glob(pattern)):
             for r in json.loads(path.read_text(encoding="utf-8"))["rows"]:
                 bounds[(r["scenario"], r["ceiling"])] = r["bound"]
@@ -980,7 +988,7 @@ def cmd_strong(args):
     from legibility_bounds import baselines
 
     observer = vendored.Observer()
-    bounds = _recorded_bounds()
+    bounds = _recorded_bounds(args.bounds_from)
     if args.family == "designed":
         names = sorted(p.stem for p in vendored.SCENARIO_DIR.glob("*.json"))
         cases = [designed(n) for n in names if n != "keep_out_shortcut"]
@@ -1098,7 +1106,7 @@ def cmd_sameroutes(args):
     from legibility_bounds import baselines
 
     observer = vendored.Observer()
-    bounds = _recorded_bounds()
+    bounds = _recorded_bounds(args.bounds_from)
     first, last = (int(v) for v in args.seeds.split(":"))
     records = Path(__file__).resolve().parents[1] / "results" / "iros"
     earlier = records / f"strong_{args.family}_{first:03d}_{last:03d}.json"
@@ -1416,6 +1424,7 @@ def main(argv=None) -> int:
         p.add_argument("--starts", type=int, default=4)
         p.add_argument("--generations", type=int, default=300)
         p.add_argument("--random-grid", type=float, default=0.025)
+        p.add_argument("--bounds-from", default="")
     args = parser.parse_args(argv)
     return globals()[f"cmd_{args.command}"](args)
 
