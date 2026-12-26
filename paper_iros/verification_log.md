@@ -60,3 +60,9 @@ the second paper.
 The abstract no longer calls the gradient method the one first proposed for
 generating legible motion. It says gradient ascent from the shortest path,
 after that method, which is what the note on "follows" above allows.
+
+Later the same day the venues were abbreviated in full, as IEEE does:
+"Robot. Autom.", "Artif. Intell.", "Auton. Agents Multiagent Syst.",
+"Autom. Plan. Sched.", "Commun. ACM", "Evol. Comput." and the like, and
+ordinals written as numbers. The UAI entry gained its acronym. No entry
+points to another paper than before, and none was added or removed.
