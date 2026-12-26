@@ -284,6 +284,30 @@ def _area(points) -> float:
 PIECE_MARGIN = 1e-11
 
 
+def _centroid(points):
+    """The centroid of a convex polygon, by the usual formula."""
+    area = _area(points)
+    cx = cy = 0.0
+    for i in range(len(points)):
+        (x0, y0), (x1, y1) = points[i], points[(i + 1) % len(points)]
+        weight = x0 * y1 - x1 * y0
+        cx += (x0 + x1) * weight
+        cy += (y0 + y1) * weight
+    return cx / (6.0 * area), cy / (6.0 * area)
+
+
+def _depth(points, x: float, y: float) -> float:
+    """How far inside a convex polygon a point is: negative if it is outside."""
+    margin = math.inf
+    for i in range(len(points)):
+        (x0, y0), (x1, y1) = points[i], points[(i + 1) % len(points)]
+        length = math.hypot(x1 - x0, y1 - y0)
+        if length == 0.0:
+            continue
+        margin = min(margin, ((x1 - x0) * (y - y0) - (y1 - y0) * (x - x0)) / length)
+    return margin
+
+
 def free_pieces(square, polygons):
     """Cut what is free of a convex region into convex pieces.
 
@@ -319,23 +343,23 @@ def free_pieces(square, polygons):
         pieces = kept
     out = []
     for piece in pieces:
-        area = _area(piece)
-        cx = cy = 0.0
-        for i in range(len(piece)):
-            (x0, y0), (x1, y1) = piece[i], piece[(i + 1) % len(piece)]
-            weight = x0 * y1 - x1 * y0
-            cx += (x0 + x1) * weight
-            cy += (y0 + y1) * weight
-        cx, cy = cx / (6.0 * area), cy / (6.0 * area)
-        margin = math.inf
-        for i in range(len(piece)):
-            (x0, y0), (x1, y1) = piece[i], piece[(i + 1) % len(piece)]
-            length = math.hypot(x1 - x0, y1 - y0)
-            if length == 0.0:
-                continue
-            margin = min(margin, ((x1 - x0) * (cy - y0) - (y1 - y0) * (cx - x0)) / length)
-        if not margin >= PIECE_MARGIN:
-            return None
+        cx, cy = _centroid(piece)
+        if not _depth(piece, cx, cy) >= PIECE_MARGIN:
+            # A piece a few millionths across and some units from the origin
+            # loses most of its figures to cancellation in the formula above,
+            # and the point that comes out can lie beside the piece. Taken
+            # about one of the piece's own corners there is nothing to cancel.
+            # The first form is still tried first, because every bound on
+            # record was computed with it and this leaves each of them as it
+            # was: only a cell that would otherwise go uncertified gets here.
+            ox, oy = piece[0]
+            local = [(x - ox, y - oy) for x, y in piece]
+            if not _area(local) > 0.0:
+                return None
+            cx, cy = _centroid(local)
+            cx, cy = cx + ox, cy + oy
+            if not _depth(piece, cx, cy) >= PIECE_MARGIN:
+                return None
         reach = max(math.hypot(x - cx, y - cy) for x, y in piece) + 1e-9
         out.append((cx, cy, reach))
     return out

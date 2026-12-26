@@ -250,6 +250,41 @@ def test_the_pieces_of_a_cell_cover_what_is_free_and_nothing_else():
     assert settled > 120 and empty > 5
 
 
+def test_a_piece_a_few_millionths_across_keeps_a_point_inside_it():
+    """A tiny piece far from the origin, where the centroid formula cancels.
+
+    Two overlapping polygons of a random world leave, at one corner of a
+    cell, a free triangle about twenty millionths across. Its centroid by the
+    usual formula in world coordinates is good to a few millionths only. In
+    the world as drawn that still falls inside the triangle. Moved by
+    (0.1, 0.3) it fell outside, and the cell went to the fallback, which
+    raised that world's bound by up to 0.04. The point returned must be inside
+    the piece wherever the world is.
+    """
+    from legible_motion_bench.geometry import ConvexPolygon
+
+    first = ((3.9094, 1.9216), (4.436, 0.9906), (5.6871, 1.175), (5.9103, 2.2535),
+             (5.3186, 2.854), (4.3773, 2.7567))
+    second = ((4.5197, 1.4002), (5.4438, 0.5734), (6.5135, 0.8104), (5.574, 3.092),
+              (4.6867, 2.5651))
+    half = 0.025 / 2.0 * (1.0 + 1e-6) + 1e-9
+    for dx, dy in ((0.0, 0.0), (0.1, 0.3), (0.7, 0.2), (40.0, 90.0)):
+        polygons = [
+            ConvexPolygon.from_vertices(name, [(x + dx, y + dy) for x, y in vertices])
+            for name, vertices in (("first", first), ("second", second))
+        ]
+        x, y = 5.2 + dx, 2.85 + dy
+        square = [(x - half, y - half), (x + half, y - half),
+                  (x + half, y + half), (x - half, y + half)]
+        found = lattice_module.free_pieces(square, polygons)
+        assert found is not None and len(found) == 1, (dx, dy)
+        cx, cy, reach = found[0]
+        # The triangle sits in the cell's upper left corner.
+        assert x - half < cx < x - half + 3e-5 and y + half - 2e-5 < cy < y + half
+        assert not any(q.contains_interior((cx, cy)) for q in polygons)
+        assert reach < 3e-5
+
+
 def test_polygons_that_touch_are_told_from_polygons_that_overlap():
     from legible_motion_bench.geometry import ConvexPolygon
 
