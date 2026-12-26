@@ -576,6 +576,68 @@ convex random worlds alone.
 
 **Records.** `shift_*.json`, one for each family of worlds.
 
+## A margin on every bound, and where the count comes from, 26 December 2026
+
+Two points from a third reading the same day.
+
+**Where the categories of the count come from.** The reading had CMA-ES at
+252 trajectories. The paper says 452, and the total is only right with 452.
+What lay behind the question stood, though: the witnesses had risen from 420
+to 496 and nothing said where the 76 came from, when the witness is not run
+in the cluttered worlds. They are the witnesses of the 20 random worlds with
+a keep-out zone, measured with the zone open and with it closed: 120
+measurements, of which 44 are the same trajectory twice. The sentence now
+says so, says that 30 each of the gradient method's and CMA-ES's are from
+the cluttered worlds, and gives the rule of the count: measurements in one
+world at one budget that agree to twelve places are one trajectory, counted
+under the first source in the list to return it. The builder checks that the
+witness is the only source in the worlds with a zone and the two optimisers
+the only ones in the cluttered worlds.
+
+**A margin in place of a qualification.** The paper said a bound is
+"certified up to that rounding". It now says every bound is reported with
+1e-9 added. The builder adds it wherever a bound is printed, and wherever a
+bound decides a claim: the shares certified within 0.03, the pairs of worlds
+that can be ranked, the cases where a zone is certified to cost something and
+the least it costs, and the share where it costs at most 0.02. No figure in
+the paper changed: every generated table and number is the same with the
+margin as without it, and a statistic that the margin would move in its
+fourth place now stops the build.
+
+The margin has to exceed what rounding can do to a bound, and the experiment
+with the worlds moved measures that without bounding it. So here is the
+bound. A shortest path with k legs is a sum of k lengths, each correct to one
+unit in the last place, added one at a time, so its error is at most
+(k + 1) u d for a path of length d, with u = 1.1e-16. No world has more than
+67 obstacle corners, so k is at most 68. The longest shortest path from a
+start to a goal in any world is 15.6, a cell is admitted only if its two
+distances fit within one and a half times such a length, and its distance to
+another goal is at most that plus the other goal's distance from the start,
+so no distance used is over 75, and that is generous. That gives 6e-13 for
+one distance. The exponent of the observer for one goal takes four distances,
+2.5e-12, times a rationality coefficient of at most 4: 1e-11. The log of the
+odds is a weighted mean of those exponentials in effect, so it is off by no
+more, and the belief bound of a cell, a logistic of it with slope at most a
+quarter, by 2.6e-12. The largest of the cell bounds is one of them. The sum
+over at most 750 samples adds 1e-13. So a bound is within 3e-12 of what
+exact arithmetic would give, the paper says 1e-11, and the margin is a
+hundred times that. The cells let into each entry of the table are not
+affected: that decision has its own margin of a billionth of a step, 5e-11
+in distance, against 6e-13. With the paths as they are, half a dozen legs
+at most and under 40 long, the same argument gives 2e-13, and the largest difference
+measured between a world and the same world moved is 1.6e-13. The builder
+checks the two assumptions it can from the records, the corners and the
+rationality coefficient.
+
+The margin is added when a bound is reported. `reachability_bound` returns
+the value as computed and the records hold that value, so that every record
+still agrees with the code that made it.
+
+**What made room.** The first sample "has" no weight, the arc is bounded
+"likewise onwards", and Fig. 3 is cited at the example it shows instead of
+in a sentence of its own. The paper has about two lines of references to
+spare on its last page.
+
 ## Current status
 
 - [x] The geometry is vendored rather than copied. `legible-motion-bench` is
