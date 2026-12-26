@@ -139,6 +139,19 @@ def test_the_gradient_method_ends_admissible_and_no_worse_than_it_began(arena):
     assert not arena.doubles_back(steady_line[None])[0]
 
 
+def test_the_gradient_method_can_start_from_any_route(arena):
+    # From the shortest path it is the same search, to the last digit.
+    plain = baselines.climb(arena)
+    named = baselines.climb(arena, route=arena.shortest)
+    assert named[0] == plain[0] and np.array_equal(named[1], plain[1])
+    # From another route it ends admissible and no worse than that route.
+    for route in baselines.starts(arena, most=3)[1:]:
+        began = float(arena.value(np.array(route)[None])[0])
+        value, line, _evaluations = baselines.climb(arena, route=route)
+        assert value >= began
+        assert arena.scorer.admissible(baselines.tidy(line), arena.ceiling)
+
+
 def test_the_evolution_strategy_ends_admissible_and_no_worse_than_it_began(arena):
     pytest.importorskip("cma")
     routes = baselines.starts(arena, most=2)

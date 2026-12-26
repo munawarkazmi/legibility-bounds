@@ -353,8 +353,9 @@ def spread(route, waypoints: int):
     return np.array(points[1:-1])
 
 
-def climb(arena: Arena, waypoints: int = 16, iterations: int = 300, steady: bool = False):
-    """Gradient ascent on legibility from the shortest path.
+def climb(arena: Arena, waypoints: int = 16, iterations: int = 300, steady: bool = False,
+          route=None):
+    """Gradient ascent on legibility, from the shortest path unless a route is given.
 
     Each step is tried at several sizes. A waypoint whose own move would break
     the budget or enter an obstacle is held where it is for that step, and a
@@ -365,7 +366,7 @@ def climb(arena: Arena, waypoints: int = 16, iterations: int = 300, steady: bool
     candidates valued.
     """
     before = arena.evaluations
-    x = spread(arena.shortest, waypoints)
+    x = spread(arena.shortest if route is None else route, waypoints)
     k = len(x)
     # The smoothness metric of covariant gradient methods: a step is cheap
     # when neighbouring waypoints move together.
