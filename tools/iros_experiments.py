@@ -36,7 +36,7 @@ import numpy as np  # noqa: E402
 
 from legibility_bounds import lattice as lattice_module  # noqa: E402
 from legibility_bounds import planned, vendored, worlds  # noqa: E402
-from legibility_bounds.reachability import reachability_bound  # noqa: E402
+from legibility_bounds.reachability import BoundError, reachability_bound  # noqa: E402
 from legibility_bounds.scoring import (  # noqa: E402
     Router, Scorer, ScoringError, grown, router_with_crossings, sealed,
 )
@@ -316,6 +316,99 @@ def _price_row(scenario, observer, ceiling, grid, free_built, safe_built, before
         f"  price at least {row['price_at_least'] or 0:.4f}", flush=True,
     )
     return row
+
+
+SHIFT = (0.1, 0.3)
+
+
+def moved(scenario, dx, dy):
+    """The same world somewhere else: every coordinate shifted by one offset."""
+
+    def at(p):
+        return (p[0] + dx, p[1] + dy)
+
+    def polygons(group):
+        return tuple(
+            vendored.ConvexPolygon.from_vertices(o.id, [at(v) for v in o.vertices])
+            for o in group
+        )
+
+    b = scenario.bounds
+    return dataclasses.replace(
+        scenario,
+        bounds=type(b)(b.xmin + dx, b.ymin + dy, b.xmax + dx, b.ymax + dy),
+        start=at(scenario.start),
+        goals=tuple(dataclasses.replace(g, position=at(g.position)) for g in scenario.goals),
+        obstacles=polygons(scenario.obstacles),
+        keep_out_zones=polygons(scenario.keep_out_zones),
+        properties=(),
+    )
+
+
+def cmd_shift(args):
+    """How far a bound moves when the whole world is moved.
+
+    The lattice is anchored to the world's rectangle, so a world shifted by
+    one offset is the same problem on the same cover, with every coordinate
+    and so every rounding different. The bound's distances, exponentials and
+    sums are plain double precision, and the difference between the two
+    bounds is a measure of what that rounding is worth. Walls that reach the
+    world's edge are sealed after the shift, as they are before any bound.
+    """
+    observer = vendored.Observer()
+    first, last = (int(v) for v in args.seeds.split(":"))
+    family = args.family
+    if family == "designed":
+        names = sorted(p.stem for p in vendored.SCENARIO_DIR.glob("*.json"))
+        raw = [(None, vendored.scenario(name)) for name in names]
+        raw.append((None, worlds.cup_world()[0]))
+        ceilings, grid, label = SUITE_CEILINGS, 0.0125, "shift_designed.json"
+    elif family == "floor":
+        raw = [(None, worlds.floor_plan()[0])]
+        ceilings, grid, label = SUITE_CEILINGS, 0.025, "shift_floor.json"
+    else:
+        make = {
+            "random": worlds.random_world,
+            "nonconvex": worlds.overlapping_world,
+            "zones": lambda seed: worlds.random_world(seed, keep_out=True),
+            "cluttered": worlds.cluttered_world,
+        }[family]
+        raw = [(seed, make(seed)[0]) for seed in range(first, last)]
+        ceilings, grid = RANDOM_CEILINGS, 0.025
+        label = f"shift_{family}_{first:03d}_{last:03d}.json"
+    rows = []
+    for seed, scenario in raw:
+        pair = (sealed(scenario), sealed(moved(scenario, *SHIFT)))
+        for respect in ((False, True) if scenario.keep_out_zones else (False,)):
+            built = [
+                lattice_module.build(s, observer, grid, respect_keep_out=respect) for s in pair
+            ]
+            kinds = [np.bincount(b.kind.ravel(), minlength=6) for b in built]
+            for ceiling in ceilings:
+                found = []
+                for s, b in zip(pair, built):
+                    try:
+                        found.append(reachability_bound(
+                            s, observer, ceiling, grid=grid, built=b, respect_keep_out=respect
+                        ).bound)
+                    except BoundError:
+                        found.append(None)  # no trajectory fits the budget at all
+                if (found[0] is None) != (found[1] is None):
+                    raise SystemExit(f"{scenario.id} {ceiling:.2f}: one of the two has no bound")
+                rows.append({
+                    "family": family, "scenario": scenario.id, "seed": seed, "grid": grid,
+                    "ceiling": ceiling, "respect_keep_out": respect,
+                    "bound": found[0], "moved_bound": found[1],
+                    "difference": None if found[0] is None else found[1] - found[0],
+                    "cells_of_another_kind": int(np.abs(kinds[0] - kinds[1]).sum() // 2),
+                    "uncertified_cells": [int(b.uncertified_cells) for b in built],
+                })
+                r = rows[-1]
+                print(f"{scenario.id:<20}{ceiling:>6.2f} {'safe' if respect else 'free'} "
+                      f"{r['difference'] if r['difference'] is not None else float('nan'):+.3e}"
+                      f"  cells of another kind {r['cells_of_another_kind']}", flush=True)
+        write(label, {"observer": observer.name, "shift": list(SHIFT), "rows": rows})
+    return 0
 
 
 def cmd_refine(args):
@@ -1299,6 +1392,7 @@ def main(argv=None) -> int:
                        ("baseline", 0.0), ("prior", 0.025), ("cupfive", 0.0),
                        ("graphcheck", 0.0), ("strong", 0.0), ("sameroutes", 0.0),
                        ("fallback", 0.0125),
+                       ("shift", 0.0),
                        ("cluttered", 0.025),
                        ("floor", 0.025)):
         p = sub.add_parser(name)
@@ -1317,7 +1411,8 @@ def main(argv=None) -> int:
         p.add_argument("--designed", action="store_true")
         p.add_argument("--evaluations", type=int, default=2000)
         p.add_argument("--family", default="random",
-                       choices=("random", "nonconvex", "designed", "cluttered", "floor"))
+                       choices=("random", "nonconvex", "designed", "cluttered", "floor",
+                                "zones"))
         p.add_argument("--starts", type=int, default=4)
         p.add_argument("--generations", type=int, default=300)
         p.add_argument("--random-grid", type=float, default=0.025)

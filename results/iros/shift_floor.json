@@ -1,0 +1,74 @@
+{
+ "geometry_commit": "a376ab28ce6cccc7a5af75fe64c06e60dd197db6",
+ "observer": "geodesic_beta1",
+ "shift": [
+  0.1,
+  0.3
+ ],
+ "rows": [
+  {
+   "family": "floor",
+   "scenario": "floor_plan",
+   "seed": null,
+   "grid": 0.025,
+   "ceiling": 1.05,
+   "respect_keep_out": false,
+   "bound": 0.31006018943238534,
+   "moved_bound": 0.3100601894323854,
+   "difference": 5.551115123125783e-17,
+   "cells_of_another_kind": 0,
+   "uncertified_cells": [
+    0,
+    0
+   ]
+  },
+  {
+   "family": "floor",
+   "scenario": "floor_plan",
+   "seed": null,
+   "grid": 0.025,
+   "ceiling": 1.1,
+   "respect_keep_out": false,
+   "bound": 0.3252670002055835,
+   "moved_bound": 0.32526700020558363,
+   "difference": 1.1102230246251565e-16,
+   "cells_of_another_kind": 0,
+   "uncertified_cells": [
+    0,
+    0
+   ]
+  },
+  {
+   "family": "floor",
+   "scenario": "floor_plan",
+   "seed": null,
+   "grid": 0.025,
+   "ceiling": 1.25,
+   "respect_keep_out": false,
+   "bound": 0.3703316248442314,
+   "moved_bound": 0.37033162484423154,
+   "difference": 1.6653345369377348e-16,
+   "cells_of_another_kind": 0,
+   "uncertified_cells": [
+    0,
+    0
+   ]
+  },
+  {
+   "family": "floor",
+   "scenario": "floor_plan",
+   "seed": null,
+   "grid": 0.025,
+   "ceiling": 1.5,
+   "respect_keep_out": false,
+   "bound": 0.43860056867580594,
+   "moved_bound": 0.43860056867580605,
+   "difference": 1.1102230246251565e-16,
+   "cells_of_another_kind": 0,
+   "uncertified_cells": [
+    0,
+    0
+   ]
+  }
+ ]
+}

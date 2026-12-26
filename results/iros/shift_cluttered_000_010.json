@@ -1,0 +1,490 @@
+{
+ "geometry_commit": "a376ab28ce6cccc7a5af75fe64c06e60dd197db6",
+ "observer": "geodesic_beta1",
+ "shift": [
+  0.1,
+  0.3
+ ],
+ "rows": [
+  {
+   "family": "cluttered",
+   "scenario": "clut_000",
+   "seed": 0,
+   "grid": 0.025,
+   "ceiling": 1.1,
+   "respect_keep_out": false,
+   "bound": 0.18195063264070613,
+   "moved_bound": 0.18195063264070604,
+   "difference": -8.326672684688674e-17,
+   "cells_of_another_kind": 0,
+   "uncertified_cells": [
+    0,
+    0
+   ]
+  },
+  {
+   "family": "cluttered",
+   "scenario": "clut_000",
+   "seed": 0,
+   "grid": 0.025,
+   "ceiling": 1.25,
+   "respect_keep_out": false,
+   "bound": 0.18906941133768804,
+   "moved_bound": 0.18906941133768795,
+   "difference": -8.326672684688674e-17,
+   "cells_of_another_kind": 0,
+   "uncertified_cells": [
+    0,
+    0
+   ]
+  },
+  {
+   "family": "cluttered",
+   "scenario": "clut_000",
+   "seed": 0,
+   "grid": 0.025,
+   "ceiling": 1.5,
+   "respect_keep_out": false,
+   "bound": 0.19975700412015335,
+   "moved_bound": 0.19975700412015326,
+   "difference": -8.326672684688674e-17,
+   "cells_of_another_kind": 0,
+   "uncertified_cells": [
+    0,
+    0
+   ]
+  },
+  {
+   "family": "cluttered",
+   "scenario": "clut_001",
+   "seed": 1,
+   "grid": 0.025,
+   "ceiling": 1.1,
+   "respect_keep_out": false,
+   "bound": 0.4308752822121996,
+   "moved_bound": 0.4308752822122007,
+   "difference": 1.1102230246251565e-15,
+   "cells_of_another_kind": 0,
+   "uncertified_cells": [
+    0,
+    0
+   ]
+  },
+  {
+   "family": "cluttered",
+   "scenario": "clut_001",
+   "seed": 1,
+   "grid": 0.025,
+   "ceiling": 1.25,
+   "respect_keep_out": false,
+   "bound": 0.4645328613437448,
+   "moved_bound": 0.46453286134374583,
+   "difference": 1.0547118733938987e-15,
+   "cells_of_another_kind": 0,
+   "uncertified_cells": [
+    0,
+    0
+   ]
+  },
+  {
+   "family": "cluttered",
+   "scenario": "clut_001",
+   "seed": 1,
+   "grid": 0.025,
+   "ceiling": 1.5,
+   "respect_keep_out": false,
+   "bound": 0.5064742238897555,
+   "moved_bound": 0.5064742238897566,
+   "difference": 1.1102230246251565e-15,
+   "cells_of_another_kind": 0,
+   "uncertified_cells": [
+    0,
+    0
+   ]
+  },
+  {
+   "family": "cluttered",
+   "scenario": "clut_002",
+   "seed": 2,
+   "grid": 0.025,
+   "ceiling": 1.1,
+   "respect_keep_out": false,
+   "bound": 0.3134245852348407,
+   "moved_bound": 0.3134245852348408,
+   "difference": 1.1102230246251565e-16,
+   "cells_of_another_kind": 0,
+   "uncertified_cells": [
+    0,
+    0
+   ]
+  },
+  {
+   "family": "cluttered",
+   "scenario": "clut_002",
+   "seed": 2,
+   "grid": 0.025,
+   "ceiling": 1.25,
+   "respect_keep_out": false,
+   "bound": 0.344531698949623,
+   "moved_bound": 0.34453169894962304,
+   "difference": 5.551115123125783e-17,
+   "cells_of_another_kind": 0,
+   "uncertified_cells": [
+    0,
+    0
+   ]
+  },
+  {
+   "family": "cluttered",
+   "scenario": "clut_002",
+   "seed": 2,
+   "grid": 0.025,
+   "ceiling": 1.5,
+   "respect_keep_out": false,
+   "bound": 0.3932287080854633,
+   "moved_bound": 0.39322870808546334,
+   "difference": 5.551115123125783e-17,
+   "cells_of_another_kind": 0,
+   "uncertified_cells": [
+    0,
+    0
+   ]
+  },
+  {
+   "family": "cluttered",
+   "scenario": "clut_003",
+   "seed": 3,
+   "grid": 0.025,
+   "ceiling": 1.1,
+   "respect_keep_out": false,
+   "bound": 0.4556778220618847,
+   "moved_bound": 0.4556778220618848,
+   "difference": 1.1102230246251565e-16,
+   "cells_of_another_kind": 0,
+   "uncertified_cells": [
+    0,
+    0
+   ]
+  },
+  {
+   "family": "cluttered",
+   "scenario": "clut_003",
+   "seed": 3,
+   "grid": 0.025,
+   "ceiling": 1.25,
+   "respect_keep_out": false,
+   "bound": 0.5074871060714468,
+   "moved_bound": 0.5074871060714466,
+   "difference": -1.1102230246251565e-16,
+   "cells_of_another_kind": 0,
+   "uncertified_cells": [
+    0,
+    0
+   ]
+  },
+  {
+   "family": "cluttered",
+   "scenario": "clut_003",
+   "seed": 3,
+   "grid": 0.025,
+   "ceiling": 1.5,
+   "respect_keep_out": false,
+   "bound": 0.5524611400556829,
+   "moved_bound": 0.5524611400556828,
+   "difference": -1.1102230246251565e-16,
+   "cells_of_another_kind": 0,
+   "uncertified_cells": [
+    0,
+    0
+   ]
+  },
+  {
+   "family": "cluttered",
+   "scenario": "clut_004",
+   "seed": 4,
+   "grid": 0.025,
+   "ceiling": 1.1,
+   "respect_keep_out": false,
+   "bound": 0.26028452854195877,
+   "moved_bound": 0.2602845285419586,
+   "difference": -1.6653345369377348e-16,
+   "cells_of_another_kind": 0,
+   "uncertified_cells": [
+    0,
+    0
+   ]
+  },
+  {
+   "family": "cluttered",
+   "scenario": "clut_004",
+   "seed": 4,
+   "grid": 0.025,
+   "ceiling": 1.25,
+   "respect_keep_out": false,
+   "bound": 0.28093128537477563,
+   "moved_bound": 0.2809312853747754,
+   "difference": -2.220446049250313e-16,
+   "cells_of_another_kind": 0,
+   "uncertified_cells": [
+    0,
+    0
+   ]
+  },
+  {
+   "family": "cluttered",
+   "scenario": "clut_004",
+   "seed": 4,
+   "grid": 0.025,
+   "ceiling": 1.5,
+   "respect_keep_out": false,
+   "bound": 0.31284631708138816,
+   "moved_bound": 0.3128463170813878,
+   "difference": -3.3306690738754696e-16,
+   "cells_of_another_kind": 0,
+   "uncertified_cells": [
+    0,
+    0
+   ]
+  },
+  {
+   "family": "cluttered",
+   "scenario": "clut_005",
+   "seed": 5,
+   "grid": 0.025,
+   "ceiling": 1.1,
+   "respect_keep_out": false,
+   "bound": 0.49924719188611577,
+   "moved_bound": 0.4992471918861163,
+   "difference": 5.551115123125783e-16,
+   "cells_of_another_kind": 0,
+   "uncertified_cells": [
+    0,
+    0
+   ]
+  },
+  {
+   "family": "cluttered",
+   "scenario": "clut_005",
+   "seed": 5,
+   "grid": 0.025,
+   "ceiling": 1.25,
+   "respect_keep_out": false,
+   "bound": 0.5504206760629738,
+   "moved_bound": 0.5504206760629744,
+   "difference": 5.551115123125783e-16,
+   "cells_of_another_kind": 0,
+   "uncertified_cells": [
+    0,
+    0
+   ]
+  },
+  {
+   "family": "cluttered",
+   "scenario": "clut_005",
+   "seed": 5,
+   "grid": 0.025,
+   "ceiling": 1.5,
+   "respect_keep_out": false,
+   "bound": 0.5970119240988705,
+   "moved_bound": 0.5970119240988709,
+   "difference": 4.440892098500626e-16,
+   "cells_of_another_kind": 0,
+   "uncertified_cells": [
+    0,
+    0
+   ]
+  },
+  {
+   "family": "cluttered",
+   "scenario": "clut_006",
+   "seed": 6,
+   "grid": 0.025,
+   "ceiling": 1.1,
+   "respect_keep_out": false,
+   "bound": 0.21195639633988475,
+   "moved_bound": 0.21195639633988472,
+   "difference": -2.7755575615628914e-17,
+   "cells_of_another_kind": 0,
+   "uncertified_cells": [
+    0,
+    0
+   ]
+  },
+  {
+   "family": "cluttered",
+   "scenario": "clut_006",
+   "seed": 6,
+   "grid": 0.025,
+   "ceiling": 1.25,
+   "respect_keep_out": false,
+   "bound": 0.22226064113941563,
+   "moved_bound": 0.22226064113941563,
+   "difference": 0.0,
+   "cells_of_another_kind": 0,
+   "uncertified_cells": [
+    0,
+    0
+   ]
+  },
+  {
+   "family": "cluttered",
+   "scenario": "clut_006",
+   "seed": 6,
+   "grid": 0.025,
+   "ceiling": 1.5,
+   "respect_keep_out": false,
+   "bound": 0.23843783172001323,
+   "moved_bound": 0.23843783172001334,
+   "difference": 1.1102230246251565e-16,
+   "cells_of_another_kind": 0,
+   "uncertified_cells": [
+    0,
+    0
+   ]
+  },
+  {
+   "family": "cluttered",
+   "scenario": "clut_007",
+   "seed": 7,
+   "grid": 0.025,
+   "ceiling": 1.1,
+   "respect_keep_out": false,
+   "bound": 0.2117185582061166,
+   "moved_bound": 0.2117185582061166,
+   "difference": 0.0,
+   "cells_of_another_kind": 0,
+   "uncertified_cells": [
+    0,
+    0
+   ]
+  },
+  {
+   "family": "cluttered",
+   "scenario": "clut_007",
+   "seed": 7,
+   "grid": 0.025,
+   "ceiling": 1.25,
+   "respect_keep_out": false,
+   "bound": 0.22749963862052563,
+   "moved_bound": 0.22749963862052563,
+   "difference": 0.0,
+   "cells_of_another_kind": 0,
+   "uncertified_cells": [
+    0,
+    0
+   ]
+  },
+  {
+   "family": "cluttered",
+   "scenario": "clut_007",
+   "seed": 7,
+   "grid": 0.025,
+   "ceiling": 1.5,
+   "respect_keep_out": false,
+   "bound": 0.2517521839268629,
+   "moved_bound": 0.25175218392686294,
+   "difference": 5.551115123125783e-17,
+   "cells_of_another_kind": 0,
+   "uncertified_cells": [
+    0,
+    0
+   ]
+  },
+  {
+   "family": "cluttered",
+   "scenario": "clut_008",
+   "seed": 8,
+   "grid": 0.025,
+   "ceiling": 1.1,
+   "respect_keep_out": false,
+   "bound": 0.2264177969187555,
+   "moved_bound": 0.22641779691875544,
+   "difference": -5.551115123125783e-17,
+   "cells_of_another_kind": 0,
+   "uncertified_cells": [
+    0,
+    0
+   ]
+  },
+  {
+   "family": "cluttered",
+   "scenario": "clut_008",
+   "seed": 8,
+   "grid": 0.025,
+   "ceiling": 1.25,
+   "respect_keep_out": false,
+   "bound": 0.22946539758769868,
+   "moved_bound": 0.22946539758769863,
+   "difference": -5.551115123125783e-17,
+   "cells_of_another_kind": 0,
+   "uncertified_cells": [
+    0,
+    0
+   ]
+  },
+  {
+   "family": "cluttered",
+   "scenario": "clut_008",
+   "seed": 8,
+   "grid": 0.025,
+   "ceiling": 1.5,
+   "respect_keep_out": false,
+   "bound": 0.2338882485465913,
+   "moved_bound": 0.2338882485465912,
+   "difference": -8.326672684688674e-17,
+   "cells_of_another_kind": 0,
+   "uncertified_cells": [
+    0,
+    0
+   ]
+  },
+  {
+   "family": "cluttered",
+   "scenario": "clut_009",
+   "seed": 9,
+   "grid": 0.025,
+   "ceiling": 1.1,
+   "respect_keep_out": false,
+   "bound": 0.1584305755329589,
+   "moved_bound": 0.15843057553295878,
+   "difference": -1.1102230246251565e-16,
+   "cells_of_another_kind": 0,
+   "uncertified_cells": [
+    0,
+    0
+   ]
+  },
+  {
+   "family": "cluttered",
+   "scenario": "clut_009",
+   "seed": 9,
+   "grid": 0.025,
+   "ceiling": 1.25,
+   "respect_keep_out": false,
+   "bound": 0.16559572192630403,
+   "moved_bound": 0.16559572192630387,
+   "difference": -1.6653345369377348e-16,
+   "cells_of_another_kind": 0,
+   "uncertified_cells": [
+    0,
+    0
+   ]
+  },
+  {
+   "family": "cluttered",
+   "scenario": "clut_009",
+   "seed": 9,
+   "grid": 0.025,
+   "ceiling": 1.5,
+   "respect_keep_out": false,
+   "bound": 0.17695494521357635,
+   "moved_bound": 0.17695494521357613,
+   "difference": -2.220446049250313e-16,
+   "cells_of_another_kind": 0,
+   "uncertified_cells": [
+    0,
+    0
+   ]
+  }
+ ]
+}
