@@ -243,8 +243,8 @@ the maximum being over those $N$ for which every term is finite.
 Let $\xi$ be admissible with sample count $N$. Then $N \le \overline{N}$, and its step
 $L / N$ is at most $\delta_N$: by the definition of $N$ if $N < \overline{N}$, and by
 the budget if $N = \overline{N}$. The arc from $S$ to $x_i$ has length $i L / N$ and
-is at least $\dist(S, x_i)$, and likewise from $x_i$ onwards, so
-$b(x_i) \le M_{\delta_N}(i, N - i)$. The first sample is $S$, the last carries
+is at least $\dist(S, x_i)$, and likewise onwards, so
+$b(x_i) \le M_{\delta_N}(i, N - i)$. The first sample is $S$, the last has
 no weight, and the weights sum to $(N + 1) / 2$.
 \end{proof}
 
@@ -392,13 +392,14 @@ $Q^+$ is a millionth larger than the cell and distances come from the exact
 visibility graph; the pieces of zero area that are dropped hold no point a
 trajectory can occupy, by the last step of the proof of
 Lemma~\ref{lem:cover}; and a cell with a piece too thin for a point to be
-placed reliably inside it is given the fallback. Values are not rounded
-outwards: distances, the exponentials of \eqref{eq:belief}
-and~\eqref{eq:cell} and the sums of \eqref{eq:bound} are rounded to nearest,
-so a bound is certified up to that rounding. Moving a world by
-$(\ShiftX{}, \ShiftY{})$, which changes every rounding and nothing else,
-moves none of the \ShiftBounds{} bounds under the default observer in
-Section~\ref{sec:results} by more than $\ShiftMax{}$. A trajectory is
+placed reliably inside it is given the fallback. Values are rounded to
+nearest, not outwards: distances, the exponentials of \eqref{eq:belief}
+and~\eqref{eq:cell} and the sums of \eqref{eq:bound}. A forward analysis
+bounds their effect on a bound by $10^{-11}$ in the worlds of
+Section~\ref{sec:results}, and moving a world by $(\ShiftX{}, \ShiftY{})$,
+which changes every rounding and nothing else, moves none of the
+\ShiftBounds{} bounds under the default observer by more than
+$\ShiftMax{}$. Every bound is reported with $10^{-9}$ added. A trajectory is
 accepted as a lower end only if exact predicates find it clear of every
 obstacle and its length in double precision is within the budget, and a
 witness is built a part in $10^{9}$ shorter than the budget.
@@ -598,10 +599,9 @@ median gap is \SuiteGapMedian{} and the widest is \SuiteGapMax{}, in
 \world{\SuiteGapMaxWorld} at $c = \SuiteGapMaxCeiling{}$. CMA-ES supplies
 the lower end in \SuiteCmaWins{} of the \SuitePairs{} cases, the witness in
 \SuitePlannedWins{} and the gradient method in \SuiteGradientWinsWord{}.
-Fig.~\ref{fig:panels} shows three of the witnesses.
 
 Each row supports a statement that no search can make. In \world{wall\_choice}
-at $c = 1.50$, no trajectory that spends at most fifty per cent more path than
+at $c = 1.50$ (Fig.~\ref{fig:panels}), no trajectory that spends at most fifty per cent more path than
 the shortest reaches a legibility of \ExampleThreshold{}, and one reaching
 \ExampleAchieved{} exists. The shortest path there scores
 \ExampleShortest{}, and the gradient method, which starts from it and stays
@@ -629,14 +629,17 @@ trajectory found, over all budgets.}
 \label{fig:gaps}
 \end{figure}
 
-\emph{Soundness.} In the \RefWorlds{} random worlds, those with a keep-out
-zone and the cluttered ones of Section~\ref{sec:busier} included, the
-reference implementation measured \RefMeasured{} distinct admissible trajectories: \RefWitnesses{}
-witnesses, \RefLocal{} from the local search, \RefGradient{} from gradient
-ascent, \RefCma{} from CMA-ES, \RefSteady{} more found under the rule
-against doubling back, and \RefFromAudit{} laid along routes through random
-waypoints, which no planner chose. A trajectory that two runs returned is
-counted once. None exceeds its bound, and the closest comes within
+\emph{Soundness.} In the \RefWorlds{} random worlds the reference
+implementation measured \RefMeasured{} distinct admissible trajectories:
+\RefWitnesses{} witnesses, \RefZoneWitnesses{} of them in the worlds with a
+keep-out zone, with the zone open or closed; \RefLocal{} from the local
+search; \RefGradient{} from gradient ascent and \RefCma{} from CMA-ES,
+\RefClutEach{} of each in the cluttered worlds of
+Section~\ref{sec:busier}; \RefSteady{} more found under the rule against
+doubling back; and \RefFromAudit{} laid along routes through random
+waypoints, which no planner chose. Measurements in one world at one budget
+that agree to twelve places are one trajectory, counted under the first of
+these sources to return it. None exceeds its bound, and the closest comes within
 \RefWorstMargin{}. At the lattices given above no cell of any world was left
 to the fallback, except where a keep-out zone touches an obstacle
 (Section~\ref{sec:zones}). The two parts of the bound that exist only
